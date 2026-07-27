@@ -18,18 +18,20 @@ combination.
 
 | switch | values | what it changes |
 |---|---|---|
-| **PILOT** | `spectator` \| `copter` | `spectator` flies a camera on a stick — perception in isolation, any view you like, no flight dynamics. `copter` arms an ArduCopter SITL and slaves the camera to the pose the autopilot reports (P6.1), so the pixels are a **consequence** of the control output. |
+| **DRONE** | `sport` \| `elite` \| `god` | One selector over the three drone types, switchable mid-flight and **pose-preserving** (see [Drone types](#drone-types-two-airframes-and-a-free-cam-2026-07-27t1905z)). `god` flies a camera on a stick — perception in isolation, any view you like, no flight dynamics. `sport`/`elite` arm an ArduCopter SITL *at the camera's current pose* and slave the camera to the NED the autopilot reports (P6.1), so the pixels are a **consequence** of the control output. |
 | **ACQUIRE** | `warm` \| `cold` | `warm` maintains a track from the moment you designate and **delivers** it on command (P5.1 / P6.2-DELIVERY: maintain-and-deliver). `cold` does nothing until the command, then grounds under time pressure (E18 / R-34). The on-screen `deliver` timing is that comparison, measured live. |
 | **DESIGNATE** | `vlm` \| `oracle` | `vlm` runs the deployed grounder on a point crop around the click. `oracle` seeds the carry from the CARLA projected box and skips the VLM — which is the scope P6.2-DELIVERY's claim was measured in (G6: q8_0 is non-discriminative on a car at 45 m nadir). Switching between them separates "grounding failed" from "carry/control failed". |
-| **FOLLOW** | `manual` \| `assist` \| `auto` | `manual` = operator has sole authority. `assist` = the model aims (gimbal/look only, never position). `auto` = **closed loop**: the delivered box drives the copter through `CascadePID` → `SET_POSITION_TARGET_LOCAL_NED`, the same path `run_p62_flight.py` measured. `auto` needs `PILOT=copter` and says so if it does not have one. |
+| **FOLLOW** | `manual` \| `assist` \| `auto` | `manual` = operator has sole authority. `assist` = the model aims (gimbal/look only, never position). `auto` = **closed loop**: the delivered box drives the copter through `CascadePID` → `SET_POSITION_TARGET_LOCAL_NED`, the same path `run_p62_flight.py` measured. On `god` the same PID drives `set_transform` instead — the no-dynamics upper bound of the same law. What `auto` needs is position authority, so the one case it refuses is a copter with **no link**, and it says so. |
 
 ## Run it
 
 ```bash
-.venv-ft/bin/python runners/carla_debug_ui.py                       # spectator, starts CARLA if needed
+.venv-ft/bin/python runners/carla_debug_ui.py                       # god cam, starts CARLA if needed
 .venv-ft/bin/python runners/carla_debug_ui.py --pilot copter        # + SITL, arm, take off to --alt
+.venv-ft/bin/python runners/carla_debug_ui.py --pilot copter --airframe elite   # the fast one
 .venv-ft/bin/python runners/carla_debug_ui.py --clean-world         # destroy every leftover actor first
 .venv-ft/bin/python runners/carla_debug_ui.py --designate oracle --acquire cold
+.venv-ft/bin/python runners/carla_debug_ui.py --carry-model small    # A/B another SAM2 (eager, no TRT)
 .venv-ft/bin/python runners/carla_debug_ui.py --pilot copter --smoke 45 \
     --out runs/carla-ui-spd --clean-world --auto-spawn 40           # unattended, writes smoke.png
 ```
@@ -58,11 +60,23 @@ position-slaved. Guarded by `test_manual_velocity_is_relative_to_the_view`, whic
 the assert in screen terms — push `w`, and the ground must slide *down* the frame — and
 runs it through the real `project()` + `ned_to_carla` at five yaws.
 
+`--carry-model` picks the SAM2 the carry bridge loads: a bare hiera size (`tiny`, `small`,
+`base-plus`, `large`) expands to `facebook/sam2.1-hiera-<size>`, or pass a full HF id.
+Default stays the bridge's own `sam2.1-hiera-tiny` — the deployed carry — so nothing changes
+unless you ask. **Any non-default model also drops the TensorRT encoder**: the plans in
+`CARRY_TRT_PLANS` are built for tiny at a baked-in input shape, and `enc640_small.plan`
+failed EXP-9's parity gate (`experiments/2026-07-26-encoder-runtime-capacity/`), so a swapped
+model runs the eager path and is correspondingly slower. The model is fixed at launch (the
+bridge only restarts on a carry-resolution change); the weights must already be in the Orin's
+HF cache or the first designation pays the download.
+
 `--smoke N` is the unattended path: it finds the car nearest frame centre, designates it,
 delivers, engages AUTO, flies for N seconds, then writes `smoke.png` and prints the
 verdict line and the mode echo. Synthetic key injection is banned in this repo (`xdotool keydown` is a
 global XTEST event and has typed into the user's terminal), so `--smoke` calls the same
-functions the widgets call instead of faking input.
+functions the widgets call instead of faking input. `--pilot spectator --smoke N` runs it on
+the god cam, which needs no SITL and no takeoff — the cheap way to smoke perception + AUTO
+alone; it prints the camera pose where the copter run prints NED and the cmd/got gap.
 
 ## The layout is the pipeline (redesign, 2026-07-25T15:35Z)
 
@@ -266,10 +280,123 @@ pymavlink, arms, takes off, then slaves the camera to the NED the autopilot repo
   offset `v/kp` walks a moving target off frame. `AUTO_KP_LAT=0.06`, `AUTO_MAX_V=8.0` are
   what the P6.2 warm arm flew. P only — add D when it rings, not before. Untuned against
   the ~5.7 m/s the airframe actually achieves; `cmd` vs `got` is the instrument for that.
+- **The airframe profile is applied at connect**, before takeoff, and it also sets the
+  operator/CHASE speed cap from its own `v_max` — see [Drone
+  types](#drone-types-two-airframes-and-a-free-cam-2026-07-27t1905z).
 - **Gotcha: `--alt` does not re-trim an airborne copter.** `arm_and_takeoff` returns the
   current altitude if the vehicle is already above 5 m, so a copter left flying by a
   previous run keeps its old altitude and `--alt 25` silently does nothing. Restart SITL
-  or land it. Documented, not patched — reusing the aircraft is what makes a reload cheap.
+  or fly it down. Documented, not patched — reusing the aircraft is what makes a reload
+  cheap, and the panel's own switch path corrects for it with `match_alt` (below).
+
+## Drone types: two airframes and a free cam (2026-07-27T19:05Z)
+
+The demo copter flies like a freighter, which is fine as *one* type but leaves nothing to
+compare it against. Three types now, and the third one is deliberately not an airframe:
+
+| type | how | cruise | 0→90% cruise | full reversal |
+|---|---|---|---|---|
+| **sport** | `--pilot copter` (default) | 15 m/s | 7.9 s | 10.6 s |
+| **elite** | `--pilot copter --airframe elite` | 18 m/s | **2.7 s** | **3.4 s** |
+| **god** | `--pilot spectator` | slider, to 300 m/s | one render tick | one render tick |
+
+Measured by `runners/airframe_step.py` (full-speed step north, hold, full reverse, sampled
+off `LOCAL_POSITION_NED` at 10 Hz; 16 s legs, 46.5 m AGL, 2026-07-27). Altitude sag 0.2 m
+elite / 0.0 m sport, so neither profile is buying lean by trading height. Profiles live in
+`sitl_fly_leg.AIRFRAMES`; `v_max` there is also the operator/CHASE speed cap.
+
+**God mode is the SPECTATOR, not a third airframe, because no ArduCopter param removes
+inertia.** Accel is thrust-and-lean bound and the setpoint is shaped by `pos_control` no
+matter what is set. So the free-cam drone is the existing spectator pilot: `set_transform`
+teleports at slider speed with no autopilot in the path. It is a no-dynamics **upper
+bound**, not a controlled comparison — it differs from the copter arms in two ways at once
+(no dynamics *and* a different control path: CHASE/`center_delta` instead of
+`CascadePID` → MAVLink), so it bounds what flight dynamics cost, it does not isolate it.
+
+### The selector, and why the view does not jump (2026-07-27T21:40Z)
+
+The three types are one segmented switch, `drone [sport | elite | god]`, live at any time.
+It replaced three buttons — `arm + takeoff`, `spectator`, `land` — because they were the
+wrong shape for this: takeoff is implied by picking a copter, and `land` never worked
+(GUIDED land left the copter armed on the ground, and a `reinit_guided` on a landed-armed
+copter disarms it, so "land then fly again" was a dead end). Nothing was lost: to get on
+the ground, fly down with `q`. `to origin` stays.
+
+**Every switch preserves position, look angle and altitude**, which is the whole point —
+switching drone type to compare them is useless if it also teleports you. Three separate
+mechanisms, because the pose lives in three places:
+
+| carried | how |
+|---|---|
+| x/y | `carla_render.BASE_N/BASE_E` is rebased at connect to `camera − LOCAL_POSITION_NED`, so wherever the copter is in NED, its render lands on the block the god cam was over. Render-only: the autopilot is never told. |
+| look | `handoff_pose()` copies the camera transform's yaw/pitch into `pilot["gim"]`. The copter's look angle is the *gimbal*, not the camera transform, so a switch that forgets this snaps to nadir/north — which is what the old buttons did. Pitch clamps into the gimbal's `[-90, 0]`: a camera looking up has no copter equivalent, so nose-up becomes level. |
+| altitude | real physics, not a rebase (there is no `BASE_Z`): `arm_and_takeoff` to the camera's own z, then `sitl_fly_leg.match_alt()` because `arm_and_takeoff` reuses an already-airborne copter as-is. Both run under `SIM_SPEEDUP=10`, restored in a `finally`. Below `MIN_HANDOFF_ALT` (10 m) the camera is down among the buildings, where "take off to my altitude" is a rooftop, so `--alt` wins instead. |
+
+copter → god needs nothing copied: `cam["t"] = None` makes the free cam resync off the
+actor the copter was flying, so it picks the stick up exactly where the copter left it.
+copter → copter re-enters GUIDED (`reinit_guided`), or the new limits stay latched.
+
+**Three costs, deliberately different** (2026-07-27T23:20Z — the first version of the
+selector paid ~40 s for all three, which reads as a dead button): god is instant,
+sport ↔ elite is ~1 s, and god → copter is the slow one because SITL has to boot and the
+copter has to physically climb. sport ↔ elite got there two ways:
+
+- **It no longer runs `connect_copter`.** For an already-flying copter the entire content
+  of the switch is a `PARAM_SET` batch plus `reinit_guided`; re-reading the pose,
+  re-checking the altitude and re-confirming an arm that already happened is work whose
+  answer is known.
+- **`pilot["hold"]` stands the render thread off the socket.** This is the same
+  `recv_match` trap as the "no link" lie: it *discards* every message it is not matching,
+  so `fly_copter`'s per-tick drain ate `set_params`' `PARAM_VALUE` readbacks and
+  `set_params` paid its full 2 s timeout on **every key** — ~20 s for a handful of RPCs.
+  One flag, not a lock: a lock would block the Tk thread through the 40 s cold connect.
+  Pausing the drain for that beat is well inside the 3 s GUIDED setpoint expiry, and
+  `connect_copter` holds it the same way for the whole cold path.
+
+Verified in pixels, not from the log (scratch script, live CARLA + SITL, god cam at
+`(30, -20, 60)` pitch −35 yaw 137): the copter came up 3149 m away in NED and rendered
+`dx +0.00 dy −0.00 dz −0.03 m` off the god pose at exactly `pitch −35.0 / yaw +137.0`, and
+the two frames differ by 2.2/255 mean — sun and exposure, same view.
+`test_handoff_pose_keeps_the_view_across_a_drone_switch` is the unit guard.
+
+**The lit pill is repainted from the real state every instruments tick**, not from the
+click. A switch that fails (SITL never comes up) reverts to what is actually flying, and a
+click during a switch is refused with `busy:` rather than queued — a pill that is lit but
+not flying is the one lie this panel must not tell.
+
+Four things that made the first elite profile fly no faster than sport, all measured:
+
+- **`PSC_JERK_XY` is the knob, not `WPNAV_JERK`.** A GUIDED *velocity* setpoint is shaped
+  by `PSC_JERK_XY` (stock 5 m/s³); `WPNAV_JERK` shapes waypoint navigation and does
+  nothing here. Elite at stock jerk ramped exactly like sport with every other limit
+  tripled. Elite runs 30.
+- **Lean is capped below `ANGLE_MAX`.** ArduCopter separately limits lean to the angle at
+  which it can still hold altitude (`get_althold_lean_angle_max`), ~53 deg on this quad =
+  13 m/s², whatever `ANGLE_MAX` says. Asking for 65 deg is free but not granted, so
+  `a_max = g·tan(ANGLE_MAX)` is the wrong model for what the copter will do.
+- **Top speed is drag-bound at ~20 m/s and cannot be raised from a param.** SITL's quad
+  drag is a compiled frame constant (`SIM_Frame.cpp`, `model.refSpd`) with no `SIM_`
+  equivalent, and `SIM_ENGINE_MUL=2` — double thrust — moved the ceiling 19.7 → 20.4 m/s.
+  Elite therefore cruises 18, *under* the ceiling: commanding 25 saturates the controller
+  and it hunts ±1 m/s forever, which reads as a bug to whoever is flying it.
+  Watch that param: `SIM_*` is persistent like everything else, and a stray
+  `SIM_ENGINE_MUL=2` left behind by a probe silently flies every later run on 2× thrust.
+- **Params are latched at mode init.** An airborne copter keeps the old `WPNAV_*` limits
+  after a `PARAM_SET` until GUIDED is re-entered, so `sitl_fly_leg.reinit_guided()` bounces
+  GUIDED → LOITER → GUIDED. The panel applies the profile before takeoff and does not need
+  it; `airframe_step.py`, which switches profiles mid-flight, does.
+
+Every profile must spell **the same key set** — ArduPilot params persist, so a profile that
+omits a key inherits whatever the previous arm left there and "switch back to sport"
+silently does not switch back. `test_airframes_all_spell_the_same_params` is that guard.
+
+**The spectator keys fly like the copter's** (2026-07-27): `wasd` is horizontal along the
+view heading and `qe` is world altitude. The camera's raw forward vector points at the
+*ground* at the nadir pitch this panel flies, so `w` used to dive into the road;
+`spectator_basis()` flattens forward/right into the ground plane and hard-codes up as world
+`+z`. Verified in pixels as well as in `test_spectator_wasd_is_horizontal_at_every_pitch`:
+at 50 m nadir, `w`·40 m slid the scene across at identical scale (altitude unchanged) and
+`e`·40 m widened the same scene without shifting it.
 
 ## Designation: VLM vs ORACLE
 
@@ -316,9 +443,36 @@ asserts that refusal.
   the copter. Operator input is live in both modes; in ASSIST an arrow key **outranks**
   aim and a held `wasd` outranks CHASE for as long as it is held, otherwise the two sum
   and the view crawls against the input. Assist is inert while paused and with no track.
-- **AUTO.** Position control, copter only: box → `CascadePID` → NED velocity → MAVLink.
-  This is the P6.2 loop, and it is the reason the "deliberately not built" note that used
-  to live in this file is gone.
+- **AUTO.** Position control: box → `CascadePID` → velocity. On a copter that velocity is
+  an NED setpoint over MAVLink — the P6.2 loop, and the reason the "deliberately not built"
+  note that used to live in this file is gone. On the god cam it goes into `set_transform`
+  instead (below). The one state where AUTO is *not* a mode is a copter with no link, which
+  degrades to MANUAL and says `[auto needs the link]` on the instruments.
+
+**AUTO on the god cam** (2026-07-27T23:20Z): same box, same `CascadePID`, same gains — only
+the destination of the velocity differs, so the god cam is the **no-dynamics upper bound of
+the same control law**, not a second law. Useful precisely because the difference between
+the two is then attributable: whatever gap opens between god AUTO and copter AUTO on the
+same scene is flight dynamics, not the controller. Three details:
+
+- It **translates, it does not rotate.** ASSIST aims (`center_delta` pans the view) and at
+  the nadir pitch this panel flies, turning a straight-down camera does not move the target
+  toward the middle of the frame — which is why "follow" on the free cam needed position
+  authority to do anything at all. In AUTO the owed aim correction is *discarded* each tick
+  rather than banked, or the rotation cancels the position error the PID is flying out and
+  the view slews off nadir.
+- **No yaw rotation of the PID output**, unlike `fly_copter`, which rotates by gimbal yaw:
+  the PID's `vx/vy` are SCREEN axes (up, right) and `spectator_basis()` is already
+  view-relative, so they line up by construction at any heading.
+- The usual ties hold: a held `wasd` outranks it, CHASE still closes along the boresight,
+  and the min-AGL escape still fires.
+
+Guarded by `_check_god_auto` in the UI selftest, which is a live check rather than a unit
+one on purpose: with no dynamics to hide a sign error behind, a flipped axis does not
+raise — the camera walks away from the target and gets reported as "auto does not work".
+It flies the real `fly()` against the real server on a fake up-left box and asserts the
+camera moved **toward** it in the view basis (`+3.9 m` along, `−3.9 m` across, pitch
+unchanged). `--pilot spectator --smoke N` runs the same thing end to end on a real car.
 
 ### CHASE: hold the target at a set on-screen size (spectator)
 
@@ -671,7 +825,7 @@ the argv rewrite headless.
 | key→NED signs, **view-relative `wasd` through the real projection**, `_f` missing-vs-zero, maintained-vs-delivered overlay (amber, thick enough, brackets not a closed box) | `tests/test_pilot_modes.py` | nothing (carla egg importable) |
 | aim law: pan-not-snap, no overshoot, one correction per frozen box | `tests/test_center_delta.py` | nothing |
 | reload argv rewrite | `tests/test_reload_argv.py` | nothing |
-| mode switching, AUTO refusing without a copter, `oracle`+caption refusing, spawn determinism, cars actually driving | `carla_debug_ui.py --selftest` | a live CARLA |
+| mode switching, AUTO engaging on the god cam and refusing on a linkless copter, **god AUTO flying toward the box** (direction, in the view basis), `oracle`+caption refusing, spawn determinism, cars actually driving | `carla_debug_ui.py --selftest` | a live CARLA |
 | launch/close/relaunch, Ctrl+C exit | `tests/test_carla_lifecycle.py` | `CARLA_LIFECYCLE_TEST=1` + CARLA |
 
 ## What this cannot tell you

@@ -16,6 +16,7 @@ import time
 from pymavlink import mavutil
 
 GUIDED = 4  # copter custom mode
+LOITER = 5  # only used to bounce out of GUIDED and back (see reinit_guided)
 
 
 def wait_ack(m, command, timeout=5):
@@ -64,16 +65,80 @@ def connect(url="tcp:127.0.0.1:5760", rate_hz=20):
 # not by WPNAV_ACCEL -- a_max = g*tan(ANGLE_MAX) -- and above ~60 deg a 2:1-thrust
 # copter can no longer hold altitude while leaning. So: 60 deg (17 m/s^2 of authority)
 # and a 15 m/s cruise, which reverses in ~1.8 s.
-SPORT_PARAMS = {
-    "ANGLE_MAX": 6000.0,      # cdeg lean limit (stock 3000) -- this is the accel authority
-    "WPNAV_ACCEL": 1700.0,    # cm/s^2 horizontal (stock 250); g*tan(60) is the real ceiling
-    "WPNAV_ACCEL_Z": 600.0,   # cm/s^2 vertical (stock 100)
-    "WPNAV_SPEED": 1500.0,    # cm/s horizontal cruise (stock 1000) -- lower ON PURPOSE
-    "WPNAV_SPEED_UP": 500.0,  # cm/s climb (stock 250)
-    "WPNAV_SPEED_DN": 400.0,  # cm/s descent (stock 150)
-    "WPNAV_JERK": 60.0,       # m/s^3 (stock 5) -- otherwise jerk re-imposes the old ramp
-    "ATC_INPUT_TC": 0.03,     # s of attitude smoothing (stock 0.15)
+#
+# AIRFRAMES is the comparison surface: one entry per drone "type", each spelling the
+# SAME key set. Spelling every key in every profile is load-bearing, not tidiness --
+# ArduPilot params are PERSISTENT, so a profile that omits a key inherits whatever the
+# previous arm left there and "switching back" silently does not switch back.
+# `v_max` is the m/s the operator stick and CHASE are allowed to command; it tracks
+# WPNAV_SPEED, because asking for more than the airframe's cruise limit commands a lie.
+# The third drone type is NOT here: it is `--pilot spectator`, a camera on a stick with
+# no autopilot at all (see AIRFRAME_GOD_NOTE below).
+AIRFRAMES = {
+    # The panel's default since P6.1, and the one the P6.2-era demos flew.
+    "sport": {
+        "v_max": 15.0,
+        "params": {
+            "ANGLE_MAX": 6000.0,      # cdeg lean limit (stock 3000) -- the accel authority
+            "WPNAV_ACCEL": 1700.0,    # cm/s^2 horizontal (stock 250); g*tan(60) is the ceiling
+            "WPNAV_ACCEL_Z": 600.0,   # cm/s^2 vertical (stock 100)
+            "WPNAV_SPEED": 1500.0,    # cm/s horizontal cruise (stock 1000) -- lower ON PURPOSE
+            "WPNAV_SPEED_UP": 500.0,  # cm/s climb (stock 250)
+            "WPNAV_SPEED_DN": 400.0,  # cm/s descent (stock 150)
+            "WPNAV_JERK": 60.0,       # m/s^3 (stock 5) -- else jerk re-imposes the old ramp
+            "PSC_JERK_XY": 5.0,       # m/s^3, STOCK: WPNAV_JERK does not shape a GUIDED
+                                      # velocity setpoint, this one does. Left stock so the
+                                      # sport ramp stays the soft one the demos flew.
+            "ATC_INPUT_TC": 0.03,     # s of attitude smoothing (stock 0.15)
+            "ATC_ACCEL_R_MAX": 110000.0,   # cdeg/s^2 -- stock, i.e. sport does not touch these
+            "ATC_ACCEL_P_MAX": 110000.0,
+        },
+    },
+    # Elite/racing airframe, and the numbers below are MEASURED on this SITL model
+    # (airframe_step.py, 2026-07-27), not derived -- the derivation was wrong twice:
+    #   * a_max is NOT g*tan(ANGLE_MAX). ArduCopter separately caps lean to the angle at
+    #     which it can still hold altitude (get_althold_lean_angle_max), which on this
+    #     quad settles near 53 deg = 13 m/s^2, whatever ANGLE_MAX says. Asking for 65 deg
+    #     is free, it just is not granted.
+    #   * top speed is drag-bound at ~20 m/s. SITL's quad drag is a COMPILED frame
+    #     constant (SIM_Frame.cpp model.refSpd, no SIM_ param), and doubling thrust with
+    #     SIM_ENGINE_MUL=2 bought 19.7 -> 20.4 m/s, i.e. nothing. So a cruise above ~20
+    #     is uncommandable: the copter saturates and the velocity controller hunts
+    #     +-1 m/s forever, which looks like a bug to whoever is flying it.
+    # Hence a cruise of 18 m/s, deliberately UNDER the ceiling, with the difference from
+    # sport carried by the ramp rather than the top end: PSC_JERK_XY is the knob that
+    # actually shapes a GUIDED velocity setpoint (WPNAV_JERK does not), and at stock 5 it
+    # is what made "elite" ramp no faster than sport. ATC_ACCEL_*_MAX is the rate the
+    # attitude controller may CHANGE lean at -- without it the lean limit is reachable but
+    # slow to reach, which is the same sluggishness one rung down.
+    "elite": {
+        "v_max": 18.0,
+        "params": {
+            "ANGLE_MAX": 6500.0,      # granted only up to the althold cap, ~53 deg here
+            "WPNAV_ACCEL": 2100.0,    # more than the lean cap can deliver, on purpose
+            "WPNAV_ACCEL_Z": 1000.0,
+            "WPNAV_SPEED": 1800.0,    # under the ~20 m/s drag ceiling, else it hunts
+            "WPNAV_SPEED_UP": 1000.0,
+            "WPNAV_SPEED_DN": 800.0,
+            "WPNAV_JERK": 200.0,
+            "PSC_JERK_XY": 30.0,      # the one that matters on the velocity path
+            "ATC_INPUT_TC": 0.01,
+            "ATC_ACCEL_R_MAX": 250000.0,
+            "ATC_ACCEL_P_MAX": 250000.0,
+        },
+    },
 }
+# Why there is no "god" airframe in this dict: no ArduCopter param removes inertia. The
+# accel ceiling is thrust-and-lean (above), the velocity setpoint is still shaped by
+# pos_control, and the loop still has its own delay -- a frictionless copter would mean
+# editing SITL's multicopter model, not setting params. The free-cam drone is therefore
+# the SPECTATOR pilot, which teleports the camera by set_transform at slider speed (up to
+# 300 m/s) with no autopilot in the path at all. It is a no-dynamics UPPER BOUND, not a
+# third airframe: it differs from the copter arms in TWO ways at once (no dynamics AND a
+# different control path -- CHASE/center_delta instead of CascadePID -> MAVLink), so a
+# comparison against it bounds the cost of flight dynamics, it does not isolate it.
+AIRFRAME_GOD_NOTE = "god mode = --pilot spectator (free cam, no autopilot)"
+SPORT_PARAMS = AIRFRAMES["sport"]["params"]   # kept: the name predates the dict
 
 
 def set_params(m, params, timeout=2.0):
@@ -147,6 +212,65 @@ def set_guided(m, tries=60):
             return True
         time.sleep(0.5)
     return False
+
+
+def match_alt(m, alt, tol=1.5, timeout=30, speedup=1.0, note=None):
+    """Fly an ALREADY-AIRBORNE copter to `alt` m AGL, holding n/e. Returns alt reached.
+
+    The other half of "take off to where the camera is": arm_and_takeoff reuses an
+    airborne copter as-is (NAV_TAKEOFF is rejected once it is not land_complete), so
+    handing the free cam over to a copter that is already up would keep the copter's
+    altitude and drop the view. A position setpoint at the current n/e with a new d,
+    resent at 5 Hz for the same 3 s timeout reason as reset_to_origin, and sped up for
+    the same reason as the takeoff climb: it is real physics, ~5 m/s of WPNAV_SPEED_UP.
+    """
+    t0 = time.time()
+    reached = float("nan")
+    if speedup > 1.0:
+        set_params(m, {"SIM_SPEEDUP": float(speedup)})
+    said = None
+    try:
+        while time.time() - t0 < timeout:
+            msg = m.recv_match(type="LOCAL_POSITION_NED", blocking=True, timeout=1)
+            if msg is None:
+                continue
+            reached = -msg.z
+            if note is not None and round(reached) != said:
+                said = round(reached)
+                note(f"matching camera altitude {reached:.0f}/{alt:.0f} m")
+            if abs(reached - alt) < tol:
+                return reached
+            m.mav.set_position_target_local_ned_send(
+                0, m.target_system, m.target_component,
+                mavutil.mavlink.MAV_FRAME_LOCAL_NED,
+                0b0000110111111000,      # position-only (x,y,z); ignore vel/accel/yaw
+                msg.x, msg.y, -alt, 0, 0, 0, 0, 0, 0, 0, 0)
+            time.sleep(0.2)
+    finally:
+        if speedup > 1.0:
+            set_params(m, {"SIM_SPEEDUP": 1.0})
+    return reached
+
+
+def reinit_guided(m, timeout=5.0):
+    """Bounce GUIDED -> LOITER -> GUIDED so pos_control re-reads the WPNAV_* limits.
+
+    Only for an AIRBORNE copter. pos_control latches the speed/accel limits at mode
+    init, so PARAM_SET alone changes the airframe of the *next* mode entry and nothing
+    about the flight in progress -- which is how switching profiles between two legs
+    silently measures the first profile twice. Returns True if GUIDED came back.
+
+    Do not call this on a landed-but-armed copter: setting a mode there disarms it
+    (see arm_and_takeoff).
+    """
+    m.mav.set_mode_send(m.target_system,
+                        mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, LOITER)
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        hb = m.recv_match(type="HEARTBEAT", blocking=True, timeout=1)
+        if hb and hb.custom_mode == LOITER:
+            break
+    return set_guided(m, tries=10)
 
 
 def arm(m, tries=60):

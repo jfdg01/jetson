@@ -27,7 +27,8 @@ asks and each one is a different demo:
             manual = operator has sole authority. assist = the model aims (gimbal
             only, never position). auto = closed loop, the delivered box drives the
             copter through CascadePID -> LOCAL_NED velocity, the same path
-            run_p62_flight measured (P6.2). auto needs PILOT=copter.
+            run_p62_flight measured (P6.2). On the god cam auto flies the same PID
+            into set_transform -- no dynamics, same law.
 
     .venv-ft/bin/python runners/carla_debug_ui.py         # starts CARLA if needed
     .venv-ft/bin/python runners/carla_debug_ui.py --pilot copter    # + SITL
@@ -161,7 +162,7 @@ RAIL_W, INSTR_W = 470, 580
 # exists -- see the NEXT/badge block in show_preview for who is satisfied when.
 NEXT_TIP = {
     1: "step 1 -- spawn cars, or the nadir view has nothing to follow",
-    2: "step 2 -- arm the copter (or stay spectator and fly the camera by hand)",
+    2: "step 2 -- pick a drone: sport or elite (or stay god and fly the camera by hand)",
     3: "step 3 -- Shift-click a car in the view, or type a caption and press follow",
     4: "step 4 -- press deliver (g). That press IS the operator's command",
     5: "step 5 -- pick assist or auto to close the loop",
@@ -191,7 +192,11 @@ REMOTE_MMPROJ = f"{REMOTE_DIR}/mmproj-phase3-terse100eos-1024-f16.gguf"
 # grounding wants more pixels on target (see ORIN_GROUND_RES), SAM2 carry is 99.4% of
 # full IoU at image_size 640 for 2.5x the throughput.
 EXP3_DIR = Path(__file__).resolve().parent.parent / "experiments" / "2026-07-24-point-crop-select"
-CARRY_BRIDGE = "cd ~/sam2-bench && ./.venv/bin/python -u carry_ssh_bridge.py --image-size {size}{trt}"
+CARRY_BRIDGE = "cd ~/sam2-bench && ./.venv/bin/python -u carry_ssh_bridge.py --image-size {size}{trt}{model}"
+# Empty = the bridge's own default, sam2.1-hiera-tiny, which is the deployed carry.
+# Set by --carry-model at launch (EXP-9: hiera-small is no better and its TRT engine
+# failed the parity gate, so a non-default model also gives up the TRT encoder below).
+CARRY_MODEL = ""
 # EXP-9's adopted lever: the fp16 TensorRT image encoder, +19.5% carry rate (173.7 -> 145.4 ms,
 # 5.76 -> 6.88 Hz) for a paired median IoU delta of exactly 0.0000 [CI95 0.0000, +0.0007] over 38
 # clips, PASS unchanged. Keyed by size because a TRT engine's input shape is BAKED IN at build
@@ -202,8 +207,12 @@ CARRY_TRT_PLANS = {640: "enc640.plan"}
 
 
 def _bridge_cmd(size: int) -> str:
-    plan = CARRY_TRT_PLANS.get(int(size))
-    return CARRY_BRIDGE.format(size=int(size), trt=f" --trt-encoder {plan}" if plan else "")
+    # ponytail: the TRT plans are keyed by size for the default model only -- enc640_small.plan
+    # exists but FAILED EXP-9's parity gate, so any --carry-model runs eager.
+    plan = CARRY_TRT_PLANS.get(int(size)) if not CARRY_MODEL else None
+    return CARRY_BRIDGE.format(size=int(size),
+                               trt=f" --trt-encoder {plan}" if plan else "",
+                               model=f" --model {CARRY_MODEL}" if CARRY_MODEL else "")
 # 512 IS EXP-2's operating point, not a compromise below it: EXP-2's winning PT arm never
 # overrides select_p55's `ROI_RES = 512`, so its "256 px crop" is a 256 px native window
 # upscaled 2x to 512. The 1024 in EXP-2 is its whole-frame NL baseline (`MAX_SIDE`), which
@@ -234,13 +243,17 @@ MAVLINK_URL = "tcp:127.0.0.1:5760"
 COPTER_ALT = 45.0        # m AGL. P6.2-DELIVERY flew 45 m nadir. Note G6: q8_0 is
                          # non-discriminative on a car at that range, which is why
                          # the click designator (EXP-3 point crop) exists.
-# SIM_SPEEDUP for the takeoff climb ONLY, so "arm + takeoff" reads as spawning the
+# SIM_SPEEDUP for the takeoff climb ONLY, so picking a copter mode reads as spawning the
 # copter rather than watching it climb. 10x turns 45 m at 5 m/s into ~1 s of wall
 # clock; measured 10.04x against SITL's own clock, and it restores to 1.0 after.
 # Do not raise it much further: SITL's physics is a fixed 1200 Hz of SIM_RATE_HZ, so
 # past the point where one box can produce that many steps per wall second the
 # speedup silently stops being real.
 ARM_SPEEDUP = 10.0
+# Handing the god cam over to a copter climbs to where the CAMERA is, not to --alt, so
+# the view does not jump on a mode switch. Below this the camera is down among the
+# buildings, where "take off to my altitude" is a rooftop, so --alt wins instead.
+MIN_HANDOFF_ALT = 10.0
 MANUAL_V_MAX = 15.0      # m/s cap on operator velocity commands (the fly slider
                          # goes to 300, which is a spectator speed, not a copter one).
                          # Matches SPORT_PARAMS["WPNAV_SPEED"] = 1500 cm/s: asking for
@@ -268,6 +281,37 @@ AUTO_MAX_V = 8.0
 # ponytail: deadband before D. Add the D term if a MOVING target still rings.
 AUTO_DEADBAND_PX = 24.0
 FOLLOW_MODES = ("manual", "assist", "auto")
+# VIEW: which control law AUTO flies, NOT where the camera points -- the look angle
+# stays the operator's and no switch here moves it. nadir = the P6.2 geometry, where
+# rotating cannot centre a target, so AUTO translates (the PID's screen axes ARE the
+# ground plane). normal = the oblique look, where rotating DOES centre it, so AUTO aims
+# and then closes along the boresight -- the aim+CHASE law spectator ASSIST already
+# flew, given position authority. Picking the law that does not match the angle you are
+# actually at is legal and will fly badly; that is the operator's call to make.
+VIEW_MODES = ("nadir", "normal")
+# nadir AUTO's approach heuristic. Off nadir the lateral PID is not just wrong, it is
+# meaningless -- its screen axes are the ground plane only when the camera looks down --
+# so AUTO first EARNS the geometry it needs: aim at the target and fly at it flat out,
+# horizontally. Level flight shrinks ground range and leaves altitude alone, so the look
+# angle steepens on its own (pitch = -atan(alt / range), range -> 0) and the view arrives
+# overhead. The approach speed is the airframe's own cruise cap, i.e. "as fast as this
+# thing goes", and MANUAL_V_MAX is rebound per airframe so it is read live, not captured.
+# 5 deg of slack, not 0: at 45 m AGL that is ~4 m of ground offset, inside what the
+# lateral PID's 24 px deadband already calls centred, and pitch is clamped at -89 on the
+# free cam so an exact -90 is never reachable there anyway.
+# ponytail: open-loop approach, no braking -- it runs flat out until the angle gate
+# trips, so a fast target can be overflown and re-approached from the far side. Add a
+# range-scaled taper (chase_speed's exp(err/2) is the one already here) if it hunts.
+NADIR_TOL = 5.0
+# How centred AIM has to get before CLOSE takes over: the box centre inside the middle
+# 25% of the frame, i.e. +/-12.5% off centre. Deliberately far looser than the PID's
+# 24 px deadband, which is a HOLD tolerance for a settled follow and much too tight to
+# be an approach trigger -- at 24 px the aim easing cannot hold it while the camera is
+# also translating, so the stage gate flickered and the approach stuttered. Anything
+# this close is close enough for "forward" to be the line to the target; the remaining
+# offset is a heading correction aim makes during the run.
+AIM_FRAC = 0.25
+AIM_TOL_PX = AIM_FRAC / 2 * min(CAM_W, CAM_H)
 # "to origin" is flown by the command loop, not by a blocking helper -- these are its
 # arrival test and its give-up. 3 m is reset_to_origin's own tolerance; 60 s covers the
 # ~150 m a chased copter ends up from origin at AUTO_MAX_V with margin.
@@ -303,6 +347,37 @@ def center_delta(box, w=CAM_W, h=CAM_H, fov=CAM_FOV):
     f = w / (2.0 * math.tan(math.radians(fov) / 2.0))
     return (math.degrees(math.atan2(px - w / 2, f)),
             -math.degrees(math.atan2(py - h / 2, f)))
+
+
+def nadir_stage(box, active, at_nadir, prev):
+    """AIM -> CLOSE, latched. Returns "aiming" / "closing" / None.
+
+    The gate to START closing is wide (the middle AIM_FRAC of the frame) and it only
+    has to be passed ONCE: `prev == "closing"` keeps the approach alive afterwards.
+    Re-testing it every tick was the bug -- the aim easing never holds a target at
+    exactly dead centre while the camera translates, so a tight gate flickered and
+    the approach stuttered between aiming and flying. Aim keeps correcting during the
+    approach regardless; drifting off centre is a heading correction, not a reason to
+    stop. The latch drops on the things that genuinely invalidate it: nadir reached,
+    box lost, AUTO off.
+    """
+    if not active or at_nadir or box is None:
+        return None
+    return "closing" if prev == "closing" or centred(box, AIM_TOL_PX) else "aiming"
+
+
+def centred(box, tol=AUTO_DEADBAND_PX):
+    """Is the box inside the deadband at frame centre? None (no box) is not centred.
+
+    One definition of "centred" for the whole panel: what stops the lateral PID
+    fighting a settled follow is the same thing that says nadir AUTO may stop aiming
+    and start flying. Two copies of this test could drift apart into a loop that aims
+    and closes at once, which is a curve, not an approach.
+    """
+    if box is None:
+        return False
+    return math.hypot((box[0] + box[2]) / 2 - CAM_W / 2,
+                      (box[1] + box[3]) / 2 - CAM_H / 2) < tol
 
 
 def ease(remaining, dt):
@@ -377,6 +452,42 @@ def manual_velocity(held, v, yaw_deg=0.0):
     ve = (f * s + r * c) * v
     vd = (("q" in held) - ("e" in held)) * v
     return vn, ve, vd
+
+
+def handoff_pose(t, fallback_alt):
+    """(gimbal yaw, gimbal pitch, takeoff alt) that keeps the god cam's view on a switch.
+
+    The drone selector's continuity rule, in one place because it is the part with a
+    wrong answer available: the copter's look angle is `pilot["gim"]`, not the camera
+    transform, so a switch that forgets to copy it snaps the view to nadir/north --
+    which is what the three old buttons did. Pitch clamps into the gimbal's [-90, 0]:
+    a camera looking up has no copter equivalent, so nose-up becomes level.
+    """
+    return (t.rotation.yaw,
+            max(-90.0, min(0.0, t.rotation.pitch)),
+            t.location.z if t.location.z >= MIN_HANDOFF_ALT else fallback_alt)
+
+
+def spectator_basis(t):
+    """(forward, right, up) the free-cam pilot translates along, for a pose `t`.
+
+    Spectator mode only, and it is the free-cam answer to `manual_velocity`: fly it
+    like a drone, not like a free-look camera. `wasd` moves in the HORIZONTAL plane
+    along the heading and `qe` is pure world altitude, which is the same thing the
+    keys mean in copter mode.
+
+    The camera's own basis used to be taken raw, and at the nadir pitch this panel
+    flies at `get_forward_vector()` points at the GROUND -- so `w` dived into the road
+    and `qe` slid sideways. The RIGHT vector is the reliable horizontal one (pitch does
+    not tilt it, and roll is pinned to 0 at every resync), so forward is derived from
+    it by rotating -90 in yaw instead of from a vector that degenerates to nothing
+    exactly when the view is flat.
+    """
+    right = t.get_right_vector()
+    rn = math.hypot(right.x, right.y) or 1.0
+    right = carla.Vector3D(right.x / rn, right.y / rn, 0.0)
+    return (carla.Vector3D(right.y, -right.x, 0.0), right,
+            carla.Vector3D(0.0, 0.0, 1.0))
 
 
 def primary_monitor(root):
@@ -915,6 +1026,10 @@ def main():
     ap.add_argument("--pilot", choices=("spectator", "copter"), default="spectator",
                     help="spectator = fly a camera on a stick; copter = arm SITL and "
                          "slave the camera to the pose it reports (P6.1)")
+    ap.add_argument("--airframe", choices=("sport", "elite"), default="sport",
+                    help="copter airframe limits (sitl_fly_leg.AIRFRAMES): sport = the "
+                         "P6.1-era demo copter, elite = racing lean/accel/cruise. The "
+                         "third drone type is not here -- it is --pilot spectator")
     ap.add_argument("--mavlink-url", default=MAVLINK_URL)
     ap.add_argument("--alt", type=float, default=COPTER_ALT,
                     help="copter takeoff altitude, m AGL")
@@ -935,10 +1050,18 @@ def main():
                          "deliver, AUTO-follow for SECONDS, dump an overlay PNG, exit")
     ap.add_argument("--selftest", action="store_true",
                     help="spawn, check they move, clear, exit")
+    ap.add_argument("--carry-model", default="", metavar="ID",
+                    help="SAM2 carry model: a bare hiera size (tiny/small/base-plus/large) "
+                         "or a full HF id. Default = the bridge's sam2.1-hiera-tiny, the "
+                         "deployed carry; anything else also drops the TRT encoder (EXP-9)")
     ap.add_argument("--no-orin-telemetry", action="store_true",
                     help="do not poll the Orin's power rails. Passive (one cat/s over "
                          "one ssh), but a power campaign wants the device untouched")
     args = ap.parse_args()
+    if args.carry_model:
+        global CARRY_MODEL
+        CARRY_MODEL = (args.carry_model if "/" in args.carry_model
+                       else f"facebook/sam2.1-hiera-{args.carry_model}")
 
     client, carla_proc = ensure_carla(args.host, args.port, args.carla)
     # ensure_carla returns None for a server it did not start, which after a hot
@@ -1045,7 +1168,7 @@ def main():
     w2_pilot, w2_move, w2_speed = rrow(w2), rrow(w2), rrow(w2)
     w3_src, w3_click, w3_res, w3_cap, w3_drop = (rrow(w3) for _ in range(5))
     w4_src, w4_go = rrow(w4), rrow(w4)
-    w5_auth = rrow(w5)
+    w5_auth, w5_view = rrow(w5), rrow(w5)
 
     # ---- instruments: ONE column that owns every number -------------------------
     # They were in four places at once (lamps, card headers, a bar across the bottom,
@@ -2033,17 +2156,35 @@ def main():
     # that aimed Phase C at the sky for a month), and the operator's keys become GUIDED
     # velocity setpoints instead of teleports. The gimbal is ours because SITL never
     # sends yaw (R-10) and a nadir camera has nothing to rotate anyway.
-    pilot = {"mode": "spectator", "m": None, "fly": None,
+    pilot = {"mode": "spectator", "airframe": args.airframe, "m": None, "fly": None,
              "ned": (0.0, 0.0, -args.alt), "ned_v": (0.0, 0.0, 0.0),
              "vel": (0.0, 0.0, 0.0), "sent": 0.0,
              "gim": {"pitch": -90.0, "yaw": 0.0}, "pid": None, "hb": "no link",
+             # hold: a bg link op owns the socket for a beat. The render thread's drain
+             # must stand off, because recv_match discards what it is not matching and
+             # would eat that op's own replies (see switch_mode).
+             "hold": False,
              "goto": None, "goto_t": 0.0, "goto_msg": "", "goto_done": False}
 
-    def connect_copter(note):
+    def apply_airframe(m, name, note):
+        """Push a profile's limits and adopt its speed cap. Returns the keys that missed.
+
+        The airframe owns the operator/CHASE cap as well as the autopilot's: commanding
+        more than WPNAV_SPEED asks for something the copter will not fly.
+        """
+        global MANUAL_V_MAX, CHASE_SPEED
+        frame = pilot["fly"].AIRFRAMES[name]
+        MANUAL_V_MAX = CHASE_SPEED = frame["v_max"]
+        pilot["airframe"] = name
+        note(f"SITL: {name} airframe params, {frame['v_max']:.0f} m/s cruise")
+        return [k for k, v in pilot["fly"].set_params(m, frame["params"]).items()
+                if v is None]
+
+    def connect_copter(note, airframe=None):
         """Bring SITL up if needed, arm, take off. Blocking -- called through bg().
 
         Takes ~40 s from cold (SITL boot ~20 s, climb to alt ~20 s) and reports each
-        phase through `note`, because a button that goes quiet for 40 s is
+        phase through `note`, because a control that goes quiet for 40 s is
         indistinguishable from a frozen one -- which is how it was reported.
         """
         import carla_render as cr
@@ -2053,67 +2194,126 @@ def main():
         note("SITL: connecting (boots one if the port is dead, ~20 s)")
         m = pilot["m"] or ensure_sitl(args.mavlink_url)
         pilot["m"] = m
+        pilot["hold"] = True          # this socket is ours until we hand it to fly_copter
+        try:
+            return _connect_copter(m, cr, mavfly, note, airframe)
+        finally:
+            pilot["hold"] = False
+
+    def _connect_copter(m, cr, mavfly, note, airframe):
         # Before GUIDED: pos_control reads the WPNAV_* limits at mode init, so a
         # copter that is already flying keeps the stock sluggish ones.
-        note("SITL: sport params")
-        missed = [k for k, v in mavfly.set_params(m, mavfly.SPORT_PARAMS).items()
-                  if v is None]
-        # Put the copter where the operator is already looking, instead of at the
-        # CARLA origin. Two halves, done two different ways because SITL has no
-        # teleport: the x/y is free (BASE_N/BASE_E is a RENDER offset -- it decides
-        # where the copter's NED frame gets painted in the city, and the autopilot
-        # never hears about it), the altitude is not (the climb is real physics, so
-        # it is bought with SIM_SPEEDUP inside arm_and_takeoff). Sampled BEFORE the
-        # takeoff so the launch point lands under the camera, and offset by the
-        # copter's current NED so an already-airborne one does not jump.
-        here = cam["spec"].get_transform().location
+        missed = apply_airframe(m, airframe or pilot["airframe"], note)
+        # Take the whole pose over from the camera, instead of dropping the operator at
+        # the CARLA origin looking down. Three pieces, three mechanisms, because SITL
+        # has no teleport:
+        #   x/y  -- free: BASE_N/BASE_E is a RENDER offset, it decides where the
+        #           copter's NED frame gets painted in the city and the autopilot never
+        #           hears about it. Offset by the copter's current NED so an
+        #           already-airborne one does not jump.
+        #           NOT preserved on the way back (copter -> god is free, the actor
+        #           already holds the pose) -- see go_spectator.
+        #   alt  -- real physics either way, bought with SIM_SPEEDUP: the climb inside
+        #           arm_and_takeoff from the ground, match_alt if the copter is already
+        #           up (NAV_TAKEOFF is rejected once it is not land_complete, so an
+        #           airborne copter would otherwise keep ITS altitude and drop the view).
+        #   look -- the copter's view IS pilot["gim"], so seed it from where the
+        #           spectator was pointing (handoff_pose).
+        # Sampled BEFORE the takeoff so the launch point lands under the camera.
+        here = cam["spec"].get_transform()
         pos = m.recv_match(type="LOCAL_POSITION_NED", blocking=True, timeout=5)
         n0, e0 = (pos.x, pos.y) if pos is not None else (0.0, 0.0)
-        cr.BASE_N, cr.BASE_E = here.x - n0, here.y - e0
+        cr.BASE_N, cr.BASE_E = here.location.x - n0, here.location.y - e0
+        pilot["gim"]["yaw"], pilot["gim"]["pitch"], alt = handoff_pose(here, args.alt)
         # reuses one already airborne
-        reached = mavfly.arm_and_takeoff(m, args.alt, note=note, speedup=ARM_SPEEDUP)
+        reached = mavfly.arm_and_takeoff(m, alt, note=note, speedup=ARM_SPEEDUP)
+        if abs(reached - alt) > 2.0:
+            reached = mavfly.match_alt(m, alt, note=note, speedup=ARM_SPEEDUP)
         pilot["mode"] = "copter"
         cam["t"] = None
         note_missed = f", params not applied: {','.join(missed)}" if missed else ""
         return f"copter airborne at {reached:.1f} m, camera slaved{note_missed}"
 
     def go_spectator():
-        """Hand the stick back. The copter is left hovering in GUIDED, not landed."""
+        """Hand the stick back. The copter is left hovering in GUIDED, not landed.
+
+        cam["t"] = None is the pose handoff: the local cache is dropped, so the next
+        fly_spectator() resyncs off the server-side actor -- which the copter has been
+        slaving, so the free cam picks up exactly the position and look angle the copter
+        was flying. Nothing to copy across, the actor already holds it.
+        """
         if pilot["m"] is not None:
             pilot["fly"].send_velocity(pilot["m"], 0.0, 0.0)
         pilot["mode"] = "spectator"
         cam["t"] = None
-        return "spectator: flying the camera directly"
+        return "god: free cam, no autopilot in the loop"
 
-    def do_land():
-        if pilot["m"] is None:
-            return "no copter"
-        from pymavlink import mavutil
-        m = pilot["m"]
-        m.mav.command_long_send(m.target_system, m.target_component,
-                                mavutil.mavlink.MAV_CMD_NAV_LAND,
-                                0, 0, 0, 0, 0, 0, 0, 0)
-        pilot["mode"] = "spectator"       # stop slaving to a descending copter
-        return "LAND commanded (pilot back to spectator)"
+    def switch_mode(name, note):
+        """The selector's dispatch: god = free cam, sport/elite = that airframe, airborne.
+
+        Position and look angle carry across every one of these switches, which is the
+        point of a selector over the old arm/spectator/land buttons -- see go_spectator
+        (copter -> god) and connect_copter (god -> copter) for the two halves.
+
+        Three costs, deliberately different: god is instant, sport <-> elite is ~1 s
+        (same aircraft, same pose -- only the limits change), and god -> copter is the
+        ~40 s one because SITL has to boot and the copter has to physically climb.
+        """
+        if name == "god":
+            return go_spectator()
+        if pilot["mode"] == "copter" and pilot["m"] is not None:
+            # Already flying: re-running connect_copter here would re-read the pose,
+            # re-check the altitude and re-confirm an arm that already happened, for a
+            # switch whose only content is a param set. The hold is what makes it fast:
+            # fly_copter's drain runs on the render thread and recv_match THROWS AWAY
+            # every message it is not matching, so it ate the PARAM_VALUE readbacks and
+            # set_params paid its 2 s timeout on every key -- ~20 s of a switch that is
+            # a handful of RPCs. Pausing the drain for that beat is well inside the 3 s
+            # GUIDED setpoint expiry.
+            pilot["hold"] = True
+            try:
+                missed = apply_airframe(pilot["m"], name, note)
+                # pos_control latched the OLD profile's limits when GUIDED was entered,
+                # so a copter in the air keeps flying the previous airframe until it
+                # re-enters.
+                note(f"{name}: re-entering GUIDED so the new limits take")
+                if not pilot["fly"].reinit_guided(pilot["m"]):
+                    return f"{name} params set but never got back into GUIDED"
+            finally:
+                pilot["hold"] = False
+            return (f"{name} airframe, {MANUAL_V_MAX:.0f} m/s cruise"
+                    + (f", params not applied: {','.join(missed)}" if missed else ""))
+        return connect_copter(note, airframe=name)
 
     def do_to_origin():
         """Hand the flight home to the command loop. Instant, so no bg() at all."""
         if pilot["m"] is None or pilot["mode"] != "copter":
-            status.config(text="no copter -- 'arm + takeoff' first")
+            status.config(text="no copter -- pick sport or elite first")
             return
         pilot["goto"], pilot["goto_t"] = (0.0, 0.0, -args.alt), time.time()
 
-    tk.Button(w2_pilot, text="arm + takeoff",
-              command=lambda: bg(status, connect_copter, note, link=True,
-                                 what="arm + takeoff: SITL boot + climb, ~40 s")
-              ).pack(side=tk.LEFT)
-    tk.Button(w2_pilot, text="spectator",
-              command=lambda: bg(status, go_spectator, link=True)).pack(side=tk.LEFT,
-                                                                       padx=(4, 0))
-    tk.Button(w2_move, text="to origin", command=do_to_origin).pack(side=tk.LEFT)
-    tk.Button(w2_move, text="land",
-              command=lambda: bg(status, do_land, link=True)).pack(side=tk.LEFT,
-                                                                   padx=(4, 0))
+    # One selector, not three buttons. The old row was "arm + takeoff" / "spectator" /
+    # "land": land never worked, and takeoff is now implied by picking a copter profile.
+    # These three values ARE the three drone types (CARLA_DEBUG_UI.md), so the row says
+    # which drone you are flying instead of which verb to press next.
+    pmode = tk.StringVar(value="god" if args.pilot == "spectator" else args.airframe)
+    live_mode = {"v": pmode.get()}
+    tk.Label(w2_pilot, text="drone", bg=DARK, fg=MUTED).pack(side=tk.LEFT, padx=(0, 6))
+    seg(w2_pilot, pmode, ("sport", "elite", "god"))
+
+    def on_mode(*_):
+        want = pmode.get()
+        if want == live_mode["v"]:
+            return                      # our own revert below, or a repaint
+        if busy["on"]:
+            status.config(text=f"busy: {busy['what']}")
+            pmode.set(live_mode["v"])   # a lit pill that is not flying is a lie
+            return
+        live_mode["v"] = want
+        bg(status, switch_mode, want, note, link=True,
+           what=f"drone {want}" + ("" if want == "god" else ": SITL boot + climb, ~40 s"))
+
+    pmode.trace_add("write", on_mode)
     def _arm_track():
         """Clear the old track, reap its Orin bridge, and set the WARM/COLD stance.
 
@@ -2276,6 +2476,12 @@ def main():
     tk.Label(w5, text="assist aims the camera. auto flies the copter.",
              bg=DARK, fg=MUTED, anchor=tk.W, font=("TkDefaultFont", 10)
              ).pack(side=tk.TOP, fill=tk.X)
+    view_mode = tk.StringVar(value="nadir")
+    seg(w5_view, view_mode, VIEW_MODES)
+    tk.Label(w5, text="nadir: auto slides sideways. normal: auto aims and closes in. "
+                      "neither moves the camera on its own.",
+             bg=DARK, fg=MUTED, anchor=tk.W, font=("TkDefaultFont", 10)
+             ).pack(side=tk.TOP, fill=tk.X)
 
     # Live feed with the track drawn on it. In-memory PPM into PhotoImage runs at
     # ~115 FPS (no PIL, no disk); a PNG-per-frame round-trip does not. The image
@@ -2403,8 +2609,9 @@ def main():
         # --- the numbers, one line per stage, numbered to match the rail ------------
         cn, ce, _cd = pilot["vel"]
         setw(inum[1], text=f"1 WORLD      {len(spawned)} cars spawned   {fps:.0f} Hz render")
-        setw(inum[2], text=(f"2 PILOT      copter {-pilot['ned'][2]:5.1f} m AGL" if armed
-                            else "2 PILOT      spectator, no copter"))
+        setw(inum[2], text=(f"2 PILOT      {pilot['airframe']} "
+                            f"{-pilot['ned'][2]:5.1f} m AGL" if armed
+                            else "2 PILOT      god cam, no copter"))
         # oracle costs no grounding, so "ground 0 ms" would read as an instant VLM.
         # Say which one produced the box instead -- the ORACLE-designation caveat is
         # the whole reason P6.2-DELIVERY's claim is scoped, and it has to be visible.
@@ -2437,12 +2644,22 @@ def main():
             f"feed {CAM_HZ:.0f} Hz",
             f"disp {preview['disp']:.0f} Hz",
         )))
+        # The selector shows intent; this shows what is actually flying, and repaints the
+        # selector off it -- a switch that failed (SITL never came up, GUIDED refused)
+        # must not leave the wrong pill lit. Skipped while busy, or it would fight the
+        # 40 s connect it is waiting on.
+        drone = "god" if pilot["mode"] == "spectator" else pilot["airframe"]
+        if not busy["on"] and pmode.get() != drone:
+            live_mode["v"] = drone
+            pmode.set(drone)
         # Who is flying, what has been asked for, and which box runs which stage.
         gmodes.config(text="   ".join((
-            f"pilot {pilot['mode']}",
+            f"drone {drone}",
             f"acquire {acquire.get()}" + ("" if track["delivered"] else " (maintaining)"),
             f"designate {designate.get()}",
-            f"follow {fm}" + ("" if fm == follow_mode.get() else " [auto needs copter]"),
+            f"follow {fm}" + ("" if fm == follow_mode.get() else " [auto needs the link]"),
+            f"view {view_mode.get()}" + (f" [{pilot['closing']}]"
+                                         if pilot.get("closing") else ""),
             f"|  ground {ground_res.get()} Orin",
             f"carry {carry_size.get()}" + (f"/crop {CARRY_CROP_SIDE}"
                                            if carry_crop_on.get() else "") + " Orin",
@@ -2485,8 +2702,9 @@ def main():
                              f"cmd {vn:5.1f} {ve:5.1f} {vd:5.1f}"
                              f"   got {(mn**2 + me**2) ** 0.5:4.1f} m/s")
         else:
-            ptel.config(text="spectator: no copter in the loop.\n"
-                             "'arm + takeoff' arms SITL and\nslaves the camera to it.")
+            ptel.config(text="god: free cam, no copter in the loop.\n"
+                             "pick sport or elite to arm SITL\n"
+                             "here and slave the camera to it.")
 
     def do_click_follow(feed_x, feed_y, actor=None):
         v = actor or hit_test_live(feed_x, feed_y)   # actor: --smoke already projected it
@@ -2588,6 +2806,19 @@ def main():
     cam = {"spec": client.get_world().get_spectator(), "t": None, "sensor": None,
            "res": (LIVE_CAM_SIDE, LIVE_CAM_SIDE)}
 
+    def apply_view(*_):
+        """Drop what the old VIEW's law owed. The look angle is NOT touched.
+
+        Pose-preserving like the drone selector: switching view picks which control law
+        AUTO flies, not where the camera points -- that stays the operator's, whatever
+        they had set. So this only clears state the other law charged and this one
+        would misread: an owed rotation, and a CHASE speed whose area history was
+        measured through the other geometry.
+        """
+        aim["yaw"] = aim["pitch"] = aim["chase"] = 0.0
+        aim["areas"].clear()
+    view_mode.trace_add("write", apply_view)
+
     # The spectator is a pose, not a sensor -- it has no pixels to grab. Attaching
     # an RGB camera to it makes the flown view readable, and attach_to means the
     # pose follows for free, including when CarlaUE4's own viewport WASD moves it.
@@ -2668,14 +2899,17 @@ def main():
         return track["box"] if fm in ("assist", "auto") else None
 
     def pilot_follow_mode():
-        """The follow mode actually in force. AUTO with no copter is not a mode.
+        """The follow mode actually in force. AUTO needs something with position authority.
 
-        Reported rather than silently downgraded to assist: AUTO means position
-        authority, and quietly giving the model the camera instead would be a
-        different experiment wearing the same label.
+        The god cam has that authority over itself, so AUTO is legal there too (it flies
+        the same CascadePID, into set_transform instead of into MAVLink -- see
+        spectator_auto). What is not a mode is AUTO on a copter with no link: that is
+        reported rather than silently downgraded to assist, because AUTO means position
+        authority and quietly giving the model the gimbal instead would be a different
+        experiment wearing the same label.
         """
         fm = follow_mode.get()
-        if fm == "auto" and (pilot["mode"] != "copter" or pilot["m"] is None):
+        if fm == "auto" and pilot["mode"] == "copter" and pilot["m"] is None:
             return "manual"
         return fm
 
@@ -2705,9 +2939,44 @@ def main():
         if aim["chase"] and now - aim["seen"] > CHASE_STALE:
             aim["chase"] = 0.0
 
-    def fly_spectator(now):
-        if not held and not (aim["yaw"] or aim["pitch"] or aim["chase"]
-                             or aim["floor"]):
+    def spectator_auto(box):
+        """AUTO for the god cam: (forward, right) m/s that put the box back in the middle.
+
+        The same CascadePID on the same delivered box the copter's AUTO flies, so the two
+        follows are comparable -- the difference is only where the velocity goes: a
+        MAVLink setpoint the autopilot may or may not honour, vs a set_transform that
+        always does. God AUTO is therefore the no-dynamics upper bound of the same control
+        law, not a second control law.
+
+        No yaw rotation here, unlike fly_copter: the PID's axes are SCREEN axes (vx up,
+        vy right) and spectator_basis is already view-relative, so they line up by
+        construction at any heading. Returns None when centred, so a settled follow stops
+        pushing instead of buzzing around the deadband.
+        """
+        if centred(box):
+            return None
+        cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+        if pilot["pid"] is None:
+            from sitl.cascade_pid import CascadePID
+            pilot["pid"] = CascadePID(img_w=CAM_W, img_h=CAM_H, kp_lat=AUTO_KP_LAT,
+                                      max_vx=AUTO_MAX_V, max_vy=AUTO_MAX_V)
+        vel = pilot["pid"].compute({"cx": cx, "cy": cy,
+                                    "w": box[2] - box[0], "h": box[3] - box[1]})
+        return vel["vx"], vel["vy"]
+
+    def fly_spectator(now, box=None):
+        # AUTO translates the camera to centre the box; ASSIST only rotates it. At the
+        # nadir pitch this panel flies, rotating is the wrong verb -- turning a
+        # straight-down camera does not move the target toward the middle of the frame --
+        # which is why "follow" on the god cam needed position authority to work at all.
+        # ...and only at NADIR. In the normal view rotating is the right verb again, so
+        # AUTO falls through to the aim branch below and CHASE closes the range -- which
+        # makes AUTO and ASSIST the same law on the god cam there, honestly so: the free
+        # cam's extra authority is position, and position is what aim+chase already had.
+        auto = (box is not None and pilot_follow_mode() == "auto"
+                and view_mode.get() == "nadir")
+        if not held and not auto and not (aim["yaw"] or aim["pitch"] or aim["chase"]
+                                          or aim["floor"]):
             cam["t"] = None  # resync next time, the view may have moved elsewhere
             fly_t["last"] = None
             return
@@ -2729,8 +2998,7 @@ def main():
             # in; pin it at resync, where it also cleans up the basis vectors.
             cam["t"].rotation.roll = 0.0
         t = cam["t"]
-        fwd, right, up = (t.get_forward_vector(), t.get_right_vector(),
-                          t.get_up_vector())
+        fwd, right, up = spectator_basis(t)
         step = speed.get() * dt
         for k in held & MOVE.keys():
             f, r, u = MOVE[k]
@@ -2740,9 +3008,31 @@ def main():
             dyaw, dpitch = LOOK[k]
             t.rotation.yaw += dyaw * 90 * dt
             t.rotation.pitch = max(-89, min(89, t.rotation.pitch + dpitch * 90 * dt))
+        # AUTO's three nadir stages, in order, because each one needs the one before.
+        # AIM: rotate until the target is in the middle of the frame, and move nothing.
+        # CLOSE: it is centred, so "forward" now IS the line to it -- fly that, level and
+        # flat out, until the look angle has steepened to straight down. LOCK: at nadir
+        # the lateral PID finally means something (its screen axes are the ground plane)
+        # and holds the target there. Aiming first is what makes the approach a straight
+        # line; flying at a target that is off to one side is flying somewhere else.
+        at_nadir = t.rotation.pitch <= -90.0 + NADIR_TOL
+        # also the instruments label: a stuck AIM (the aim branch running and nothing
+        # moving) looks identical to a dead follow, so the stage is worth naming.
+        pilot["closing"] = nadir_stage(box, auto, at_nadir, pilot.get("closing"))
+        closing = pilot["closing"] == "closing"
         # the operator wins the tie: while an arrow is held the model does not fight
         # it, otherwise the two would sum and the view would crawl against the input
-        if not looking:
+        if auto and at_nadir:
+            # AUTO moves the camera instead of turning it, and the two must not both
+            # act: an aim correction rotates the target back toward the middle, which
+            # cancels the position error the PID is flying out and leaves the view
+            # slewing off nadir. Discard the owed rotation rather than bank it.
+            aim["yaw"] = aim["pitch"] = 0.0
+            if not (held & MOVE.keys()):
+                v = spectator_auto(box)
+                if v is not None:
+                    t.location += (fwd * v[0] + right * v[1]) * dt
+        elif not looking:
             dyaw, dpitch = ease((aim["yaw"], aim["pitch"]), dt)
             t.rotation.yaw += dyaw
             t.rotation.pitch = max(-89, min(89, t.rotation.pitch + dpitch))
@@ -2753,8 +3043,13 @@ def main():
         # does change the pixels -- the box grows toward the setpoint, the error
         # shrinks, and it settles on its own. A real closed loop where aim on a
         # frozen box is an open one.
-        # The operator wins the same tie as with look: a held wasd outranks it.
-        if aim["chase"] and not (held & MOVE.keys()):
+        # The operator wins the same tie as with look: a held wasd outranks it, and so
+        # does the nadir approach -- CHASE flies the boresight (so it DESCENDS on a
+        # nose-down view) and the approach is deliberately level. Summing the two would
+        # trade away the altitude the approach needs to steepen the angle at all.
+        if closing and not (held & MOVE.keys()):
+            t.location += fwd * (MANUAL_V_MAX * dt)
+        elif aim["chase"] and not (held & MOVE.keys()):
             t.location += boresight(t.rotation.pitch, t.rotation.yaw) * (aim["chase"] * dt)
         # Min-AGL escape, same operator-wins tie: flying the camera low by hand is
         # a deliberate act, sinking into the road on a nose-down chase is not.
@@ -2797,22 +3092,36 @@ def main():
             # loses it because the gain is too low, until you can see both numbers.
             pilot["ned_v"] = (msg.vx, msg.vy, msg.vz)
         auto = pilot_follow_mode() == "auto"
-        # Gimbal. AUTO still looks straight DOWN -- that is P6.2's geometry and what
-        # the PID's screen axes assume -- and it eases there rather than snapping.
-        # What the operator gets in AUTO is the HEADING only: left/right spins the
+        nadir = view_mode.get() == "nadir"
+        gim = pilot["gim"]
+        # The same three nadir stages the free cam flies -- AIM, then CLOSE, then LOCK --
+        # gated on the gimbal angle here rather than on the camera transform, because the
+        # transform is derived from it below. CLOSE needs AIM to have got the target
+        # roughly centred first: flying full speed at something off to one side is
+        # flying somewhere else. Roughly, and once -- see nadir_stage.
+        at_nadir = gim["pitch"] <= -90.0 + NADIR_TOL
+        pilot["closing"] = nadir_stage(box, auto and nadir, at_nadir,
+                                       pilot.get("closing"))
+        closing = pilot["closing"] == "closing"
+        # `lock` is AUTO's nadir gimbal lock, not AUTO itself: while aiming or closing,
+        # and in the normal view, AUTO aims the gimbal exactly like ASSIST (that is how a
+        # target gets centred when the camera is not looking down) and flies at it.
+        lock = auto and nadir and at_nadir
+        # Gimbal. Under the lock AUTO looks straight DOWN -- that is P6.2's geometry and
+        # what the PID's screen axes assume -- and it eases there rather than snapping.
+        # What the operator gets there is the HEADING only: left/right spins the
         # nadir view and the spin sticks (the PID is rotated by it below, so any
         # heading flies the same as north-up). Up/down is refused, because a pitched
         # camera at an arbitrary heading is not a view this rig can be in.
-        gim = pilot["gim"]
         looking = held & LOOK.keys()
         for k in looking:
             dyaw, dpitch = LOOK[k]
             gim["yaw"] += dyaw * GIMBAL_RATE * dt
-            if not auto:
+            if not lock:
                 gim["pitch"] = max(-89.0, min(0.0,
                                               gim["pitch"] + dpitch * GIMBAL_RATE * dt))
-        if not looking or auto:
-            if auto:
+        if not looking or lock:
+            if lock:
                 owed = (0.0, -90.0 - gim["pitch"])   # pitch home, heading untouched
             elif box is not None:            # ASSIST aims the gimbal, not the copter
                 owed = (aim["yaw"], aim["pitch"])
@@ -2821,11 +3130,11 @@ def main():
             if owed is not None:
                 dyaw, dpitch = ease(owed, dt)
                 gim["yaw"] += dyaw
-                # -90 is reachable in AUTO (that is the setpoint); manual keeps the
-                # -89 stop so yaw still means something under the operator's hand
-                gim["pitch"] = max(-90.0 if auto else -89.0,
+                # -90 is reachable under the lock (that is the setpoint); otherwise the
+                # -89 stop stays so yaw still means something under the operator's hand
+                gim["pitch"] = max(-90.0 if lock else -89.0,
                                    min(0.0, gim["pitch"] + dpitch))
-                if not auto:
+                if not lock:
                     aim["yaw"] -= dyaw
                     aim["pitch"] -= dpitch
         n, e, d = pilot["ned"]
@@ -2841,6 +3150,24 @@ def main():
             # up the screen at any heading.
             vn, ve, vd = manual_velocity(held & MOVE.keys(), v, gim["yaw"])
             pilot["goto"] = None            # operator outranks a goto, same as ASSIST
+        elif closing:
+            # Nadir approach: LEVEL and flat out along the heading. The gimbal above has
+            # the target centred, so screen-up is (cos, sin) in (north, east) -- the same
+            # mapping manual_velocity uses. vd stays 0 on purpose: the altitude is what
+            # turns closing range into a steeper look angle, so spending it defeats it.
+            c = math.cos(math.radians(gim["yaw"]))
+            s = math.sin(math.radians(gim["yaw"]))
+            vn, ve, vd = MANUAL_V_MAX * c, MANUAL_V_MAX * s, 0.0
+        elif auto and not nadir:
+            # Normal view: the gimbal above already put the target on the boresight, so
+            # the copter just closes along it at CHASE's range-scaled speed. Same law
+            # the god cam flies, in NED: boresight is (north, east, UP), vd is down.
+            b, sp = boresight(gim["pitch"], gim["yaw"]), aim["chase"]
+            vn, ve, vd = b.x * sp, b.y * sp, -b.z * sp
+            if -d < CHASE_FLOOR:
+                # ponytail: refuse to sink, no floor_climb latch. A nose-down chase
+                # descends; the copter has no set_transform to be teleported out of it.
+                vd = min(vd, 0.0)
         elif auto and box is not None:
             if pilot["pid"] is None:
                 from sitl.cascade_pid import CascadePID
@@ -2850,7 +3177,7 @@ def main():
             # Same CascadePID -> LOCAL_NED path run_p62_flight flew, on the SAME box
             # the Orin carry published. cy above centre is north; cx right is east.
             cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
-            if math.hypot(cx - CAM_W / 2, cy - CAM_H / 2) < AUTO_DEADBAND_PX:
+            if centred(box):
                 vn, ve, vd = 0.0, 0.0, 0.0   # centred enough: stop fighting
             else:
                 vel = pilot["pid"].compute({"cx": cx, "cy": cy,
@@ -2915,10 +3242,12 @@ def main():
             # its real period swings with window size and load.
             dt = min(now - fly_t["last"], 0.1) if fly_t["last"] else 1 / 60
             fly_t["last"] = now
+            if pilot["hold"]:
+                return          # a link op is mid-conversation on this socket
             if not paused["on"]:
                 fly_copter(now, dt, box)
             return
-        fly_spectator(now)
+        fly_spectator(now, box)
 
     # Tk blocks in C, so SIGINT only lands while Python bytecode runs -- the
     # tick gives the interpreter that chance, and flies the spectator.
@@ -3026,7 +3355,10 @@ def main():
         def smoke_step():
             ph, dt = smoke["phase"], time.time() - smoke["t"]
             if ph == "wait":            # airborne, a frame in hand, a car on screen
-                ready = (pilot["mode"] == "copter" and not busy["on"]
+                # The god cam is ready as soon as a frame exists -- there is no takeoff to
+                # wait for -- which makes `--pilot spectator --smoke N` the cheap way to
+                # exercise the perception + AUTO half with no SITL in the loop.
+                ready = (pilot["mode"] in ("copter", "spectator") and not busy["on"]
                          and latest["bgr"] is not None)
                 pt = nearest_on_screen() if ready else None
                 if pt is None:
@@ -3067,14 +3399,21 @@ def main():
                                  track["on_target"], scale=f.shape[1] / CAM_W,
                                  delivered=track["delivered"])
                     cv2.imwrite(str(p), f)
-                n, e, d = pilot["ned"]
-                mn, me, _ = pilot["ned_v"]
-                cn, ce, _ = pilot["vel"]
+                if pilot["mode"] == "copter":
+                    n, e, d = pilot["ned"]
+                    mn, me, _ = pilot["ned_v"]
+                    cn, ce, _ = pilot["vel"]
+                    where = (f"ned N{n:.1f} E{e:.1f} alt {-d:.1f}"
+                             f"  cmd {(cn**2 + ce**2) ** 0.5:.1f} m/s"
+                             f"  got {(mn**2 + me**2) ** 0.5:.1f} m/s")
+                else:
+                    # no autopilot to ask, and no cmd/got gap either: the god cam always
+                    # flies exactly what the PID asked for
+                    g = cam["spec"].get_transform()
+                    where = (f"god cam x{g.location.x:.1f} y{g.location.y:.1f} "
+                             f"z{g.location.z:.1f} pitch {g.rotation.pitch:.0f}")
                 print(f"smoke OK: {p}\n  {gtimes.cget('text')}\n  {gmodes.cget('text')}"
-                      f"\n  ned N{n:.1f} E{e:.1f} alt {-d:.1f}"
-                      f"  cmd {(cn**2 + ce**2) ** 0.5:.1f} m/s"
-                      f"  got {(mn**2 + me**2) ** 0.5:.1f} m/s"
-                      f"\n  {track['msg']}", flush=True)
+                      f"\n  {where}\n  {track['msg']}", flush=True)
                 closing["want"] = True
                 return
             root.after(500, smoke_step)
@@ -3091,6 +3430,9 @@ def main():
                                           "eff_follow": pilot_follow_mode,
                                           "box": model_box, "press": on_press,
                                           "held": held, "designate": designate,
+                                          "pilot": pilot, "pmode": pmode, "cam": cam,
+                                          "live_mode": live_mode, "fly": fly,
+                                          "latest": latest,
                                           "follow_caption": do_follow,
                                           "close": unpause_on_exit}))
 
@@ -3128,7 +3470,10 @@ def _check_modes(md):
     md["arm"]()
     assert track["delivered"] is False and track["cmd_t"] is None
     follow.set("assist")
-    track["box"] = [10, 10, 20, 20]      # pretend the carry published one
+    track["box"] = [10, 10, 20, 20]      # pretend the carry published one...
+    track["catchup_s"] = 0.0             # ...with its backlog already drained, or
+                                         # model_box's catch-up gate hides it and this
+                                         # selftest fails on a state it never set up
     assert md["box"]() is None, "an undelivered box must not reach a control law"
     md["deliver"]()
     assert track["delivered"] is True and track["cmd_t"] is not None
@@ -3143,10 +3488,16 @@ def _check_modes(md):
     assert track["delivered"] is True and track["cmd_t"] is not None
     assert track["deliver_s"] is None, "cold has not delivered until a box exists"
 
-    # AUTO is position authority; with no copter it must report itself unavailable
-    # rather than quietly steering the camera instead.
+    # AUTO is position authority. The god cam has that over itself, so auto engages
+    # there (same CascadePID, into set_transform); a copter with NO LINK does not, and
+    # must report itself unavailable rather than quietly steering the gimbal instead.
+    was = md["pilot"]["mode"]
+    md["pilot"]["mode"] = "spectator"
     follow.set("auto")
-    assert md["eff_follow"]() == "manual", "auto with no copter must not engage"
+    assert md["eff_follow"]() == "auto", "god cam auto must engage -- it owns its pose"
+    md["pilot"]["mode"] = "copter"                      # pilot["m"] is still None
+    assert md["eff_follow"]() == "manual", "auto on a linkless copter must not engage"
+    md["pilot"]["mode"] = was
     follow.set("assist")
     assert md["eff_follow"]() == "assist"
 
@@ -3179,9 +3530,50 @@ def _check_modes(md):
     print("modes ok")
 
 
+def _check_god_auto(md):
+    """AUTO on the god cam must MOVE the camera, and toward the box.
+
+    The real fly() against the live server, because the god cam has no dynamics to
+    hide a sign error behind: wired backwards, nothing raises -- the camera simply
+    walks away from the target, which gets reported as "auto does not work" rather
+    than as a flipped axis. Displacement is checked in the VIEW basis, since that is
+    what the PID's screen axes mean.
+    """
+    cam, track, pilot = md["cam"], md["track"], md["pilot"]
+    pilot["mode"], pilot["pid"] = "spectator", None
+    md["follow"].set("auto")
+    here = cam["spec"].get_transform().location
+    pose = carla.Transform(carla.Location(here.x, here.y, 60.0),
+                           carla.Rotation(pitch=-90.0, yaw=37.0, roll=0.0))
+    cam["spec"].set_transform(pose)
+    cam["t"] = None                       # resync off the actor, like a mode switch
+    # up-left of centre: the camera owes forward (screen up) and left
+    track["box"] = [CAM_W * 0.15, CAM_H * 0.15, CAM_W * 0.35, CAM_H * 0.35]
+    track["delivered"], track["catchup_s"] = True, 0.0
+    assert md["box"]() is not None, "the fake box must reach the control law"
+    md["fly"]()                           # first tick only resyncs cam["t"] off the
+    x0, y0 = cam["t"].location.x, cam["t"].location.y   # actor, which set_transform
+    start = carla.Transform(cam["t"].location, cam["t"].rotation)   # may not have hit
+    for _ in range(25):
+        md["fly"]()
+        time.sleep(0.02)
+    dx, dy = cam["t"].location.x - x0, cam["t"].location.y - y0
+    fwd, right, _ = spectator_basis(start)
+    along = dx * fwd.x + dy * fwd.y
+    across = dx * right.x + dy * right.y
+    assert along > 0.5, f"god auto must fly toward an up-screen box, got {along:+.2f} m"
+    assert across < -0.5, f"...and toward a left-screen one, got {across:+.2f} m"
+    assert abs(cam["t"].rotation.pitch - start.rotation.pitch) < 1.0, \
+        "auto must translate, not slew the gimbal off nadir"
+    md["follow"].set("manual")
+    track["box"] = None
+    print(f"god auto ok (flew {along:+.1f} m along, {across:+.1f} m across the view)")
+
+
 def _selftest(root, client, spawned, bg, spawn_vehicles, spawn_walkers, clear, md):
     """Spawn through the real buttons, assert the actors exist and move."""
     _check_modes(md)
+    _check_god_auto(md)
     # the worker-thread hop is the one bit the button path adds, so prove a
     # result actually lands back on the widget instead of dying in the thread
     probe = tk.Label(root)
@@ -3192,6 +3584,24 @@ def _selftest(root, client, spawned, bg, spawn_vehicles, spawn_walkers, clear, m
             break
         time.sleep(0.05)
     assert probe.cget("text") == "probe ok", f"bg lost it: {probe.cget('text')!r}"
+
+    # The drone selector, through the real StringVar trace: picking god must hand the
+    # stick back. Only this direction is testable with no SITL (sport/elite boot one),
+    # and it is the direction with a live copter to take the pose off, so it is the one
+    # that used to need a separate button.
+    pilot, pmode = md["pilot"], md["pmode"]
+    pilot["mode"] = "copter"                  # pretend; pilot["m"] is None, so no link
+    md["live_mode"]["v"] = "sport"            # ...and that sport is the lit pill, which
+    pmode.set("sport")                        # is a repaint, not a switch: no SITL here
+    pmode.set("god")
+    for _ in range(50):
+        root.update()
+        if pilot["mode"] == "spectator":
+            break
+        time.sleep(0.05)
+    assert pilot["mode"] == "spectator", "selecting god did not hand the stick back"
+    assert md["cam"]["t"] is None, "the free cam must resync off the actor the copter flew"
+    pmode.set("god")                          # re-selecting the live mode is a no-op
 
     world = client.get_world()
     spawn_vehicles(10)

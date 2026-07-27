@@ -1211,3 +1211,30 @@ changed memory pressure rather than compute. Nothing here measures that. Anythin
 materially faster carry at 640 has to attack memory attention or per-step overhead, and EXP-8 already
 priced the memory ring at ~19.5 ms and rejected the trade. Detail:
 `experiments/2026-07-26-encoder-runtime-capacity/README.md`.
+
+### The panel's drone selector, and god AUTO as the same control law (2026-07-27T23:20Z)
+
+*What:* the demo panel's three pilot buttons (`arm + takeoff`, `spectator`, `land`) collapse into one
+`drone [sport | elite | god]` selector, and **AUTO is legal on the god cam**, flying the same
+`CascadePID` into `set_transform` instead of into `SET_POSITION_TARGET_LOCAL_NED`.
+
+*Why:* comparing drone types is the point of having them, and a switch that teleports the view makes
+the comparison useless — so every switch now carries position, look angle and altitude
+(`carla_render.BASE_N/BASE_E` rebase, `handoff_pose()` into the gimbal, `arm_and_takeoff` +
+`match_alt` under `SIM_SPEEDUP`). AUTO on the god cam is not a second follow: same box, same gains,
+only the destination of the velocity differs, which makes it the **no-dynamics upper bound** of the
+loop P6.2 measured — any gap between god AUTO and copter AUTO on the same scene is flight dynamics,
+not the controller. Before this, "follow" on the free cam could only *aim*, and at nadir rotating a
+straight-down camera does not move the target toward frame centre, so it did nothing visible.
+
+*What was given up:* `land` — GUIDED land left the copter armed on the ground, where `reinit_guided`
+disarms it, so "land then fly again" was already a dead end; to get down, fly down with `q`. Also
+given up: AUTO's old one-line invariant "position control, copter only". The refusal is now the
+narrower and truer one — a copter with **no link** — which is a state the instruments have to name
+(`[auto needs the link]`) rather than a mode that silently does nothing.
+
+*Cost, deliberately uneven:* god instant, sport <-> elite ~1 s, god -> copter ~40 s (SITL boot +
+a real climb). The ~1 s needed the `recv_match` trap fixed a second time: the render thread's drain
+discards what it is not matching and ate `set_params`' `PARAM_VALUE` readbacks, so every param key
+paid its 2 s timeout. `pilot["hold"]` stands the drain off for that beat — a flag, not a lock, since
+a lock would block Tk through the cold connect. Detail: `runners/CARLA_DEBUG_UI.md`.
