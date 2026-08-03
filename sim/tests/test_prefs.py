@@ -9,15 +9,16 @@ from typing import Any
 
 import pytest
 
-# repo root -- computed from this file, so it survives a clone or a git worktree
+# equivalent to /home/gara/jetson, but global
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from sim.prefs import Prefs  # noqa: E402  (import after the path fix that enables it)
+# avoids a linter error
+from sim.prefs import Prefs  # noqa: E402
 
 
 class IntVar:
-    """Fake replication of tkinter.IntVar, copying its timing on purpose: set()
-    stores anything without checking, and get() is where a bad value raises."""
+    """Fake replication of tkinter.IntVar, includes the fact that set() swallows
+    nything without checking, get() then returns a error when the set value is called"""
 
     def __init__(self, value: Any = 0) -> None:
         self._value: Any = value
@@ -29,8 +30,7 @@ class IntVar:
         return int(self._value)
 
 
-# tmp_path is a pytest fixture: a fresh empty directory per test, deleted afterwards.
-# Keeps these tests off the real ~/.config and out of each other's way.
+# tmp_path is a pytest fixture that gives us a temporary directory that gets deleted after this unit test runs
 def test_no_file_yet_means_every_widget_keeps_its_own_default(tmp_path: Path) -> None:
     prefs = Prefs(tmp_path / "never-written.json")
     assert prefs.remember("zoom", IntVar(45)).get() == 45
@@ -44,7 +44,8 @@ def test_a_corrupt_file_is_ignored_not_fatal(tmp_path: Path) -> None:
 
 def test_what_the_operator_set_is_what_they_get_back(tmp_path: Path) -> None:
     path = tmp_path / "prefs.json"
-    first = Prefs(path)   # session one: panel opens
+    # instantiate a Prefs to the path
+    first = Prefs(path)
     zoom = first.remember("zoom", IntVar(45))
     zoom.set(90)  # operator drags the slider
     first.save()

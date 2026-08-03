@@ -43,9 +43,8 @@ class Prefs:
             loaded = json.loads(self.json_path.read_text())
         except (OSError, ValueError):
             return {}
-        # a valid JSON file that is not an object (a bare list, a number) is as
-        # useless as a corrupt one, and pretending otherwise makes the annotation
-        # a lie -- see the note in the module tests.
+        # a valid JSON file that is not an object (a bare list, a number) acts like corrupt
+        # so we check of for a dict which we can actually read
         return loaded if isinstance(loaded, dict) else {}
 
     def remember(self, name: str, widget: Widget) -> Widget:
@@ -62,9 +61,7 @@ class Prefs:
             previous_value: Any = widget.get()
             try:
                 widget.set(self.saved[name])
-                # read it straight back: set() takes junk quietly, get() is where a
-                # stale value from an older build finally raises -- here, where
-                # previous_value is still in hand, not in some later callback.
+                # we get() instantly to check for possible junk in the set
                 widget.get()
             except (TclError, ValueError):
                 widget.set(previous_value)
