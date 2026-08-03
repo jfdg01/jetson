@@ -15,6 +15,8 @@ except ImportError:  # a build without tkinter still gets the pure-Python half
     class TclError(Exception):
         pass
 
+# ~/.config/carla-debug-ui.json -- belongs to the operator, not to a checkout, so a
+# second clone or a git worktree still opens with the same panel.
 PREFS_PATH = Path.home() / ".config" / "carla-debug-ui.json"
 
 
@@ -25,43 +27,45 @@ class Prefs:
     both qualify -- so the registry needs no per-widget code.
     """
 
-    def __init__(self, path=PREFS_PATH):
-        self.path = Path(path)
-        self.saved = self._load()
-        self.remembered = {}
+    def __init__(self, json_path=PREFS_PATH):
+        self.json_path = Path(json_path)
+        self.saved = self._load()   # what the file said at startup; never changes
+        self.widgets = {}           # the live widgets, asked again at save time
 
     def _load(self):
         """Last session's settings, or {} if there is no readable file."""
         try:
-            return json.loads(self.path.read_text())
+            return json.loads(self.json_path.read_text())
         except (OSError, ValueError):
             return {}
 
-    def remember(self, name, var):
-        """Restore `var` from the file, then register it to be written on save().
+    def remember(self, name, widget):
+        """Restore `widget` from the file, then register it to be written on save().
+
+        Stores the widget itself, not widget.get(): save() has to read the value the
+        operator ended up with, not the default it happened to hold at startup.
 
         Call this AFTER the widget's own trace_add, so restoring a value fires the
         same side effects a click would.
         """
-        self.remembered[name] = var
+        self.widgets[name] = widget
         if name in self.saved:
-            was = var.get()
-            # Set-then-get, not a try around set(): tkinter's IntVar.set() accepts
-            # any string and only raises on the read, so a stale "1024px" from an
-            # older build would sit there looking fine until the first get() blew
-            # up in a callback.
+            previous_value = widget.get()
             try:
-                var.set(self.saved[name])
-                var.get()
+                widget.set(self.saved[name])
+                # read it straight back: set() takes junk quietly, get() is where a
+                # stale value from an older build finally raises -- here, where
+                # previous_value is still in hand, not in some later callback.
+                widget.get()
             except (TclError, ValueError):
-                var.set(was)
-        return var
+                widget.set(previous_value)
+        return widget
 
     def save(self):
         """Write every registered variable's current value. Never raises."""
         try:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            self.path.write_text(json.dumps(
-                {k: v.get() for k, v in self.remembered.items()}, indent=1) + "\n")
+            self.json_path.parent.mkdir(parents=True, exist_ok=True)
+            self.json_path.write_text(json.dumps(
+                {k: w.get() for k, w in self.widgets.items()}, indent=1) + "\n")
         except OSError as e:
             print(f"prefs not saved: {e}", flush=True)

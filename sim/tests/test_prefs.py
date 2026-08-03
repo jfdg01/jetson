@@ -8,14 +8,15 @@ from pathlib import Path
 
 import pytest
 
+# repo root -- computed from this file, so it survives a clone or a git worktree
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from sim.prefs import Prefs  # noqa: E402
+from sim.prefs import Prefs  # noqa: E402  (import after the path fix that enables it)
 
 
 class IntVar:
-    """Stand-in for tkinter.IntVar, including the trap: set() swallows anything,
-    get() is where a bad value finally blows up."""
+    """Fake replication of tkinter.IntVar, copying its timing on purpose: set()
+    stores anything without checking, and get() is where a bad value raises."""
 
     def __init__(self, value=0):
         self._value = value
@@ -27,6 +28,8 @@ class IntVar:
         return int(self._value)
 
 
+# tmp_path is a pytest fixture: a fresh empty directory per test, deleted afterwards.
+# Keeps these tests off the real ~/.config and out of each other's way.
 def test_no_file_yet_means_every_widget_keeps_its_own_default(tmp_path):
     prefs = Prefs(tmp_path / "never-written.json")
     assert prefs.remember("zoom", IntVar(45)).get() == 45
@@ -40,7 +43,7 @@ def test_a_corrupt_file_is_ignored_not_fatal(tmp_path):
 
 def test_what_the_operator_set_is_what_they_get_back(tmp_path):
     path = tmp_path / "prefs.json"
-    first = Prefs(path)
+    first = Prefs(path)   # session one: panel opens
     zoom = first.remember("zoom", IntVar(45))
     zoom.set(90)  # operator drags the slider
     first.save()
