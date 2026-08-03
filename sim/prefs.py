@@ -20,7 +20,7 @@ except ImportError:  # a build without tkinter still gets the pure-Python half
 # /jetson independent, global for the user
 PREFS_PATH = Path.home() / ".config" / "carla-debug-ui.json"
 
-
+# a Protocol is just something that requires these particular methods (get and set)
 class Widget(Protocol):
     """The only thing this module needs from a widget: read it, write it."""
     def get(self) -> Any: ...
@@ -28,7 +28,7 @@ class Widget(Protocol):
 
 
 class Prefs:
-    """Reads last session's file on construction; writes the live values on save()."""
+    """Reads last session's file on instantiation; writes the live values on save()."""
 
     def __init__(self, json_path: Path | str = PREFS_PATH) -> None:
         self.json_path: Path = Path(json_path)
@@ -44,7 +44,7 @@ class Prefs:
         except (OSError, ValueError):
             return {}
         # a valid JSON file that is not an object (a bare list, a number) acts like corrupt
-        # so we check of for a dict which we can actually read
+        # so we check for a dict which we can actually read
         return loaded if isinstance(loaded, dict) else {}
 
     def remember(self, name: str, widget: Widget) -> Widget:
@@ -68,7 +68,6 @@ class Prefs:
         return widget
 
     def save(self) -> None:
-        """Write every registered widget's current value. Never raises."""
         try:
             self.json_path.parent.mkdir(parents=True, exist_ok=True)
             self.json_path.write_text(json.dumps(

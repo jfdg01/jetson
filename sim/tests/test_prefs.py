@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-# equivalent to /home/gara/jetson, but global
+# equivalent to /home/gara/jetson when run here, allows worktrees
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 # avoids a linter error
@@ -17,8 +17,9 @@ from sim.prefs import Prefs  # noqa: E402
 
 
 class IntVar:
-    """Fake replication of tkinter.IntVar, includes the fact that set() swallows
-    nything without checking, get() then returns a error when the set value is called"""
+    """Fake replication of tkinter.IntVar, includes the fact that set() saves
+    any wrong value without checking, get() then raises when called and realizes it has set a bad value.
+    the value represent the widgets defaut, which might differ from the saved settings"""
 
     def __init__(self, value: Any = 0) -> None:
         self._value: Any = value
@@ -60,10 +61,7 @@ def test_a_saved_value_the_widget_can_no_longer_take_reverts_to_its_default(tmp_
 
 
 def test_a_file_that_parses_but_is_not_an_object_counts_as_no_file(tmp_path: Path) -> None:
-    """Deliberate departure from the original, which kept whatever json.loads
-    returned. Given `["zoom"]` it would then do `prefs["zoom"]` on a list and raise
-    TypeError -- a crash on startup. Anything that is not an object is no settings.
-    """
+    """ Anything that is not an object is not valid settings. """
     path = tmp_path / "prefs.json"
     path.write_text('["zoom"]')
     assert Prefs(path).remember("zoom", IntVar(45)).get() == 45
