@@ -8,38 +8,47 @@ ponytail: whole file rewritten on save, no partial writes; it is ~15 keys.
 """
 import json
 from pathlib import Path
+from typing import Any, Protocol
 
 try:
     from tkinter import TclError
 except ImportError:  # a build without tkinter still gets the pure-Python half
-    class TclError(Exception):
+    class TclError(Exception):  # type: ignore[no-redef]
         pass
 
-# ~/.config/carla-debug-ui.json -- belongs to the operator, not to a checkout, so a
-# second clone or a git worktree still opens with the same panel.
+# /home/gara/.config/carla-debug-ui.json
+# /jetson independent, global for the user
 PREFS_PATH = Path.home() / ".config" / "carla-debug-ui.json"
 
 
+class Widget(Protocol):
+    """The only thing this module needs from a widget: read it, write it."""
+    def get(self) -> Any: ...
+    def set(self, value: Any) -> None: ...
+
+
 class Prefs:
-    """Reads last session's file on construction; writes the live values on save().
+    """Reads last session's file on construction; writes the live values on save()."""
 
-    A "variable" here is anything with .get()/.set() -- tk variables and tk.Scale
-    both qualify -- so the registry needs no per-widget code.
-    """
+    def __init__(self, json_path: Path | str = PREFS_PATH) -> None:
+        self.json_path: Path = Path(json_path)
+        # what the file said at startup; never changes
+        self.saved: dict[str, Any] = self._load()
+        # the live widgets, asked again at save time
+        self.widgets: dict[str, Widget] = {}
 
-    def __init__(self, json_path=PREFS_PATH):
-        self.json_path = Path(json_path)
-        self.saved = self._load()   # what the file said at startup; never changes
-        self.widgets = {}           # the live widgets, asked again at save time
-
-    def _load(self):
+    def _load(self) -> dict[str, Any]:
         """Last session's settings, or {} if there is no readable file."""
         try:
-            return json.loads(self.json_path.read_text())
+            loaded = json.loads(self.json_path.read_text())
         except (OSError, ValueError):
             return {}
+        # a valid JSON file that is not an object (a bare list, a number) is as
+        # useless as a corrupt one, and pretending otherwise makes the annotation
+        # a lie -- see the note in the module tests.
+        return loaded if isinstance(loaded, dict) else {}
 
-    def remember(self, name, widget):
+    def remember(self, name: str, widget: Widget) -> Widget:
         """Restore `widget` from the file, then register it to be written on save().
 
         Stores the widget itself, not widget.get(): save() has to read the value the
@@ -50,7 +59,7 @@ class Prefs:
         """
         self.widgets[name] = widget
         if name in self.saved:
-            previous_value = widget.get()
+            previous_value: Any = widget.get()
             try:
                 widget.set(self.saved[name])
                 # read it straight back: set() takes junk quietly, get() is where a
@@ -61,8 +70,8 @@ class Prefs:
                 widget.set(previous_value)
         return widget
 
-    def save(self):
-        """Write every registered variable's current value. Never raises."""
+    def save(self) -> None:
+        """Write every registered widget's current value. Never raises."""
         try:
             self.json_path.parent.mkdir(parents=True, exist_ok=True)
             self.json_path.write_text(json.dumps(
