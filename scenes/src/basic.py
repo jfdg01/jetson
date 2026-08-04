@@ -17,7 +17,7 @@ up whatever python is on the path and fails on `import carla`.
 are how we look at the scene, so nothing is lost by never opening a window.
 
     (cd ~/carla/CARLA_0.9.16 && ./CarlaUE4.sh -RenderOffScreen -quality-level=Epic -carla-rpc-port=2000)
-    cd ~/jetson-sim && uv run --python .venv-ft/bin/python scenes/basic.py
+    cd ~/jetson-sim && uv run --python .venv-ft/bin/python scenes/src/basic.py
 """
 import carla
 

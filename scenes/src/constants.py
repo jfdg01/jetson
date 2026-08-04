@@ -39,6 +39,7 @@ QUIT_KEYS: Final[tuple[int, int]] = (ord("q"), 27)   # q, esc
 SWAP_KEY: Final[int] = ord(" ")          # space bar
 
 # --- paths ----------------------------------------------------------------
-# Beside this file, whatever the working directory. Everything scenes/ writes
+# One level up from this file -- the code is in src/, the output is not -- and
+# resolved from the file, not the working directory. Everything scenes/ writes
 # stays under scenes/ -- see CLAUDE.md.
-RUNS: Final[pathlib.Path] = pathlib.Path(__file__).parent / "runs"
+RUNS: Final[pathlib.Path] = pathlib.Path(__file__).parent.parent / "runs"
