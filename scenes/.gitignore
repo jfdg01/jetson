@@ -1,0 +1,2 @@
+# Frame dumps. Local ignore, not the root one -- scenes/ keeps its files to itself.
+runs/
