@@ -7,12 +7,14 @@ client to connect hangs waiting for ticks that will never come. The context
 manager is how that stops being a thing you remember to do.
 """
 import contextlib
+import time
 from collections.abc import Generator
 from typing import cast
 
 import carla
 
-from src.constants import HOST, HZ, PORT, SPAWN_INDEX, SPECTATOR_ALT, TIMEOUT, TOWN, VEHICLE
+from src.constants import (HOST, HZ, MAP_POLL, MAP_TIMEOUT, PORT, SPAWN_INDEX,
+                           SPECTATOR_ALT, TIMEOUT, TOWN, VEHICLE)
 
 
 def pick_map(client: carla.Client, want: str = TOWN) -> str:
@@ -22,6 +24,33 @@ def pick_map(client: carla.Client, want: str = TOWN) -> str:
     if not hit:
         raise SystemExit(f"no map matching {want!r} in {names}")
     return sorted(hit)[0]
+
+
+def load_map(client: carla.Client, path: str, timeout: float = MAP_TIMEOUT) -> carla.World:
+    """Load a map and hand back a world that is actually running that map.
+
+    `load_world` returns before the server has finished swapping episodes, and
+    the handle it returns can still be the old one -- so a scene asking for
+    Town10 right after a Town04 run spawns its car in Town04, on Town04's spawn
+    points, and looks merely odd rather than broken. Nothing raises. Seen here,
+    which is why this waits for the server to agree instead of trusting it.
+
+    Re-asking the client rather than re-reading the same handle is the point:
+    the stale handle keeps reporting the old map indefinitely.
+    """
+    client.load_world(path)
+    # the two sides name maps differently -- get_available_maps says "Town04",
+    # get_map().name says "Carla/Maps/Town04" -- so compare the last segment
+    want = path.rsplit("/", 1)[-1]
+    deadline = time.monotonic() + timeout
+    while True:
+        world = client.get_world()
+        loaded = world.get_map().name
+        if loaded.rsplit("/", 1)[-1] == want:
+            return world
+        if time.monotonic() > deadline:
+            raise SystemExit(f"server still on {loaded!r} {timeout:.0f}s after loading {path!r}")
+        time.sleep(MAP_POLL)
 
 
 @contextlib.contextmanager
@@ -38,7 +67,7 @@ def sync_world(town: str = TOWN, hz: int = HZ, host: str = HOST,
     # return type at all, so pyright cannot call them fully known. A stub gap, not
     # ours: suppressed one line at a time, never module-wide.
     client.set_timeout(TIMEOUT)  # pyright: ignore[reportUnknownMemberType]  # stub has no return type
-    world = client.load_world(pick_map(client, town))
+    world = load_map(client, pick_map(client, town))
 
     original = world.get_settings()
     settings = world.get_settings()

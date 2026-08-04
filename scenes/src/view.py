@@ -164,6 +164,12 @@ def live(world: carla.World, rig: Rig, title: str = "scene",
             key = cv2.waitKey(1)
             if key in QUIT_KEYS:
                 break
+            # The window manager's X destroys the window without telling the
+            # loop: waitKey keeps returning -1, and the next call against the
+            # dead window aborts the run mid-teardown with "NULL guiReceiver".
+            # Asking whether it is still there is the only notification there is
+            if cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) < 1:
+                break
             if key == SWAP_KEY:
                 shown = (shown + 1) % len(names)
             elif key != -1 and on_key:

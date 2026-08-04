@@ -14,6 +14,8 @@ from typing import Final
 # on this box dies in the driver with VK_ERROR_DEVICE_LOST before the port opens.
 HOST: Final[str] = "127.0.0.1"
 PORT: Final[int] = 2000
+MAP_TIMEOUT: Final[float] = 30.0      # seconds to wait for the server to admit which map it loaded
+MAP_POLL: Final[float] = 0.2          # how often to ask it, while waiting
 TIMEOUT: Final[float] = 60.0          # seconds; loading a map is slow and the default is not enough
 
 # --- world ----------------------------------------------------------------
