@@ -12,7 +12,7 @@ from typing import cast
 
 import carla
 
-from constants import HOST, HZ, PORT, SPAWN_INDEX, SPECTATOR_ALT, TIMEOUT, TOWN, VEHICLE
+from src.constants import HOST, HZ, PORT, SPAWN_INDEX, SPECTATOR_ALT, TIMEOUT, TOWN, VEHICLE
 
 
 def pick_map(client: carla.Client, want: str = TOWN) -> str:

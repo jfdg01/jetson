@@ -12,15 +12,18 @@ Nothing here is an experiment: no RESULTS/QUESTIONS/DECISIONS rows, no `experime
 
 ### 2. Layout
 
-Code in `scenes/src/`, everything else beside it: `mypy.ini`, `pyrightconfig.json`, `runs/`. The modules there are flat and imported by bare name (`import view`), not a package -- both checkers are pointed at `src/` so they resolve the same way the interpreter does.
+A scene is a top-level file in `scenes/`; everything a scene is built from is in the `src/` package below it. A scene is written, run, looked at and often thrown away -- `src/` is what the next one starts from, so something moves down there once a second scene wants it, not before.
 
     scenes/
-      src/            constants.py, world.py, view.py, and one file per scene
+      basic.py        a scene: one per file, top level
+      src/            constants.py, world.py, view.py -- the shared parts
       runs/           frame dumps, gitignored
       mypy.ini        the check that gates a commit
       pyrightconfig.json   the one the editor reads, same rules
 
-`constants.RUNS` resolves from `__file__`, one level up out of `src/`, so it does not follow the code around.
+`src/` is a real package and scenes import it as one (`from src import view`). Python puts the script's directory first on the path, so that resolves with no `sys.path` handling anywhere, and both checkers are rooted here to match.
+
+`constants.RUNS` resolves from `__file__`, one level up out of `src/`, so output stays in `scenes/runs/` however the code is rearranged.
 
 ### 3. Static type
 
@@ -28,7 +31,7 @@ Static type everything, unless static typing something would be detrimental, in 
 
 Annotations that nothing checks rot, so there is a checker. `mypy --strict`, config in `scenes/mypy.ini`, run from this directory, ephemeral so nothing is added to `.venv-ft`:
 
-    cd ~/jetson-sim/scenes && uv run --with mypy --python ../.venv-ft/bin/python mypy --config-file mypy.ini src
+    cd ~/jetson-sim/scenes && uv run --with mypy --python ../.venv-ft/bin/python mypy --config-file mypy.ini .
 
 The editor's checker is pyright, and it disagreed with mypy until it was pointed at the same interpreter -- with `carla` unresolved every type decays to `Unknown` and strict mode reports it once per use. `pyrightconfig.json` fixes that; run it the same way to see what Pylance sees:
 
@@ -49,4 +52,4 @@ Server is at `~/carla/CARLA_0.9.16/` (outside the repo, launched in its own shel
 Always `-RenderOffScreen`: windowed dies with `VK_ERROR_DEVICE_LOST` on this box.
 
     (cd ~/carla/CARLA_0.9.16 && ./CarlaUE4.sh -RenderOffScreen -quality-level=Epic -carla-rpc-port=2000)
-    cd ~/jetson-sim && uv run --python .venv-ft/bin/python scenes/src/basic.py
+    cd ~/jetson-sim && uv run --python .venv-ft/bin/python scenes/basic.py

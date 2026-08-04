@@ -7,9 +7,9 @@
   "venvPath": "..",
   "venv": ".venv-ft",
 
-  // These are flat modules, not a package: view.py and world.py sit next to each
-  // other inside src/ and are imported by bare name.
-  "extraPaths": ["src"],
+  // Scenes live here and import the package below them (`from src import
+  // view`), so this directory is the root both for the interpreter and here.
+  "extraPaths": ["."],
 
   "typeCheckingMode": "strict",
 

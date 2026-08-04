@@ -1,8 +1,10 @@
 """Minimal deterministic scene: Town10, one parked car, two cameras, a live view.
 
 The scene itself and nothing else -- the server handshake and the sync-mode
-lifetime are in `sim`, the cameras and the window are in `view`. What is left
-here is what makes this scene this scene: which car, where, seen from where.
+lifetime are in `src.world`, the cameras and the window in `src.view`. What is
+left here is what makes this scene this scene: which car, where, seen from
+where. Python puts the script's own directory first on the path, so `src`
+imports whether this is run from the repo root or from `scenes/`.
 
 The car has physics off, so it is placed rather than driven and cannot drift or
 settle; the run checks that before showing anything, because a scene that moved
@@ -17,13 +19,13 @@ up whatever python is on the path and fails on `import carla`.
 are how we look at the scene, so nothing is lost by never opening a window.
 
     (cd ~/carla/CARLA_0.9.16 && ./CarlaUE4.sh -RenderOffScreen -quality-level=Epic -carla-rpc-port=2000)
-    cd ~/jetson-sim && uv run --python .venv-ft/bin/python scenes/src/basic.py
+    cd ~/jetson-sim && uv run --python .venv-ft/bin/python scenes/basic.py
 """
 import carla
 
-import view
-from constants import CHASE, DRIFT_TOL, HZ, ORBIT, ORBIT_AIM, RUNS, SETTLE, TOWN
-from world import overhead, spawn_vehicle, sync_world
+from src import view
+from src.constants import CHASE, DRIFT_TOL, HZ, ORBIT, ORBIT_AIM, RUNS, SETTLE, TOWN
+from src.world import overhead, spawn_vehicle, sync_world
 
 OUT = RUNS / "basic"
 

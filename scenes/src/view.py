@@ -20,7 +20,7 @@ import cv2
 import numpy as np
 import numpy.typing as npt
 
-from constants import FOV, FRAME_TIMEOUT, H, QUIT_KEYS, SWAP_KEY, W
+from src.constants import FOV, FRAME_TIMEOUT, H, QUIT_KEYS, SWAP_KEY, W
 
 FLAT = 0.99         # a frame this much one colour is a dead render, not a scene
 STRIDE = 97         # sample every Nth pixel for that check -- prime, so no row alignment
