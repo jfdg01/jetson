@@ -586,16 +586,52 @@ class SamuraiArm:
         return _box_of(m), mask_contours(m)
 
 
+CV2_WEIGHTS = Path(os.environ.get("CV2_TRACKER_WEIGHTS", "/home/jfdg/tracker-sweep/weights/cv2"))
+
+# The ONNX files each parameterised built-in wants, keyed by the `*_Params` field that names them.
+# The paramless ones (MIL, GOTURN) are simply absent here and take the other branch below. Until
+# this table existed the whole `cv_*` half of the registry was decorative: `TrackerNano.create()`
+# with no params cannot find weights, so every one of those arms raised on its first `init`.
+CV2_ONNX = {
+    "TrackerNano": {"backbone": "nanotrack_backbone_sim.onnx",
+                    "neckhead": "nanotrack_head_sim.onnx"},
+    "TrackerVit": {"net": "vit.onnx"},
+    "TrackerDaSiamRPN": {"model": "dasiamrpn_model.onnx",
+                         "kernel_cls1": "dasiamrpn_kernel_cls1.onnx",
+                         "kernel_r1": "dasiamrpn_kernel_r1.onnx"},
+}
+
+
 class CvArm:
-    """OpenCV built-in trackers. Box-only: no mask, so `contours` is None."""
+    """OpenCV built-in trackers. Box-only: no mask, so `contours` is None.
+
+    These run on the CPU. OpenCV's DNN module here is the plain pip wheel with no CUDA backend
+    (`cv2.cuda.getCudaEnabledDeviceCount()` is 0), so setting a CUDA target would silently fall
+    back anyway. That is a different resource axis from every other arm in this file and any
+    comparison has to say so: the GPU stays free while these run.
+    """
 
     def __init__(self, ctor_name: str):
         self.ctor_name = ctor_name
         self.t = None
 
+    def _build(self):
+        ctor = getattr(cv2, self.ctor_name, None)
+        if ctor is None:
+            raise SystemExit(f"{self.ctor_name} is not in this cv2 build ({cv2.__version__})")
+        files = CV2_ONNX.get(self.ctor_name)
+        if not files:
+            return ctor.create() if hasattr(ctor, "create") else ctor()
+        p = getattr(cv2, self.ctor_name + "_Params")()
+        for field, fn in files.items():
+            path = CV2_WEIGHTS / fn
+            if not path.exists():
+                raise SystemExit(f"{self.ctor_name} needs {path}; see the campaign README")
+            setattr(p, field, str(path))
+        return ctor.create(p)
+
     def init(self, frame, box):
-        ctor = getattr(cv2, self.ctor_name)
-        self.t = ctor.create() if hasattr(ctor, "create") else ctor()
+        self.t = self._build()
         x1, y1, x2, y2 = box
         self.t.init(frame, (int(x1), int(y1), int(x2 - x1), int(y2 - y1)))
         return [int(v) for v in (x1, y1, x2, y2)], None
@@ -956,6 +992,24 @@ class Dam4SamLtArm:
 arm("asym_b", family="asymtrack", ckpt="base", search_factor=4.0, image_size=None,
     venv_python="/home/jfdg/tracker-sweep/.venv-asym/bin/python")(lambda: AsymArm("base"))
 
+# The other two published capacities. Same repo, same venv, same weights release (the base file
+# downloaded with them is byte-identical to the one already on the device, md5 9896a635..., so the
+# provenance of all three is one Drive folder).
+#
+# "Capacities" is the authors' word, not a measured fact, and comparing the three state_dicts says
+# otherwise: `small` and `base` carry the SAME 237 keys with the SAME shapes (only 8 tensors match
+# byte for byte), so they are one network trained twice and the only thing between them is the
+# window -- 128/256 here, 192/384 there. `tiny` is the real capacity step: 62 fewer keys than
+# `small`, 3.628M vs 3.938M summed numel, no shared key changing shape, same 128/256 window.
+# So `asym_s - asym_b` prices the window and `asym_t - asym_s` prices the depth, which is cleaner
+# than one confounded delta. Residual confound either way: each variant ships its own training run,
+# and separating THAT would mean training, which this campaign does not do.
+for _v in ("tiny", "small"):
+    arm(f"asym_{_v[0]}", family="asymtrack", ckpt=_v, search_factor=4.0, image_size=None,
+        venv_python="/home/jfdg/tracker-sweep/.venv-asym/bin/python")(
+        lambda v=_v: AsymArm(v)
+    )
+
 # Thresholds are the literal output of `analysis/presence.py raw/asym-conf --thresholds`, fitted on
 # the 17 even-indexed gap sequences and evaluated on the 16 odd-indexed ones. They are not tuned
 # against this arm's score; if they were, the number would mean nothing.
@@ -1077,8 +1131,14 @@ arm("sam2_f5_floor", family="sam2crop", ckpt="tiny", image_size=640, crop=640, s
     lambda: Sam2CropArm("facebook/sam2.1-hiera-tiny", 640, factor=5.0, floor=True)
 )
 
+# `.venv-dam4sam` and not the default interpreter: these arms need cv2 and nothing else, and that
+# venv carries the released 4.11.0. `.venv-asym` has a 5.0.0 pre-release which is FASTER on this
+# board (7.3 vs 10.5 ms p50 for `cv_nano` on a synthetic clip, 2026-08-04) and warns
+# `Targets are not supported by the new graph engine for now` while doing it. One interpreter per
+# family or the cost is not the arm's. The 5.0.0 delta is a knob this campaign does not turn.
 for _n in ["TrackerNano", "TrackerVit", "TrackerDaSiamRPN", "TrackerGOTURN", "TrackerMIL", "TrackerCSRT"]:
-    arm(_n.replace("Tracker", "cv_").lower(), family="opencv")(lambda n=_n: CvArm(n))
+    arm(_n.replace("Tracker", "cv_").lower(), family="opencv",
+        venv_python="/home/jfdg/tracker-sweep/.venv-dam4sam/bin/python")(lambda n=_n: CvArm(n))
 
 
 def build(name: str):
@@ -1130,6 +1190,40 @@ def _check_dam_lt() -> None:
     assert [o is None for o in run([c + 1000 for c in script])[1]] == [o is None for o in out]
     assert all(o is not None for o in run([5.0] * 9)[1]), "constant conf: never lost"
     print("dam4sam lt state machine ok")
+
+
+def _check_cv() -> None:
+    """`CvArm` end to end when the ONNX are there, and its refusal when they are not.
+
+    Both branches are real logic. The missing-weights one is what runs on a laptop and it is the
+    one that matters most: the failure this replaces was `TrackerNano.create()` raising deep inside
+    cv2 with no hint of which file was wanted, on the device, mid-matrix.
+    """
+    have = all((CV2_WEIGHTS / f).exists() for f in CV2_ONNX["TrackerNano"].values())
+    if not have:
+        try:
+            CvArm("TrackerNano").init(np.zeros((32, 32, 3), np.uint8), [0, 0, 8, 8])
+        except SystemExit as e:
+            assert "nanotrack_backbone_sim.onnx" in str(e), e
+        else:
+            raise AssertionError("missing weights must name the file, not raise from inside cv2")
+        print("cv arms ok (weights absent; refusal path only)")
+        return
+
+    def frame(t):                       # white square drifting 4 px/frame on flat grey
+        a = np.full((240, 320, 3), 90, np.uint8)
+        a[100:140, 60 + 4 * t:100 + 4 * t] = 240
+        return a
+
+    for name in ("TrackerNano", "TrackerVit"):
+        a = CvArm(name)
+        assert a.init(frame(0), [60, 100, 100, 140])[0] == [60, 100, 100, 140]
+        for t in range(1, 11):
+            box, contours = a.step(frame(t))
+        assert contours is None, "box-only arm must not invent contours"
+        # 40 px of drift over 10 frames: an arm that answers the frame-0 box forever also "works"
+        assert box is not None and abs(box[0] - (60 + 40)) < 12, (name, box)
+    print("cv arms ok (tracked the synthetic drift)")
 
 
 def _check_lt() -> None:
@@ -1254,6 +1348,7 @@ def _check() -> None:
 
     _check_lt()
     _check_dam_lt()
+    _check_cv()
 
     class Scripted:  # boxes in CROP coords, None = lost; drives the recovery heuristics
         def __init__(self, script): self.script = list(script)
