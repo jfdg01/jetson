@@ -10,17 +10,35 @@ Every file this subdirectory needs -- scripts, outputs, notes, helpers -- lives 
 
 Nothing here is an experiment: no RESULTS/QUESTIONS/DECISIONS rows, no `experiments/<campaign>/` record. If something in here graduates into thesis work, that is a deliberate move made at that point, not a default.
 
-### 2. Static type
+### 2. Layout
+
+Code in `scenes/src/`, everything else beside it: `mypy.ini`, `pyrightconfig.json`, `runs/`. The modules there are flat and imported by bare name (`import view`), not a package -- both checkers are pointed at `src/` so they resolve the same way the interpreter does.
+
+    scenes/
+      src/            constants.py, world.py, view.py, and one file per scene
+      runs/           frame dumps, gitignored
+      mypy.ini        the check that gates a commit
+      pyrightconfig.json   the one the editor reads, same rules
+
+`constants.RUNS` resolves from `__file__`, one level up out of `src/`, so it does not follow the code around.
+
+### 3. Static type
 
 Static type everything, unless static typing something would be detrimental, in that case, mention it to the user
 
 Annotations that nothing checks rot, so there is a checker. `mypy --strict`, config in `scenes/mypy.ini`, run from this directory, ephemeral so nothing is added to `.venv-ft`:
 
-    cd ~/jetson-sim/scenes && uv run --with mypy --python ../.venv-ft/bin/python mypy --config-file mypy.ini .
+    cd ~/jetson-sim/scenes && uv run --with mypy --python ../.venv-ft/bin/python mypy --config-file mypy.ini src
+
+The editor's checker is pyright, and it disagreed with mypy until it was pointed at the same interpreter -- with `carla` unresolved every type decays to `Unknown` and strict mode reports it once per use. `pyrightconfig.json` fixes that; run it the same way to see what Pylance sees:
+
+    cd ~/jetson-sim/scenes && uv run --with pyright pyright
 
 CARLA ships `.pyi` stubs but no `py.typed`, so the config trusts them explicitly (`follow_untyped_imports`); without that every carla call decays to `Any` and `--strict` passes while checking nothing. Where a stub is wrong or too loose, fix it at the call site with a `cast` and a comment -- never by silencing the module.
 
 Module names must not collide with the repo's top-level packages. `scenes/sim.py` did, with `sim/`, and mypy resolved the wrong one; it is `world.py` now.
+
+Where a stub omits a return type entirely, a `cast` has nothing to bite on -- suppress that one line with `# pyright: ignore[...]` and the reason. Three of those exist in `world.py`, all CARLA setters.
 
 ## Still applies
 
@@ -31,4 +49,4 @@ Server is at `~/carla/CARLA_0.9.16/` (outside the repo, launched in its own shel
 Always `-RenderOffScreen`: windowed dies with `VK_ERROR_DEVICE_LOST` on this box.
 
     (cd ~/carla/CARLA_0.9.16 && ./CarlaUE4.sh -RenderOffScreen -quality-level=Epic -carla-rpc-port=2000)
-    cd ~/jetson-sim && uv run --python .venv-ft/bin/python scenes/basic.py
+    cd ~/jetson-sim && uv run --python .venv-ft/bin/python scenes/src/basic.py

@@ -1,2 +1,12 @@
-# Frame dumps. Local ignore, not the root one -- scenes/ keeps its files to itself.
+# Local ignore, not the root one -- scenes/ keeps its files to itself.
+
+# Frame dumps.
 runs/
+
+# Bytecode. Written beside whatever imported it, so the pattern is unanchored.
+__pycache__/
+*.py[cod]
+
+# Checker caches. Both land wherever the checker was invoked from.
+.mypy_cache/
+.pyright_cache/

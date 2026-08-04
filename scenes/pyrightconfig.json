@@ -8,8 +8,8 @@
   "venv": ".venv-ft",
 
   // These are flat modules, not a package: view.py and world.py sit next to each
-  // other and are imported by bare name.
-  "extraPaths": ["."],
+  // other inside src/ and are imported by bare name.
+  "extraPaths": ["src"],
 
   "typeCheckingMode": "strict",
 
