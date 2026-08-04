@@ -1,0 +1,19 @@
+// Pylance/pyright settings for scenes/. mypy.ini is the check that gates a
+// commit; this is the one the editor reads, and they are kept to the same rules.
+{
+  // Without this, Pylance uses whatever interpreter VS Code selected -- usually
+  // the pyenv one, which has no carla. That single unresolved import turns every
+  // carla type into Unknown, and strict mode then reports it about fifty times.
+  "venvPath": "..",
+  "venv": ".venv-ft",
+
+  // These are flat modules, not a package: view.py and world.py sit next to each
+  // other and are imported by bare name.
+  "extraPaths": ["."],
+
+  "typeCheckingMode": "strict",
+
+  // CARLA ships .pyi stubs but no py.typed marker. pyright reads the stubs
+  // anyway and only complains about the missing marker, which is not news.
+  "reportMissingTypeStubs": false
+}

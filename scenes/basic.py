@@ -59,7 +59,7 @@ def settle(world: carla.World, rig: view.Rig, car: carla.Vehicle,
     the spawn point, not motion.
     """
     world.tick()
-    rig.step()
+    shots = rig.step()          # also the fallback: seconds=0 means the loop never runs
     start = car.get_location()
     for _ in range(int(HZ * seconds)):
         world.tick()

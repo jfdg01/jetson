@@ -34,7 +34,10 @@ def sync_world(town: str = TOWN, hz: int = HZ, host: str = HOST,
     the way out the original settings go back, whatever happened in between.
     """
     client = carla.Client(host, port)
-    client.set_timeout(TIMEOUT)
+    # These three setters return None at runtime but the shipped stubs annotate no
+    # return type at all, so pyright cannot call them fully known. A stub gap, not
+    # ours: suppressed one line at a time, never module-wide.
+    client.set_timeout(TIMEOUT)  # pyright: ignore[reportUnknownMemberType]  # stub has no return type
     world = client.load_world(pick_map(client, town))
 
     original = world.get_settings()
@@ -61,7 +64,7 @@ def spawn_vehicle(world: carla.World, model: str = VEHICLE, spawn_index: int = S
     # spawn_actor is typed as returning a bare Actor; the blueprint decides what it
     # really is, and only the caller knows that, so the narrowing happens here
     car = cast(carla.Vehicle, world.spawn_actor(bp, spawn))
-    car.set_simulate_physics(physics)
+    car.set_simulate_physics(physics)  # pyright: ignore[reportUnknownMemberType]  # stub has no return type
     return car, spawn
 
 
@@ -72,6 +75,6 @@ def overhead(world: carla.World, location: carla.Location,
     Only visible if the server runs windowed, which it cannot on this box -- kept
     because it costs one call and makes a windowed server useful the day it works.
     """
-    world.get_spectator().set_transform(carla.Transform(
+    world.get_spectator().set_transform(carla.Transform(  # pyright: ignore[reportUnknownMemberType]  # stub has no return type
         carla.Location(location.x, location.y, location.z + alt),
         carla.Rotation(pitch=-90.0)))
