@@ -12,6 +12,7 @@ and image can never slide out of step with world.
 import collections
 import pathlib
 import queue
+import time
 from collections.abc import Callable
 from typing import cast
 
@@ -20,7 +21,7 @@ import cv2
 import numpy as np
 import numpy.typing as npt
 
-from src.constants import FOV, FRAME_TIMEOUT, H, QUIT_KEYS, SWAP_KEY, W
+from src.constants import FOV, FRAME_TIMEOUT, H, HZ, QUIT_KEYS, RATE_WINDOW, SWAP_KEY, W
 
 FLAT = 0.99         # a frame this much one colour is a dead render, not a scene
 STRIDE = 97         # sample every Nth pixel for that check -- prime, so no row alignment
@@ -82,12 +83,25 @@ class Rig:
         return cam
 
     def step(self, timeout: float = FRAME_TIMEOUT) -> dict[str, carla.Image]:
-        """One frame from every camera. Blocking: no image means a dead sensor.
+        """One frame from every camera, all from the tick that just happened.
 
-        Every queue gets drained every tick even when only one camera is on
-        screen -- skip one and it grows without bound while its frames go stale.
+        Blocking, and that is the whole synchronisation: no image means a dead
+        sensor, never a skipped frame. Every queue gets drained every tick even
+        when only one camera is on screen -- skip one and it grows without
+        bound while its frames go stale.
+
+        The assert is what makes "synchronous" checkable rather than assumed.
+        Each image carries the frame number it was rendered at, so if a camera
+        ever fell a tick behind, the views would be showing different moments
+        side by side and nothing else would notice. Compared against the world,
+        not just against each other: cameras agreeing on the wrong frame is the
+        failure this is for.
         """
-        return {name: q.get(timeout=timeout) for name, q in self.queues.items()}
+        shots = {name: q.get(timeout=timeout) for name, q in self.queues.items()}
+        now = self.world.get_snapshot().frame
+        stale = {name: now - image.frame for name, image in shots.items() if image.frame != now}
+        assert not stale, f"cameras behind the world by {stale} ticks -- not in lockstep"
+        return shots
 
     def save(self, shots: dict[str, carla.Image], out_dir: pathlib.Path) -> pathlib.Path:
         """Write every view into one PNG and assert none of them is a flat colour.
@@ -123,6 +137,14 @@ def live(world: carla.World, rig: Rig, title: str = "scene",
 
     Space cycles cameras; anything else goes to `on_key` if a scene wants keys
     of its own.
+
+    Two rates, and confusing them is how a working scene looks broken. Sim rate
+    is fixed: one tick per drawn frame, always 1/HZ of world time, whatever the
+    machine does. Wall rate is how fast this loop gets round, and it is lower --
+    a tick renders every camera server-side before any of them arrive. So the
+    picture running slower than real time is the expected case, not a symptom:
+    it is still exactly in lockstep, just watched in slow motion. The title
+    shows both so the difference is visible instead of inferred.
     """
     def tick_and_pull() -> dict[str, carla.Image]:
         world.tick()
@@ -134,6 +156,9 @@ def live(world: carla.World, rig: Rig, title: str = "scene",
     cv2.namedWindow(title, cv2.WINDOW_AUTOSIZE | cv2.WINDOW_GUI_NORMAL)
     names = list(rig.cameras)
     shown = 0
+    # measured over a window rather than per frame: a per-frame number swings
+    # too fast to read, and the first frames are slower than the steady state
+    clock = collections.deque[float](maxlen=RATE_WINDOW)
     try:
         while True:
             key = cv2.waitKey(1)
@@ -144,7 +169,13 @@ def live(world: carla.World, rig: Rig, title: str = "scene",
             elif key != -1 and on_key:
                 on_key(key)
             shots = advance()
-            cv2.setWindowTitle(title, f"{title} -- {names[shown]}")
+            clock.append(time.perf_counter())
+            elapsed = clock[-1] - clock[0]
+            wall = (len(clock) - 1) / elapsed if elapsed > 0 else 0.0
+            cv2.setWindowTitle(
+                title,
+                f"{title} -- {names[shown]}  |  tick {world.get_snapshot().frame}"
+                f"  |  sim {HZ} fps, wall {wall:.1f} fps")
             cv2.imshow(title, bgr(shots[names[shown]]))
     finally:
         cv2.destroyAllWindows()

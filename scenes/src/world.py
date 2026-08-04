@@ -49,12 +49,23 @@ def sync_world(town: str = TOWN, hz: int = HZ, host: str = HOST,
     # The traffic manager plans on its own clock unless told otherwise, so in
     # sync mode it plans against ticks that have not happened and autopilot
     # cars stutter or stop dead. Costs one call whether or not a scene drives.
-    traffic = client.get_trafficmanager()
-    traffic.set_synchronous_mode(True)  # pyright: ignore[reportUnknownMemberType]  # stub has no return type
+    #
+    # Its RPC port is held by whoever created it, so a second client -- another
+    # scene, or a script measuring one that is already running -- fails to bind.
+    # That is only fatal for a scene that actually drives, and one that does
+    # will fail loudly at set_autopilot, so it is not worth refusing to connect.
+    traffic: carla.TrafficManager | None = None
+    try:
+        traffic = client.get_trafficmanager()
+        traffic.set_synchronous_mode(True)  # pyright: ignore[reportUnknownMemberType]  # stub has no return type
+    except RuntimeError as exc:
+        print(f"no traffic manager ({exc}); autopilot will not work in this process", flush=True)
+
     try:
         yield world
     finally:
-        traffic.set_synchronous_mode(False)  # pyright: ignore[reportUnknownMemberType]  # stub has no return type
+        if traffic is not None:
+            traffic.set_synchronous_mode(False)  # pyright: ignore[reportUnknownMemberType]  # stub has no return type
         world.apply_settings(original)      # never leave the world in sync mode
 
 

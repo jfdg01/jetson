@@ -40,6 +40,7 @@ SPECTATOR_ALT: Final[float] = 25.0         # server-side spectator height above 
 CRUISE: Final[tuple[float, float]] = (0.4, 0.0)   # open-loop throttle, steer: enough to move, slow enough to watch
 
 # --- window ---------------------------------------------------------------
+RATE_WINDOW: Final[int] = 30       # frames the wall-clock rate in the title is averaged over
 QUIT_KEYS: Final[tuple[int, int]] = (ord("q"), 27)   # q, esc
 SWAP_KEY: Final[int] = ord(" ")          # space bar
 
