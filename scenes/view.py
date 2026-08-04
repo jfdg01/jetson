@@ -10,11 +10,15 @@ asynchronously, so the queue is the join: tick, then take one frame from each,
 and image can never slide out of step with world.
 """
 import collections
+import pathlib
 import queue
+from collections.abc import Callable
+from typing import cast
 
 import carla
 import cv2
 import numpy as np
+import numpy.typing as npt
 
 from constants import FOV, FRAME_TIMEOUT, H, QUIT_KEYS, SWAP_KEY, W
 
@@ -22,25 +26,32 @@ FLAT = 0.99         # a frame this much one colour is a dead render, not a scene
 STRIDE = 97         # sample every Nth pixel for that check -- prime, so no row alignment
 
 
-def bgra(image):
+Frame = npt.NDArray[np.uint8]
+
+
+def bgra(image: carla.Image) -> Frame:
     """CARLA hands back a flat BGRA buffer; cv2 wants it shaped, and already in BGR."""
     return np.frombuffer(image.raw_data, np.uint8).reshape(image.height, image.width, 4)
 
 
-def bgr(image):
+def bgr(image: carla.Image) -> Frame:
     """Drop the alpha channel -- cv2 writes and shows three channels."""
     return bgra(image)[:, :, :3]
 
 
-def looking_at(eye, target):
+def looking_at(eye: carla.Vector3D, target: carla.Vector3D) -> carla.Transform:
     """Transform for a camera standing at `eye` and pointed at `target`.
 
     CARLA takes a rotation, not a look-at, so do the trigonometry here. Pitch is
     negative looking down -- the same sign convention as the straight-down
     spectator -- so the arctan of the height difference goes in unnegated.
+
+    Both points come in as the base Vector3D because that is what adding an
+    offset to a Location gives back, and the Location is rebuilt from components
+    rather than cast: the same three numbers, minus the doubt.
     """
     d = target - eye
-    return carla.Transform(eye, carla.Rotation(
+    return carla.Transform(carla.Location(eye.x, eye.y, eye.z), carla.Rotation(
         pitch=np.degrees(np.arctan2(d.z, np.hypot(d.x, d.y))),
         yaw=np.degrees(np.arctan2(d.y, d.x))))
 
@@ -48,26 +59,29 @@ def looking_at(eye, target):
 class Rig:
     """Named RGB cameras stepped together, one frame each per world tick."""
 
-    def __init__(self, world):
+    def __init__(self, world: carla.World) -> None:
         self.world = world
-        self.cameras = {}           # name -> actor, insertion order is the swap order
-        self.queues = {}            # name -> queue the sensor's frames land in
+        # insertion order is the swap order, which is why these stay plain dicts
+        self.cameras: dict[str, carla.Sensor] = {}
+        self.queues: dict[str, queue.Queue[carla.Image]] = {}
 
-    def add(self, name, transform, attach_to=None):
+    def add(self, name: str, transform: carla.Transform,
+            attach_to: carla.Actor | None = None) -> carla.Sensor:
         bp = self.world.get_blueprint_library().find("sensor.camera.rgb")
         bp.set_attribute("image_size_x", str(W))
         bp.set_attribute("image_size_y", str(H))
         bp.set_attribute("fov", str(FOV))
         bp.set_attribute("sensor_tick", "0.0")      # every tick, no extra rate limit
-        cam = self.world.spawn_actor(bp, transform, attach_to=attach_to) if attach_to \
-            else self.world.spawn_actor(bp, transform)
-        frames = queue.Queue()
-        cam.listen(frames.put)
+        # attach_to=None is the unattached case, so no branch is needed here
+        cam = cast(carla.Sensor, self.world.spawn_actor(bp, transform, attach_to=attach_to))
+        frames: queue.Queue[carla.Image] = queue.Queue()
+        # sensor data arrives as the SensorData base; an RGB camera only ever sends Images
+        cam.listen(cast(Callable[[carla.SensorData], None], frames.put))
         self.cameras[name] = cam
         self.queues[name] = frames
         return cam
 
-    def step(self, timeout=FRAME_TIMEOUT):
+    def step(self, timeout: float = FRAME_TIMEOUT) -> dict[str, carla.Image]:
         """One frame from every camera. Blocking: no image means a dead sensor.
 
         Every queue gets drained every tick even when only one camera is on
@@ -75,7 +89,7 @@ class Rig:
         """
         return {name: q.get(timeout=timeout) for name, q in self.queues.items()}
 
-    def save(self, shots, out_dir):
+    def save(self, shots: dict[str, carla.Image], out_dir: pathlib.Path) -> pathlib.Path:
         """Write every view into one PNG and assert none of them is a flat colour.
 
         A render that exits 0 proves nothing: black frames, unlit meshes and dead
@@ -91,12 +105,13 @@ class Rig:
                 f"camera {name!r} is one flat colour -- dead render, not a scene"
         return png
 
-    def close(self):
+    def close(self) -> None:
         for cam in self.cameras.values():
             cam.destroy()
 
 
-def live(world, rig, title="scene", on_key=None):
+def live(world: carla.World, rig: Rig, title: str = "scene",
+         on_key: Callable[[int], None] | None = None) -> None:
     """Tick the world and show one camera at a time until q or esc.
 
     In synchronous mode the picture only moves while we tick, so the window loop

@@ -1,31 +1,32 @@
 # scenes/
 
-Self-contained CARLA scene sandbox. Separate from the thesis work in the rest of
-the repo -- it shares the machine and the venv, nothing else.
+Self-contained CARLA scene sandbox. Separate from the thesis work in the rest of the repo -- it shares the machine and the venv, nothing else.
 
-## Rule: everything stays in here
+## Rules:
 
-Every file this subdirectory needs -- scripts, outputs, notes, helpers -- lives
-under `scenes/`. Do not create, edit or delete anything outside it, and do not
-wire these scripts into `runners/`, `grounding/`, `experiments/` or the ledgers.
-Outputs go to `scenes/runs/`, never the repo-root `runs/`. Paths are resolved
-relative to this file, not the shell's working directory, so a script runs the
-same from anywhere.
+### 1. Everything stays in here
 
-Nothing here is an experiment: no RESULTS/QUESTIONS/DECISIONS rows, no
-`experiments/<campaign>/` record. If something in here graduates into thesis
-work, that is a deliberate move made at that point, not a default.
+Every file this subdirectory needs -- scripts, outputs, notes, helpers -- lives under `scenes/`. Do not create, edit or delete anything outside it, and do not wire these scripts into `runners/`, `grounding/`, `experiments/` or the ledgers. Outputs go to `scenes/runs/`, never the repo-root `runs/`. Paths are resolved relative to this file, not the shell's working directory, so a script runs the same from anywhere.
+
+Nothing here is an experiment: no RESULTS/QUESTIONS/DECISIONS rows, no `experiments/<campaign>/` record. If something in here graduates into thesis work, that is a deliberate move made at that point, not a default.
+
+### 2. Static type
+
+Static type everything, unless static typing something would be detrimental, in that case, mention it to the user
+
+Annotations that nothing checks rot, so there is a checker. `mypy --strict`, config in `scenes/mypy.ini`, run from this directory, ephemeral so nothing is added to `.venv-ft`:
+
+    cd ~/jetson-sim/scenes && uv run --with mypy --python ../.venv-ft/bin/python mypy --config-file mypy.ini .
+
+CARLA ships `.pyi` stubs but no `py.typed`, so the config trusts them explicitly (`follow_untyped_imports`); without that every carla call decays to `Any` and `--strict` passes while checking nothing. Where a stub is wrong or too loose, fix it at the call site with a `cast` and a comment -- never by silencing the module.
+
+Module names must not collide with the repo's top-level packages. `scenes/sim.py` did, with `sim/`, and mypy resolved the wrong one; it is `world.py` now.
 
 ## Still applies
 
-The repo's `CLAUDE.md` rules on renders hold, because they are what stops a
-black frame passing as a pass: dump a frame mid-run, open it with `Read` before
-claiming anything about what it shows, and keep the assert that fails on a flat
-image. `uv` for the venv, no `pip install`.
+The repo's `CLAUDE.md` rules on renders hold, because they are what stops a black frame passing as a pass: dump a frame mid-run, open it with `Read` before claiming anything about what it shows, and keep the assert that fails on a flat image. `uv` for the venv, no `pip install`.
 
-Server is at `~/carla/CARLA_0.9.16/` (outside the repo, launched in its own
-shell). The venv is `.venv-ft` -- `uv run` defaults to `.venv` and will hand you
-a python with no `carla` in it, so name the interpreter.
+Server is at `~/carla/CARLA_0.9.16/` (outside the repo, launched in its own shell). The venv is `.venv-ft` -- `uv run` defaults to `.venv` and will hand you a python with no `carla` in it, so name the interpreter.
 
 Always `-RenderOffScreen`: windowed dies with `VK_ERROR_DEVICE_LOST` on this box.
 

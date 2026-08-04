@@ -21,16 +21,16 @@ are how we look at the scene, so nothing is lost by never opening a window.
 """
 import carla
 
-import sim
 import view
 from constants import CHASE, DRIFT_TOL, HZ, ORBIT, ORBIT_AIM, RUNS, SETTLE, TOWN
+from world import overhead, spawn_vehicle, sync_world
 
 OUT = RUNS / "basic"
 
 
-def build(world):
+def build(world: carla.World) -> tuple[carla.Vehicle, view.Rig]:
     """Put the car and the cameras in the world; hand back both."""
-    car, spawn = sim.spawn_vehicle(world, physics=False)   # parked means parked
+    car, spawn = spawn_vehicle(world, physics=False)   # parked means parked
     at = spawn.location                                    # not car.get_transform(): see spawn_vehicle
 
     rig = view.Rig(world)
@@ -45,11 +45,12 @@ def build(world):
         at + carla.Location(x=-ORBIT[0], y=-ORBIT[0], z=ORBIT[1]),
         at + carla.Location(z=ORBIT_AIM)))
 
-    sim.overhead(world, at)
+    overhead(world, at)
     return car, rig
 
 
-def settle(world, rig, car, seconds=SETTLE):
+def settle(world: carla.World, rig: view.Rig, car: carla.Vehicle,
+           seconds: float = SETTLE) -> dict[str, carla.Image]:
     """Run the world a while, then report how far the parked car moved.
 
     The first tick has to happen before anything is read: fresh out of
@@ -69,8 +70,8 @@ def settle(world, rig, car, seconds=SETTLE):
     return shots
 
 
-def main():
-    with sim.sync_world(TOWN) as world:
+def main() -> None:
+    with sync_world(TOWN) as world:
         print("map:", world.get_map().name, flush=True)
         car, rig = build(world)
         try:

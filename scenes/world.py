@@ -7,13 +7,15 @@ client to connect hangs waiting for ticks that will never come. The context
 manager is how that stops being a thing you remember to do.
 """
 import contextlib
+from collections.abc import Generator
+from typing import cast
 
 import carla
 
 from constants import HOST, HZ, PORT, SPAWN_INDEX, SPECTATOR_ALT, TIMEOUT, TOWN, VEHICLE
 
 
-def pick_map(client, want=TOWN):
+def pick_map(client: carla.Client, want: str = TOWN) -> str:
     """Available maps come back as full paths; match on the town name."""
     names = client.get_available_maps()
     hit = [n for n in names if want in n]
@@ -23,7 +25,8 @@ def pick_map(client, want=TOWN):
 
 
 @contextlib.contextmanager
-def sync_world(town=TOWN, hz=HZ, host=HOST, port=PORT):
+def sync_world(town: str = TOWN, hz: int = HZ, host: str = HOST,
+               port: int = PORT) -> Generator[carla.World, None, None]:
     """Load `town` in synchronous mode and hand back the world.
 
     Synchronous with a fixed step means the world only advances when we call
@@ -45,7 +48,8 @@ def sync_world(town=TOWN, hz=HZ, host=HOST, port=PORT):
         world.apply_settings(original)      # never leave the world in sync mode
 
 
-def spawn_vehicle(world, model=VEHICLE, spawn_index=SPAWN_INDEX, physics=True):
+def spawn_vehicle(world: carla.World, model: str = VEHICLE, spawn_index: int = SPAWN_INDEX,
+                  physics: bool = True) -> tuple[carla.Vehicle, carla.Transform]:
     """Spawn a vehicle at a fixed spawn point -- fixed index means same spot every run.
 
     Returns the actor *and* the transform it was spawned at, because until the
@@ -54,12 +58,15 @@ def spawn_vehicle(world, model=VEHICLE, spawn_index=SPAWN_INDEX, physics=True):
     """
     spawn = world.get_map().get_spawn_points()[spawn_index]
     bp = world.get_blueprint_library().find(model)
-    car = world.spawn_actor(bp, spawn)
+    # spawn_actor is typed as returning a bare Actor; the blueprint decides what it
+    # really is, and only the caller knows that, so the narrowing happens here
+    car = cast(carla.Vehicle, world.spawn_actor(bp, spawn))
     car.set_simulate_physics(physics)
     return car, spawn
 
 
-def overhead(world, location, alt=SPECTATOR_ALT):
+def overhead(world: carla.World, location: carla.Location,
+             alt: float = SPECTATOR_ALT) -> None:
     """Park the server-side spectator above `location`, looking straight down.
 
     Only visible if the server runs windowed, which it cannot on this box -- kept
