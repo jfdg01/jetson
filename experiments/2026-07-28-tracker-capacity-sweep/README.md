@@ -128,7 +128,7 @@ El detalle completo de cada tanda vive en `notes/`. Aquí queda el resumen y el 
 de cada tabla, las verificaciones visuales y los tropiezos están en el fichero enlazado. Cada fichero
 abre con su fecha, su rango horario y su coste de dispositivo.
 
-**Coste total del barrido: ~63.7 h de dispositivo** sobre la Jetson a 15 W, 2322 corridas (la nota
+**Coste total del barrido: ~65.5 h de dispositivo** sobre la Jetson a 15 W, 2686 corridas (la nota
 18 no añade ninguna: es reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
@@ -446,3 +446,25 @@ de `samurai_t640` cae de **0.761 (n=20) a 0.699 (n=30)** — aquel número era e
 perdidos en `bike2`, o sea que un brazo con re-detección rompe el supuesto de coste constante sobre
 el que se apoya toda la ley. **Sin verificación visual de esta tanda** — el pre-registro la exigía
 solo si D1 o D2 salían falsadas, y no salieron; sí corrió la aserción de caja congelada, limpia.
+
+### 29. La banda barata no es una familia, pero tampoco es AsymTrack — [`notes/29-la-banda-barata-no-es-una-familia.md`](notes/29-la-banda-barata-no-es-una-familia.md) · 1.82 h
+
+La recomendación de `asym_b` descansaba sobre n=1 arquitecturas por debajo de 100 ms. Cuatro brazos
+nuevos en la banda (`asym_s`, `asym_t`, `cv_nano`, `cv_vit`) contra `asym_b`, pareados sobre 30 clips,
+familia Holm de 8. **La predicción arriesgada sale a medias:** acierta que los dos AsymTrack quedan
+dentro de 0.05 (o sea que ventana y profundidad valen cada una menos de 0.05 en esta banda) y **falla
+en `cv_nano`**, que se predijo fuera de 0.10 y queda en −0.035 bajo pausa a 30 fps — un ONNX de 1.8 MB
+de 2021 en CPU a 11 ms, a 0.035 de un modelo de 2025 en GPU, en el punto de operación recomendado.
+`cv_vit` sí queda FALSADA (−0.225 / −0.202) y la verificación visual dice por qué: **explosión de
+escala**, la caja crece hasta 57x la inicial en el decil malo, dirección espejo del colapso que la
+nota 10 midió en SAM2. **H2:** pausar sigue siendo no-op en la banda, los cuatro dentro de 0.05 a
+tasas 0.97-1.00 — nulo acotado, no equivalencia. **H3:** la curva de la nota 28 predice a tasas
+0.24-0.80 (un orden de magnitud fuera de muestra, y dos brazos en CPU) con errores de −0.001 a +0.021
+en cuatro de cinco; lo que se marcó como noticia —que saturara— no pasó. **H4:** la esperanza de
+encontrar un brazo barato con canal de pérdida de fábrica se cumple en **uno de cuatro**, y es el
+falsado: `cv_vit` cubre el 70% de los huecos de GT pero **el 68% de sus avisos son falsos**;
+`cv_nano` tiene `ok=False` en la API y nunca lo usa (0.000 exacta, igual que `asym_b`). **Corrección
+al pre-registro §5:** el anclaje de H2 llamaba −0.014 a una diferencia de medianas mientras definía
+Wilcoxon pareado, que vale −0.044; el umbral no era ambiguo y `asym_b` cae dentro con los dos.
+**Con verificación visual** (`truck3` 120 fps FOH y `person20` sin pausar, los cuatro brazos). Una
+tanda invalidada y repetida por contaminación con el panel de CARLA vivo (~20% de coste de más).

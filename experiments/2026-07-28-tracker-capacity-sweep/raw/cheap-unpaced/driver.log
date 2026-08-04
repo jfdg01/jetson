@@ -1,0 +1,2546 @@
+manifest written; NV Power Mode: 15W 0 | governor schedutil
+[1/120] asym_s x wakeboard5 ...
+==============> Switch To Deploy
+  50/1675  2s  20.99 fps  eta 77s
+  100/1675  4s  23.15 fps  eta 68s
+  150/1675  6s  23.99 fps  eta 64s
+  200/1675  8s  24.48 fps  eta 60s
+  250/1675  10s  24.78 fps  eta 58s
+  300/1675  12s  25.00 fps  eta 55s
+  350/1675  14s  25.20 fps  eta 53s
+  400/1675  16s  25.38 fps  eta 50s
+  450/1675  18s  25.47 fps  eta 48s
+  500/1675  20s  25.57 fps  eta 46s
+  550/1675  21s  25.64 fps  eta 44s
+  600/1675  23s  25.68 fps  eta 42s
+  650/1675  25s  25.74 fps  eta 40s
+  700/1675  27s  25.78 fps  eta 38s
+  750/1675  29s  25.85 fps  eta 36s
+  800/1675  31s  25.91 fps  eta 34s
+  850/1675  33s  25.98 fps  eta 32s
+  900/1675  35s  26.05 fps  eta 30s
+  950/1675  36s  26.11 fps  eta 28s
+  1000/1675  38s  26.17 fps  eta 26s
+  1050/1675  40s  26.24 fps  eta 24s
+  1100/1675  42s  26.30 fps  eta 22s
+  1150/1675  44s  26.36 fps  eta 20s
+  1200/1675  45s  26.42 fps  eta 18s
+  1250/1675  47s  26.47 fps  eta 16s
+  1300/1675  49s  26.53 fps  eta 14s
+  1350/1675  51s  26.59 fps  eta 12s
+  1400/1675  53s  26.64 fps  eta 10s
+  1450/1675  54s  26.68 fps  eta 8s
+  1500/1675  56s  26.73 fps  eta 7s
+  1550/1675  58s  26.77 fps  eta 5s
+  1600/1675  60s  26.80 fps  eta 3s
+  1650/1675  61s  26.83 fps  eta 1s
+{"arm": "asym_s", "seq": "wakeboard5", "frames": 1675, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1675, "init_ms": 5138.3921802043915, "warmup_frames": 5, "ms_p50": 29.756747651845217, "ms_p95": 30.8183491230011, "ms_p99": 31.20006455108523, "ms_max": 32.051985152065754, "fps": 33.605823180007036, "decode_ms_p50": 7.29424599558115, "lost_frames": 0, "conf_frames": 1674, "rss_peak_mb": 1005.55078125, "gpu_peak_mb": 35.89306640625}
+  69.3s wall, temps NoneC
+[2/120] cv_vit x group2_3 ...
+  50/913  1s  49.23 fps  eta 18s
+  100/913  2s  49.41 fps  eta 16s
+  150/913  3s  49.24 fps  eta 15s
+  200/913  4s  49.06 fps  eta 15s
+  250/913  5s  48.86 fps  eta 14s
+  300/913  6s  48.43 fps  eta 13s
+  350/913  7s  48.08 fps  eta 12s
+  400/913  8s  47.77 fps  eta 11s
+  450/913  9s  47.54 fps  eta 10s
+  500/913  11s  47.43 fps  eta 9s
+  550/913  12s  47.42 fps  eta 8s
+  600/913  13s  47.52 fps  eta 7s
+  650/913  14s  47.62 fps  eta 6s
+  700/913  15s  47.71 fps  eta 4s
+  750/913  16s  47.75 fps  eta 3s
+  800/913  17s  47.75 fps  eta 2s
+  850/913  18s  47.69 fps  eta 1s
+  900/913  19s  47.48 fps  eta 0s
+{"arm": "cv_vit", "seq": "group2_3", "frames": 913, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 913, "init_ms": 18.032248131930828, "warmup_frames": 5, "ms_p50": 11.735569685697556, "ms_p95": 12.521894974634051, "ms_p99": 13.917603269219395, "ms_max": 14.294081833213568, "fps": 85.21103165692297, "decode_ms_p50": 9.286580607295036, "lost_frames": 71, "conf_frames": 0, "rss_peak_mb": 85.03515625, "gpu_peak_mb": 0.0}
+  22.6s wall, temps NoneC
+[3/120] cv_vit x car16_1 ...
+  50/415  1s  52.98 fps  eta 7s
+  100/415  2s  52.54 fps  eta 6s
+  150/415  3s  51.76 fps  eta 5s
+  200/415  4s  51.25 fps  eta 4s
+  250/415  5s  50.57 fps  eta 3s
+  300/415  6s  49.63 fps  eta 2s
+  350/415  8s  45.73 fps  eta 1s
+  400/415  9s  43.24 fps  eta 0s
+{"arm": "cv_vit", "seq": "car16_1", "frames": 415, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 415, "init_ms": 18.25308706611395, "warmup_frames": 5, "ms_p50": 12.150621972978115, "ms_p95": 24.90545455366373, "ms_p99": 25.291087459772825, "ms_max": 25.496609043329954, "fps": 82.30031369784277, "decode_ms_p50": 7.586718536913395, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 145.6171875, "gpu_peak_mb": 0.0}
+  13.0s wall, temps NoneC
+[4/120] asym_t x bird1_3 ...
+==============> Switch To Deploy
+  50/865  2s  24.11 fps  eta 34s
+  100/865  4s  26.81 fps  eta 29s
+  150/865  5s  27.80 fps  eta 26s
+  200/865  8s  26.55 fps  eta 25s
+  250/865  10s  25.34 fps  eta 24s
+  300/865  12s  25.89 fps  eta 22s
+  350/865  13s  26.16 fps  eta 20s
+  400/865  15s  26.14 fps  eta 18s
+  450/865  17s  26.10 fps  eta 16s
+  500/865  19s  25.98 fps  eta 14s
+  550/865  22s  25.45 fps  eta 12s
+  600/865  24s  25.49 fps  eta 10s
+  650/865  25s  25.80 fps  eta 8s
+  700/865  27s  25.81 fps  eta 6s
+  750/865  29s  25.43 fps  eta 5s
+  800/865  32s  25.22 fps  eta 3s
+  850/865  34s  25.00 fps  eta 1s
+{"arm": "asym_t", "seq": "bird1_3", "frames": 865, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 865, "init_ms": 5071.575129870325, "warmup_frames": 5, "ms_p50": 32.49490913003683, "ms_p95": 44.66265314258635, "ms_p99": 45.64304650761187, "ms_max": 48.15789591521025, "fps": 30.774051282871415, "decode_ms_p50": 5.771636962890625, "lost_frames": 0, "conf_frames": 864, "rss_peak_mb": 1023.70703125, "gpu_peak_mb": 34.7099609375}
+  41.6s wall, temps NoneC
+[5/120] cv_vit x uav1_2 ...
+  50/823  1s  62.73 fps  eta 12s
+  100/823  2s  62.55 fps  eta 12s
+  150/823  2s  62.25 fps  eta 11s
+  200/823  3s  62.21 fps  eta 10s
+  250/823  4s  62.28 fps  eta 9s
+  300/823  5s  60.76 fps  eta 9s
+  350/823  6s  59.95 fps  eta 8s
+  400/823  7s  59.44 fps  eta 7s
+  450/823  8s  59.01 fps  eta 6s
+  500/823  9s  58.67 fps  eta 6s
+  550/823  9s  58.35 fps  eta 5s
+  600/823  10s  58.05 fps  eta 4s
+  650/823  11s  57.84 fps  eta 3s
+  700/823  12s  57.60 fps  eta 2s
+  750/823  13s  57.39 fps  eta 1s
+  800/823  14s  57.33 fps  eta 0s
+{"arm": "cv_vit", "seq": "uav1_2", "frames": 823, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 823, "init_ms": 18.096792045980692, "warmup_frames": 5, "ms_p50": 13.466469943523407, "ms_p95": 13.66183701902628, "ms_p99": 15.68983992561699, "ms_max": 17.773644998669624, "fps": 74.25851052234681, "decode_ms_p50": 3.7100999616086483, "lost_frames": 2, "conf_frames": 0, "rss_peak_mb": 113.44140625, "gpu_peak_mb": 0.0}
+  17.6s wall, temps NoneC
+[6/120] asym_s x wakeboard8 ...
+==============> Switch To Deploy
+  50/1543  2s  21.07 fps  eta 71s
+  100/1543  4s  23.13 fps  eta 62s
+  150/1543  6s  23.95 fps  eta 58s
+  200/1543  8s  24.37 fps  eta 55s
+  250/1543  10s  24.63 fps  eta 52s
+  300/1543  12s  24.83 fps  eta 50s
+  350/1543  14s  25.00 fps  eta 48s
+  400/1543  16s  25.12 fps  eta 46s
+  450/1543  18s  25.21 fps  eta 43s
+  500/1543  20s  25.31 fps  eta 41s
+  550/1543  22s  25.37 fps  eta 39s
+  600/1543  24s  25.45 fps  eta 37s
+  650/1543  25s  25.52 fps  eta 35s
+  700/1543  27s  25.57 fps  eta 33s
+  750/1543  29s  25.61 fps  eta 31s
+  800/1543  31s  25.63 fps  eta 29s
+  850/1543  33s  25.64 fps  eta 27s
+  900/1543  35s  25.67 fps  eta 25s
+  950/1543  37s  25.71 fps  eta 23s
+  1000/1543  39s  25.73 fps  eta 21s
+  1050/1543  41s  25.75 fps  eta 19s
+  1100/1543  43s  25.76 fps  eta 17s
+  1150/1543  45s  25.75 fps  eta 15s
+  1200/1543  47s  25.74 fps  eta 13s
+  1250/1543  49s  25.73 fps  eta 11s
+  1300/1543  51s  25.72 fps  eta 9s
+  1350/1543  52s  25.72 fps  eta 8s
+  1400/1543  54s  25.72 fps  eta 6s
+  1450/1543  56s  25.74 fps  eta 4s
+  1500/1543  58s  25.76 fps  eta 2s
+{"arm": "asym_s", "seq": "wakeboard8", "frames": 1543, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1543, "init_ms": 5135.048514697701, "warmup_frames": 5, "ms_p50": 29.284661170095205, "ms_p95": 29.712686222046614, "ms_p99": 30.00383833423257, "ms_max": 32.94906299561262, "fps": 34.1475694115654, "decode_ms_p50": 7.6031978242099285, "lost_frames": 0, "conf_frames": 1542, "rss_peak_mb": 1007.07421875, "gpu_peak_mb": 35.89306640625}
+  66.8s wall, temps NoneC
+[7/120] cv_nano x group2_3 ...
+  50/913  1s  57.14 fps  eta 15s
+  100/913  2s  56.40 fps  eta 14s
+  150/913  3s  55.97 fps  eta 14s
+  200/913  4s  55.78 fps  eta 13s
+  250/913  5s  55.48 fps  eta 12s
+  300/913  5s  54.67 fps  eta 11s
+  350/913  7s  53.39 fps  eta 11s
+  400/913  8s  52.41 fps  eta 10s
+  450/913  9s  51.61 fps  eta 9s
+  500/913  10s  51.06 fps  eta 8s
+  550/913  11s  50.70 fps  eta 7s
+  600/913  12s  50.52 fps  eta 6s
+  650/913  13s  50.39 fps  eta 5s
+  700/913  14s  50.28 fps  eta 4s
+  750/913  15s  50.16 fps  eta 3s
+  800/913  16s  50.00 fps  eta 2s
+  850/913  17s  49.81 fps  eta 1s
+  900/913  18s  49.62 fps  eta 0s
+{"arm": "cv_nano", "seq": "group2_3", "frames": 913, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 913, "init_ms": 21.498655900359154, "warmup_frames": 5, "ms_p50": 11.272096075117588, "ms_p95": 12.19724821858108, "ms_p99": 12.257606806233525, "ms_max": 12.314016930758953, "fps": 88.71464484830238, "decode_ms_p50": 9.503273060545325, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 81.61328125, "gpu_peak_mb": 0.0}
+  21.8s wall, temps NoneC
+[8/120] asym_t x uav2 ...
+==============> Switch To Deploy
+  50/133  2s  24.13 fps  eta 3s
+  100/133  4s  26.98 fps  eta 1s
+{"arm": "asym_t", "seq": "uav2", "frames": 133, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 133, "init_ms": 5093.046271707863, "warmup_frames": 5, "ms_p50": 26.05579001829028, "ms_p95": 37.34971699304879, "ms_p99": 38.23692542500794, "ms_max": 38.540050853043795, "fps": 38.37918555906514, "decode_ms_p50": 3.2413010485470295, "lost_frames": 0, "conf_frames": 132, "rss_peak_mb": 1016.16015625, "gpu_peak_mb": 34.7099609375}
+  11.6s wall, temps NoneC
+[9/120] asym_s x bike1 ...
+==============> Switch To Deploy
+  50/3085  2s  21.73 fps  eta 140s
+  100/3085  4s  23.43 fps  eta 127s
+  150/3085  6s  24.18 fps  eta 121s
+  200/3085  8s  24.76 fps  eta 117s
+  250/3085  10s  25.19 fps  eta 113s
+  300/3085  12s  25.51 fps  eta 109s
+  350/3085  14s  25.76 fps  eta 106s
+  400/3085  15s  25.95 fps  eta 103s
+  450/3085  17s  26.10 fps  eta 101s
+  500/3085  19s  26.19 fps  eta 99s
+  550/3085  21s  26.27 fps  eta 96s
+  600/3085  23s  26.33 fps  eta 94s
+  650/3085  25s  26.37 fps  eta 92s
+  700/3085  27s  26.41 fps  eta 90s
+  750/3085  28s  26.48 fps  eta 88s
+  800/3085  30s  26.52 fps  eta 86s
+  850/3085  32s  26.57 fps  eta 84s
+  900/3085  34s  26.60 fps  eta 82s
+  950/3085  36s  26.63 fps  eta 80s
+  1000/3085  38s  26.65 fps  eta 78s
+  1050/3085  39s  26.67 fps  eta 76s
+  1100/3085  41s  26.68 fps  eta 74s
+  1150/3085  43s  26.68 fps  eta 73s
+  1200/3085  45s  26.70 fps  eta 71s
+  1250/3085  47s  26.72 fps  eta 69s
+  1300/3085  49s  26.74 fps  eta 67s
+  1350/3085  50s  26.75 fps  eta 65s
+  1400/3085  52s  26.77 fps  eta 63s
+  1450/3085  54s  26.78 fps  eta 61s
+  1500/3085  56s  26.79 fps  eta 59s
+  1550/3085  58s  26.81 fps  eta 57s
+  1600/3085  60s  26.82 fps  eta 55s
+  1650/3085  62s  26.82 fps  eta 53s
+  1700/3085  63s  26.83 fps  eta 52s
+  1750/3085  65s  26.84 fps  eta 50s
+  1800/3085  67s  26.85 fps  eta 48s
+  1850/3085  69s  26.84 fps  eta 46s
+  1900/3085  71s  26.81 fps  eta 44s
+  1950/3085  73s  26.80 fps  eta 42s
+  2000/3085  75s  26.80 fps  eta 40s
+  2050/3085  76s  26.81 fps  eta 39s
+  2100/3085  78s  26.82 fps  eta 37s
+  2150/3085  80s  26.83 fps  eta 35s
+  2200/3085  82s  26.84 fps  eta 33s
+  2250/3085  84s  26.84 fps  eta 31s
+  2300/3085  86s  26.83 fps  eta 29s
+  2350/3085  88s  26.80 fps  eta 27s
+  2400/3085  90s  26.74 fps  eta 26s
+  2450/3085  92s  26.63 fps  eta 24s
+  2500/3085  94s  26.54 fps  eta 22s
+  2550/3085  96s  26.45 fps  eta 20s
+  2600/3085  99s  26.38 fps  eta 18s
+  2650/3085  101s  26.32 fps  eta 17s
+  2700/3085  103s  26.29 fps  eta 15s
+  2750/3085  105s  26.28 fps  eta 13s
+  2800/3085  107s  26.27 fps  eta 11s
+  2850/3085  108s  26.29 fps  eta 9s
+  2900/3085  110s  26.31 fps  eta 7s
+  2950/3085  112s  26.33 fps  eta 5s
+  3000/3085  114s  26.36 fps  eta 3s
+  3050/3085  116s  26.38 fps  eta 1s
+{"arm": "asym_s", "seq": "bike1", "frames": 3085, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 3085, "init_ms": 5125.367308035493, "warmup_frames": 5, "ms_p50": 30.0592421554029, "ms_p95": 37.1789735276252, "ms_p99": 38.45086518675089, "ms_max": 46.737325843423605, "fps": 33.267638446442284, "decode_ms_p50": 6.788579281419516, "lost_frames": 0, "conf_frames": 3084, "rss_peak_mb": 1014.87109375, "gpu_peak_mb": 35.89306640625}
+  123.8s wall, temps NoneC
+[10/120] asym_t x uav7 ...
+==============> Switch To Deploy
+  50/373  2s  25.91 fps  eta 12s
+  100/373  3s  29.22 fps  eta 9s
+  150/373  5s  30.38 fps  eta 7s
+  200/373  6s  30.88 fps  eta 6s
+  250/373  8s  31.14 fps  eta 4s
+  300/373  10s  31.46 fps  eta 2s
+  350/373  11s  31.67 fps  eta 1s
+{"arm": "asym_t", "seq": "uav7", "frames": 373, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 373, "init_ms": 5067.239098250866, "warmup_frames": 5, "ms_p50": 25.61394777148962, "ms_p95": 26.769782369956374, "ms_p99": 31.03363815695046, "ms_max": 34.76949594914913, "fps": 39.04122897888784, "decode_ms_p50": 3.1772665679454803, "lost_frames": 0, "conf_frames": 372, "rss_peak_mb": 996.37890625, "gpu_peak_mb": 34.7099609375}
+  18.6s wall, temps NoneC
+[11/120] asym_s x person21 ...
+==============> Switch To Deploy
+  50/487  3s  18.60 fps  eta 23s
+  100/487  5s  21.23 fps  eta 18s
+  150/487  7s  22.40 fps  eta 15s
+  200/487  9s  22.96 fps  eta 13s
+  250/487  11s  23.51 fps  eta 10s
+  300/487  13s  23.85 fps  eta 8s
+  350/487  15s  24.04 fps  eta 6s
+  400/487  17s  24.21 fps  eta 4s
+  450/487  19s  24.18 fps  eta 2s
+{"arm": "asym_s", "seq": "person21", "frames": 487, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 487, "init_ms": 5477.725975215435, "warmup_frames": 5, "ms_p50": 29.45125102996826, "ms_p95": 34.19856633991003, "ms_p99": 38.93178235739469, "ms_max": 46.04101413860917, "fps": 33.95441500880371, "decode_ms_p50": 8.455062517896295, "lost_frames": 0, "conf_frames": 486, "rss_peak_mb": 996.1640625, "gpu_peak_mb": 35.89306640625}
+  27.7s wall, temps NoneC
+[12/120] cv_nano x car16_1 ...
+  50/415  1s  49.83 fps  eta 7s
+  100/415  2s  48.12 fps  eta 7s
+  150/415  3s  49.40 fps  eta 5s
+  200/415  4s  50.53 fps  eta 4s
+  250/415  5s  50.92 fps  eta 3s
+  300/415  6s  49.71 fps  eta 2s
+  350/415  7s  49.53 fps  eta 1s
+  400/415  8s  49.53 fps  eta 0s
+{"arm": "cv_nano", "seq": "car16_1", "frames": 415, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 415, "init_ms": 39.332132786512375, "warmup_frames": 5, "ms_p50": 11.708076111972332, "ms_p95": 13.53099290281534, "ms_p99": 17.93552860617638, "ms_max": 29.188457876443863, "fps": 85.41112907332653, "decode_ms_p50": 7.981432136148214, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 79.79296875, "gpu_peak_mb": 0.0}
+  12.0s wall, temps NoneC
+[13/120] asym_t x uav3 ...
+==============> Switch To Deploy
+  50/265  2s  22.31 fps  eta 10s
+  100/265  4s  25.07 fps  eta 7s
+  150/265  6s  25.90 fps  eta 4s
+  200/265  7s  26.68 fps  eta 2s
+  250/265  9s  27.28 fps  eta 1s
+{"arm": "asym_t", "seq": "uav3", "frames": 265, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 265, "init_ms": 6208.812804426998, "warmup_frames": 5, "ms_p50": 29.173993039876223, "ms_p95": 35.675276583060615, "ms_p99": 38.32711011171341, "ms_max": 39.897526148706675, "fps": 34.277104222008916, "decode_ms_p50": 3.1664343550801277, "lost_frames": 0, "conf_frames": 264, "rss_peak_mb": 1009.29296875, "gpu_peak_mb": 34.7099609375}
+  18.0s wall, temps NoneC
+[14/120] cv_nano x car12 ...
+  50/499  1s  42.17 fps  eta 11s
+  100/499  2s  42.64 fps  eta 9s
+  150/499  3s  42.90 fps  eta 8s
+  200/499  5s  43.03 fps  eta 7s
+  250/499  6s  42.94 fps  eta 6s
+  300/499  7s  43.08 fps  eta 5s
+  350/499  8s  43.28 fps  eta 3s
+  400/499  9s  43.44 fps  eta 2s
+  450/499  10s  43.67 fps  eta 1s
+{"arm": "cv_nano", "seq": "car12", "frames": 499, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 499, "init_ms": 23.83904391899705, "warmup_frames": 5, "ms_p50": 12.370752170681953, "ms_p95": 13.334423583000898, "ms_p99": 13.814050406217572, "ms_max": 17.345882020890713, "fps": 80.83582842844015, "decode_ms_p50": 9.65249096043408, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 79.2734375, "gpu_peak_mb": 0.0}
+  14.9s wall, temps NoneC
+[15/120] cv_nano x person19_3 ...
+  50/1567  1s  46.51 fps  eta 33s
+  100/1567  2s  45.83 fps  eta 32s
+  150/1567  3s  45.06 fps  eta 31s
+  200/1567  4s  44.52 fps  eta 31s
+  250/1567  6s  44.45 fps  eta 30s
+  300/1567  7s  44.61 fps  eta 28s
+  350/1567  8s  44.81 fps  eta 27s
+  400/1567  9s  44.84 fps  eta 26s
+  450/1567  10s  44.72 fps  eta 25s
+  500/1567  11s  44.68 fps  eta 24s
+  550/1567  12s  44.52 fps  eta 23s
+  600/1567  13s  44.47 fps  eta 22s
+  650/1567  15s  44.63 fps  eta 21s
+  700/1567  16s  44.83 fps  eta 19s
+  750/1567  17s  44.96 fps  eta 18s
+  800/1567  18s  45.26 fps  eta 17s
+  850/1567  19s  45.75 fps  eta 16s
+  900/1567  19s  46.28 fps  eta 14s
+  950/1567  20s  46.56 fps  eta 13s
+  1000/1567  21s  46.74 fps  eta 12s
+  1050/1567  22s  46.83 fps  eta 11s
+  1100/1567  23s  47.31 fps  eta 10s
+  1150/1567  24s  47.78 fps  eta 9s
+  1200/1567  25s  48.21 fps  eta 8s
+  1250/1567  26s  48.60 fps  eta 7s
+  1300/1567  27s  48.97 fps  eta 5s
+  1350/1567  27s  49.21 fps  eta 4s
+  1400/1567  28s  49.26 fps  eta 3s
+  1450/1567  29s  49.31 fps  eta 2s
+  1500/1567  30s  49.36 fps  eta 1s
+  1550/1567  31s  49.41 fps  eta 0s
+{"arm": "cv_nano", "seq": "person19_3", "frames": 1567, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1567, "init_ms": 24.13111738860607, "warmup_frames": 5, "ms_p50": 11.62170385941863, "ms_p95": 13.709480874240398, "ms_p99": 16.613040026277314, "ms_max": 23.160526994615793, "fps": 86.04590274338865, "decode_ms_p50": 8.194941794499755, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 82.44140625, "gpu_peak_mb": 0.0}
+  35.1s wall, temps NoneC
+[16/120] asym_t x person20 ...
+==============> Switch To Deploy
+  50/1783  2s  21.55 fps  eta 80s
+  100/1783  4s  23.59 fps  eta 71s
+  150/1783  6s  24.32 fps  eta 67s
+  200/1783  8s  24.77 fps  eta 64s
+  250/1783  10s  25.07 fps  eta 61s
+  300/1783  12s  25.24 fps  eta 59s
+  350/1783  14s  25.30 fps  eta 57s
+  400/1783  16s  25.28 fps  eta 55s
+  450/1783  18s  25.22 fps  eta 53s
+  500/1783  20s  25.06 fps  eta 51s
+  550/1783  22s  24.96 fps  eta 49s
+  600/1783  24s  24.91 fps  eta 48s
+  650/1783  26s  24.73 fps  eta 46s
+  700/1783  29s  24.53 fps  eta 44s
+  750/1783  31s  24.34 fps  eta 42s
+  800/1783  33s  24.13 fps  eta 41s
+  850/1783  35s  23.96 fps  eta 39s
+  900/1783  38s  23.78 fps  eta 37s
+  950/1783  40s  23.61 fps  eta 35s
+  1000/1783  43s  23.49 fps  eta 33s
+  1050/1783  45s  23.43 fps  eta 31s
+  1100/1783  47s  23.41 fps  eta 29s
+  1150/1783  49s  23.47 fps  eta 27s
+  1200/1783  51s  23.45 fps  eta 25s
+  1250/1783  53s  23.45 fps  eta 23s
+  1300/1783  55s  23.46 fps  eta 21s
+  1350/1783  58s  23.43 fps  eta 18s
+  1400/1783  60s  23.51 fps  eta 16s
+  1450/1783  61s  23.64 fps  eta 14s
+  1500/1783  63s  23.79 fps  eta 12s
+  1550/1783  65s  23.92 fps  eta 10s
+  1600/1783  66s  24.07 fps  eta 8s
+  1650/1783  68s  24.22 fps  eta 5s
+  1700/1783  70s  24.35 fps  eta 3s
+  1750/1783  72s  24.35 fps  eta 1s
+{"arm": "asym_t", "seq": "person20", "frames": 1783, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1783, "init_ms": 5124.959928914905, "warmup_frames": 5, "ms_p50": 31.82834479957819, "ms_p95": 38.75155476853251, "ms_p99": 40.18976641818881, "ms_max": 43.85185334831476, "fps": 31.418536097210204, "decode_ms_p50": 7.679149974137545, "lost_frames": 0, "conf_frames": 1782, "rss_peak_mb": 1027.1015625, "gpu_peak_mb": 34.7099609375}
+  80.4s wall, temps NoneC
+[17/120] cv_nano x uav7 ...
+  50/373  1s  84.06 fps  eta 4s
+  100/373  1s  83.34 fps  eta 3s
+  150/373  2s  83.08 fps  eta 3s
+  200/373  2s  82.69 fps  eta 2s
+  250/373  3s  82.47 fps  eta 1s
+  300/373  4s  82.91 fps  eta 1s
+  350/373  4s  83.02 fps  eta 0s
+{"arm": "cv_nano", "seq": "uav7", "frames": 373, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 373, "init_ms": 20.74515400454402, "warmup_frames": 5, "ms_p50": 7.763824425637722, "ms_p95": 8.056699996814132, "ms_p99": 10.43264364823699, "ms_max": 12.794476002454758, "fps": 128.80250056889454, "decode_ms_p50": 4.091918934136629, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 71.03515625, "gpu_peak_mb": 0.0}
+  7.8s wall, temps NoneC
+[18/120] asym_t x wakeboard8 ...
+==============> Switch To Deploy
+  50/1543  2s  22.50 fps  eta 66s
+  100/1543  4s  25.26 fps  eta 57s
+  150/1543  6s  26.24 fps  eta 53s
+  200/1543  7s  27.03 fps  eta 50s
+  250/1543  9s  27.53 fps  eta 47s
+  300/1543  11s  27.89 fps  eta 45s
+  350/1543  12s  28.16 fps  eta 42s
+  400/1543  14s  28.38 fps  eta 40s
+  450/1543  16s  28.55 fps  eta 38s
+  500/1543  17s  28.68 fps  eta 36s
+  550/1543  19s  28.79 fps  eta 34s
+  600/1543  21s  28.89 fps  eta 33s
+  650/1543  22s  28.97 fps  eta 31s
+  700/1543  24s  29.03 fps  eta 29s
+  750/1543  26s  29.09 fps  eta 27s
+  800/1543  27s  29.12 fps  eta 26s
+  850/1543  29s  29.12 fps  eta 24s
+  900/1543  31s  29.17 fps  eta 22s
+  950/1543  33s  29.21 fps  eta 20s
+  1000/1543  34s  29.24 fps  eta 19s
+  1050/1543  36s  29.28 fps  eta 17s
+  1100/1543  38s  29.28 fps  eta 15s
+  1150/1543  39s  29.25 fps  eta 13s
+  1200/1543  41s  29.18 fps  eta 12s
+  1250/1543  43s  29.14 fps  eta 10s
+  1300/1543  45s  29.10 fps  eta 8s
+  1350/1543  46s  29.09 fps  eta 7s
+  1400/1543  48s  29.10 fps  eta 5s
+  1450/1543  50s  29.13 fps  eta 3s
+  1500/1543  51s  29.16 fps  eta 1s
+{"arm": "asym_t", "seq": "wakeboard8", "frames": 1543, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1543, "init_ms": 5117.756502702832, "warmup_frames": 5, "ms_p50": 25.780638214200735, "ms_p95": 26.2387378141284, "ms_p99": 26.74721432849764, "ms_max": 37.699214182794094, "fps": 38.78879924117513, "decode_ms_p50": 7.534809177741408, "lost_frames": 0, "conf_frames": 1542, "rss_peak_mb": 1013.84375, "gpu_peak_mb": 34.7099609375}
+  59.8s wall, temps NoneC
+[19/120] asym_t x bird1_1 ...
+==============> Switch To Deploy
+  50/253  2s  20.70 fps  eta 10s
+  100/253  4s  22.96 fps  eta 7s
+  150/253  6s  23.66 fps  eta 4s
+  200/253  8s  24.91 fps  eta 2s
+  250/253  10s  25.76 fps  eta 0s
+{"arm": "asym_t", "seq": "bird1_1", "frames": 253, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 253, "init_ms": 5088.003668934107, "warmup_frames": 5, "ms_p50": 27.10816590115428, "ms_p95": 38.35055441595614, "ms_p99": 41.628232197836034, "ms_max": 45.24722183123231, "fps": 36.88925335805988, "decode_ms_p50": 6.692174589261413, "lost_frames": 0, "conf_frames": 252, "rss_peak_mb": 1021.59375, "gpu_peak_mb": 34.7099609375}
+  16.7s wall, temps NoneC
+[20/120] cv_nano x person20 ...
+  50/1783  1s  57.03 fps  eta 30s
+  100/1783  2s  56.73 fps  eta 30s
+  150/1783  3s  56.59 fps  eta 29s
+  200/1783  3s  57.53 fps  eta 28s
+  250/1783  4s  58.21 fps  eta 26s
+  300/1783  5s  58.68 fps  eta 25s
+  350/1783  6s  59.16 fps  eta 24s
+  400/1783  7s  59.27 fps  eta 23s
+  450/1783  8s  59.33 fps  eta 22s
+  500/1783  8s  59.37 fps  eta 22s
+  550/1783  9s  59.47 fps  eta 21s
+  600/1783  10s  59.49 fps  eta 20s
+  650/1783  11s  59.44 fps  eta 19s
+  700/1783  12s  59.32 fps  eta 18s
+  750/1783  13s  59.07 fps  eta 17s
+  800/1783  14s  58.99 fps  eta 17s
+  850/1783  14s  58.94 fps  eta 16s
+  900/1783  15s  58.84 fps  eta 15s
+  950/1783  16s  58.70 fps  eta 14s
+  1000/1783  17s  58.55 fps  eta 13s
+  1050/1783  18s  58.39 fps  eta 13s
+  1100/1783  19s  58.24 fps  eta 12s
+  1150/1783  20s  58.12 fps  eta 11s
+  1200/1783  21s  57.98 fps  eta 10s
+  1250/1783  22s  57.85 fps  eta 9s
+  1300/1783  23s  57.75 fps  eta 8s
+  1350/1783  23s  57.70 fps  eta 8s
+  1400/1783  24s  57.67 fps  eta 7s
+  1450/1783  25s  57.60 fps  eta 6s
+  1500/1783  26s  57.55 fps  eta 5s
+  1550/1783  27s  57.53 fps  eta 4s
+  1600/1783  28s  57.54 fps  eta 3s
+  1650/1783  29s  57.54 fps  eta 2s
+  1700/1783  30s  57.53 fps  eta 1s
+  1750/1783  30s  57.52 fps  eta 1s
+{"arm": "cv_nano", "seq": "person20", "frames": 1783, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1783, "init_ms": 22.132364101707935, "warmup_frames": 5, "ms_p50": 9.960210882127285, "ms_p95": 10.248661693185568, "ms_p99": 11.520409658551216, "ms_max": 12.781993951648474, "fps": 100.39948067710206, "decode_ms_p50": 7.444773567840457, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 94.59765625, "gpu_peak_mb": 0.0}
+  34.3s wall, temps NoneC
+[21/120] asym_t x car1_3 ...
+==============> Switch To Deploy
+  50/1003  2s  23.14 fps  eta 41s
+  100/1003  4s  25.81 fps  eta 35s
+  150/1003  6s  26.70 fps  eta 32s
+  200/1003  7s  27.12 fps  eta 30s
+  250/1003  9s  27.38 fps  eta 28s
+  300/1003  11s  27.68 fps  eta 25s
+  350/1003  13s  27.88 fps  eta 23s
+  400/1003  14s  27.95 fps  eta 22s
+  450/1003  16s  27.93 fps  eta 20s
+  500/1003  18s  27.92 fps  eta 18s
+  550/1003  20s  27.92 fps  eta 16s
+  600/1003  22s  27.47 fps  eta 15s
+  650/1003  25s  26.41 fps  eta 13s
+  700/1003  27s  25.57 fps  eta 12s
+  750/1003  30s  24.89 fps  eta 10s
+  800/1003  33s  24.32 fps  eta 8s
+  850/1003  36s  23.84 fps  eta 6s
+  900/1003  38s  23.44 fps  eta 4s
+  950/1003  41s  23.08 fps  eta 2s
+  1000/1003  44s  22.75 fps  eta 0s
+{"arm": "asym_t", "seq": "car1_3", "frames": 1003, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1003, "init_ms": 5081.045628059655, "warmup_frames": 5, "ms_p50": 27.058339212089777, "ms_p95": 45.87381798774004, "ms_p99": 46.41477866098285, "ms_max": 50.181899685412645, "fps": 36.95718322406114, "decode_ms_p50": 7.252031937241554, "lost_frames": 0, "conf_frames": 1002, "rss_peak_mb": 1049.53125, "gpu_peak_mb": 34.7099609375}
+  51.0s wall, temps NoneC
+[22/120] cv_vit x person21 ...
+  50/487  1s  46.38 fps  eta 9s
+  100/487  2s  46.14 fps  eta 8s
+  150/487  3s  45.97 fps  eta 7s
+  200/487  4s  45.76 fps  eta 6s
+  250/487  6s  45.39 fps  eta 5s
+  300/487  7s  45.09 fps  eta 4s
+  350/487  8s  44.41 fps  eta 3s
+  400/487  9s  43.41 fps  eta 2s
+  450/487  11s  42.13 fps  eta 1s
+{"arm": "cv_vit", "seq": "person21", "frames": 487, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 487, "init_ms": 21.121962927281857, "warmup_frames": 5, "ms_p50": 13.769607990980148, "ms_p95": 23.013925179839134, "ms_p99": 23.795857094228268, "ms_max": 24.360752198845148, "fps": 72.62370872540853, "decode_ms_p50": 8.742638397961855, "lost_frames": 30, "conf_frames": 0, "rss_peak_mb": 163.8046875, "gpu_peak_mb": 0.0}
+  15.1s wall, temps NoneC
+[23/120] asym_s x group2_3 ...
+==============> Switch To Deploy
+  50/913  2s  21.42 fps  eta 40s
+  100/913  4s  23.50 fps  eta 35s
+  150/913  6s  24.27 fps  eta 31s
+  200/913  8s  24.71 fps  eta 29s
+  250/913  10s  24.87 fps  eta 27s
+  300/913  12s  25.01 fps  eta 25s
+  350/913  14s  25.10 fps  eta 22s
+  400/913  16s  25.15 fps  eta 20s
+  450/913  18s  25.18 fps  eta 18s
+  500/913  20s  25.22 fps  eta 16s
+  550/913  22s  25.28 fps  eta 14s
+  600/913  24s  25.34 fps  eta 12s
+  650/913  26s  25.40 fps  eta 10s
+  700/913  27s  25.47 fps  eta 8s
+  750/913  29s  25.51 fps  eta 6s
+  800/913  31s  25.52 fps  eta 4s
+  850/913  33s  25.52 fps  eta 2s
+  900/913  35s  25.51 fps  eta 1s
+{"arm": "asym_s", "seq": "group2_3", "frames": 913, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 913, "init_ms": 5138.400080148131, "warmup_frames": 5, "ms_p50": 28.79445580765605, "ms_p95": 29.300692724063993, "ms_p99": 30.30250025913119, "ms_max": 33.31651631742716, "fps": 34.72890776890855, "decode_ms_p50": 8.498198119923472, "lost_frames": 0, "conf_frames": 912, "rss_peak_mb": 1014.78125, "gpu_peak_mb": 35.89306640625}
+  42.7s wall, temps NoneC
+[24/120] cv_nano x uav5 ...
+  50/139  1s  89.76 fps  eta 1s
+  100/139  1s  78.45 fps  eta 0s
+{"arm": "cv_nano", "seq": "uav5", "frames": 139, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 139, "init_ms": 20.9067240357399, "warmup_frames": 5, "ms_p50": 9.832463227212429, "ms_p95": 10.58083176612854, "ms_p99": 11.028516590595245, "ms_max": 11.160343885421753, "fps": 101.70391456256755, "decode_ms_p50": 3.8350624963641167, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 76.89453125, "gpu_peak_mb": 0.0}
+  5.1s wall, temps NoneC
+[25/120] cv_vit x car1_3 ...
+  50/1003  1s  49.64 fps  eta 19s
+  100/1003  2s  49.51 fps  eta 18s
+  150/1003  3s  49.75 fps  eta 17s
+  200/1003  4s  49.88 fps  eta 16s
+  250/1003  5s  49.87 fps  eta 15s
+  300/1003  6s  49.72 fps  eta 14s
+  350/1003  7s  49.64 fps  eta 13s
+  400/1003  8s  49.58 fps  eta 12s
+  450/1003  9s  49.54 fps  eta 11s
+  500/1003  10s  49.42 fps  eta 10s
+  550/1003  11s  49.32 fps  eta 9s
+  600/1003  12s  49.25 fps  eta 8s
+  650/1003  13s  49.03 fps  eta 7s
+  700/1003  14s  48.75 fps  eta 6s
+  750/1003  16s  47.50 fps  eta 5s
+  800/1003  17s  46.44 fps  eta 4s
+  850/1003  19s  45.35 fps  eta 3s
+  900/1003  20s  44.38 fps  eta 2s
+  950/1003  22s  43.54 fps  eta 1s
+  1000/1003  23s  42.82 fps  eta 0s
+{"arm": "cv_vit", "seq": "car1_3", "frames": 1003, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1003, "init_ms": 18.654207233339548, "warmup_frames": 5, "ms_p50": 11.768971104174852, "ms_p95": 23.303841054439545, "ms_p99": 23.586183693259954, "ms_max": 23.849053774029016, "fps": 84.9691949405217, "decode_ms_p50": 8.10664938762784, "lost_frames": 98, "conf_frames": 0, "rss_peak_mb": 127.66015625, "gpu_peak_mb": 0.0}
+  26.8s wall, temps NoneC
+[26/120] asym_s x person18 ...
+==============> Switch To Deploy
+  50/1393  3s  17.85 fps  eta 75s
+  100/1393  5s  19.10 fps  eta 68s
+  150/1393  8s  19.83 fps  eta 63s
+  200/1393  10s  20.37 fps  eta 59s
+  250/1393  12s  20.51 fps  eta 56s
+  300/1393  15s  20.54 fps  eta 53s
+  350/1393  17s  20.58 fps  eta 51s
+  400/1393  19s  20.64 fps  eta 48s
+  450/1393  22s  20.77 fps  eta 45s
+  500/1393  24s  20.84 fps  eta 43s
+  550/1393  26s  20.89 fps  eta 40s
+  600/1393  29s  20.95 fps  eta 38s
+  650/1393  31s  21.01 fps  eta 35s
+  700/1393  33s  21.06 fps  eta 33s
+  750/1393  36s  21.12 fps  eta 30s
+  800/1393  38s  21.14 fps  eta 28s
+  850/1393  40s  21.13 fps  eta 26s
+  900/1393  43s  21.15 fps  eta 23s
+  950/1393  45s  21.18 fps  eta 21s
+  1000/1393  47s  21.23 fps  eta 19s
+  1050/1393  49s  21.32 fps  eta 16s
+  1100/1393  51s  21.41 fps  eta 14s
+  1150/1393  53s  21.50 fps  eta 11s
+  1200/1393  56s  21.60 fps  eta 9s
+  1250/1393  58s  21.72 fps  eta 7s
+  1300/1393  60s  21.81 fps  eta 4s
+  1350/1393  62s  21.86 fps  eta 2s
+{"arm": "asym_s", "seq": "person18", "frames": 1393, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1393, "init_ms": 5109.729415271431, "warmup_frames": 5, "ms_p50": 36.82350227609277, "ms_p95": 40.11560715734959, "ms_p99": 41.91291684284807, "ms_max": 42.99566010013223, "fps": 27.156569532747525, "decode_ms_p50": 7.49714276753366, "lost_frames": 0, "conf_frames": 1392, "rss_peak_mb": 1021.03125, "gpu_peak_mb": 35.89306640625}
+  70.6s wall, temps NoneC
+[27/120] asym_s x person20 ...
+==============> Switch To Deploy
+  50/1783  2s  20.06 fps  eta 86s
+  100/1783  5s  21.77 fps  eta 77s
+  150/1783  7s  22.38 fps  eta 73s
+  200/1783  9s  22.73 fps  eta 70s
+  250/1783  11s  22.96 fps  eta 67s
+  300/1783  13s  23.02 fps  eta 64s
+  350/1783  15s  22.96 fps  eta 62s
+  400/1783  18s  22.84 fps  eta 61s
+  450/1783  20s  22.64 fps  eta 59s
+  500/1783  22s  22.39 fps  eta 57s
+  550/1783  25s  22.20 fps  eta 56s
+  600/1783  27s  22.07 fps  eta 54s
+  650/1783  30s  21.84 fps  eta 52s
+  700/1783  32s  21.57 fps  eta 50s
+  750/1783  35s  21.31 fps  eta 48s
+  800/1783  38s  20.99 fps  eta 47s
+  850/1783  41s  20.73 fps  eta 45s
+  900/1783  44s  20.47 fps  eta 43s
+  950/1783  47s  20.23 fps  eta 41s
+  1000/1783  50s  20.06 fps  eta 39s
+  1050/1783  53s  19.98 fps  eta 37s
+  1100/1783  55s  19.96 fps  eta 34s
+  1150/1783  57s  20.01 fps  eta 32s
+  1200/1783  60s  19.99 fps  eta 29s
+  1250/1783  62s  20.00 fps  eta 27s
+  1300/1783  65s  20.05 fps  eta 24s
+  1350/1783  67s  20.08 fps  eta 22s
+  1400/1783  70s  20.11 fps  eta 19s
+  1450/1783  72s  20.27 fps  eta 16s
+  1500/1783  73s  20.44 fps  eta 14s
+  1550/1783  75s  20.60 fps  eta 11s
+  1600/1783  77s  20.76 fps  eta 9s
+  1650/1783  79s  20.80 fps  eta 6s
+  1700/1783  82s  20.67 fps  eta 4s
+  1750/1783  85s  20.55 fps  eta 2s
+{"arm": "asym_s", "seq": "person20", "frames": 1783, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1783, "init_ms": 5113.644837867469, "warmup_frames": 5, "ms_p50": 41.61052918061614, "ms_p95": 53.58315920457243, "ms_p99": 55.718509033322334, "ms_max": 59.52067859470844, "fps": 24.03237881593297, "decode_ms_p50": 6.979974918067455, "lost_frames": 0, "conf_frames": 1782, "rss_peak_mb": 1026.52734375, "gpu_peak_mb": 35.89306640625}
+  94.1s wall, temps NoneC
+[28/120] cv_vit x uav7 ...
+  50/373  1s  71.61 fps  eta 5s
+  100/373  1s  71.23 fps  eta 4s
+  150/373  2s  71.11 fps  eta 3s
+  200/373  3s  70.67 fps  eta 2s
+  250/373  4s  70.67 fps  eta 2s
+  300/373  4s  70.64 fps  eta 1s
+  350/373  5s  70.65 fps  eta 0s
+{"arm": "cv_vit", "seq": "uav7", "frames": 373, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 373, "init_ms": 18.37487006559968, "warmup_frames": 5, "ms_p50": 10.81118080765009, "ms_p95": 11.23320353217423, "ms_p99": 11.517989011481404, "ms_max": 11.637957766652107, "fps": 92.4968343228883, "decode_ms_p50": 3.3968084026128054, "lost_frames": 214, "conf_frames": 0, "rss_peak_mb": 70.79296875, "gpu_peak_mb": 0.0}
+  8.6s wall, temps NoneC
+[29/120] cv_nano x truck3 ...
+  50/535  1s  51.72 fps  eta 9s
+  100/535  2s  48.43 fps  eta 9s
+  150/535  3s  46.88 fps  eta 8s
+  200/535  4s  46.13 fps  eta 7s
+  250/535  5s  45.65 fps  eta 6s
+  300/535  7s  45.27 fps  eta 5s
+  350/535  8s  44.73 fps  eta 4s
+  400/535  9s  44.51 fps  eta 3s
+  450/535  10s  44.37 fps  eta 2s
+  500/535  11s  44.27 fps  eta 1s
+{"arm": "cv_nano", "seq": "truck3", "frames": 535, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 535, "init_ms": 22.203755099326372, "warmup_frames": 5, "ms_p50": 11.198265012353659, "ms_p95": 12.041170429438353, "ms_p99": 13.948741853237179, "ms_max": 21.539383102208376, "fps": 89.29954764392733, "decode_ms_p50": 10.968402028083801, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 81.546875, "gpu_peak_mb": 0.0}
+  15.4s wall, temps NoneC
+[30/120] asym_s x car12 ...
+==============> Switch To Deploy
+  50/499  2s  21.58 fps  eta 21s
+  100/499  4s  23.89 fps  eta 17s
+  150/499  6s  24.75 fps  eta 14s
+  200/499  8s  25.14 fps  eta 12s
+  250/499  10s  25.22 fps  eta 10s
+  300/499  12s  25.43 fps  eta 8s
+  350/499  14s  25.64 fps  eta 6s
+  400/499  15s  25.84 fps  eta 4s
+  450/499  17s  25.83 fps  eta 2s
+{"arm": "asym_s", "seq": "car12", "frames": 499, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 499, "init_ms": 5106.751657091081, "warmup_frames": 5, "ms_p50": 29.332485981285572, "ms_p95": 34.09314434975386, "ms_p99": 38.60914608463644, "ms_max": 42.327957693487406, "fps": 34.09189390350379, "decode_ms_p50": 8.081944659352303, "lost_frames": 0, "conf_frames": 498, "rss_peak_mb": 1019.78125, "gpu_peak_mb": 35.89306640625}
+  26.1s wall, temps NoneC
+[31/120] asym_t x car8_2 ...
+==============> Switch To Deploy
+  50/1219  2s  20.63 fps  eta 57s
+  100/1219  4s  22.87 fps  eta 49s
+  150/1219  6s  23.82 fps  eta 45s
+  200/1219  8s  24.39 fps  eta 42s
+  250/1219  10s  24.73 fps  eta 39s
+  300/1219  12s  24.96 fps  eta 37s
+  350/1219  14s  25.12 fps  eta 35s
+  400/1219  16s  25.22 fps  eta 32s
+  450/1219  18s  25.29 fps  eta 30s
+  500/1219  20s  25.34 fps  eta 28s
+  550/1219  22s  25.33 fps  eta 26s
+  600/1219  24s  25.31 fps  eta 24s
+  650/1219  26s  25.33 fps  eta 22s
+  700/1219  28s  25.37 fps  eta 20s
+  750/1219  29s  25.44 fps  eta 18s
+  800/1219  31s  25.49 fps  eta 16s
+  850/1219  33s  25.51 fps  eta 14s
+  900/1219  35s  25.46 fps  eta 13s
+  950/1219  38s  25.27 fps  eta 11s
+  1000/1219  40s  25.24 fps  eta 9s
+  1050/1219  42s  25.24 fps  eta 7s
+  1100/1219  44s  25.23 fps  eta 5s
+  1150/1219  46s  25.18 fps  eta 3s
+  1200/1219  48s  25.11 fps  eta 1s
+{"arm": "asym_t", "seq": "car8_2", "frames": 1219, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1219, "init_ms": 5094.120996072888, "warmup_frames": 5, "ms_p50": 29.080798383802176, "ms_p95": 34.3361728824675, "ms_p99": 36.828982420265675, "ms_max": 39.39730720594525, "fps": 34.38695137603216, "decode_ms_p50": 8.229756960645318, "lost_frames": 0, "conf_frames": 1218, "rss_peak_mb": 1027.89453125, "gpu_peak_mb": 34.7099609375}
+  55.5s wall, temps NoneC
+[32/120] asym_t x uav5 ...
+==============> Switch To Deploy
+  50/139  2s  27.11 fps  eta 3s
+  100/139  3s  30.59 fps  eta 1s
+{"arm": "asym_t", "seq": "uav5", "frames": 139, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 139, "init_ms": 5075.391781050712, "warmup_frames": 5, "ms_p50": 25.659317150712013, "ms_p95": 26.362826488912106, "ms_p99": 26.476916186511517, "ms_max": 27.691380120813847, "fps": 38.97219844653003, "decode_ms_p50": 2.613904420286417, "lost_frames": 0, "conf_frames": 138, "rss_peak_mb": 1007.01171875, "gpu_peak_mb": 34.7099609375}
+  11.2s wall, temps NoneC
+[33/120] asym_s x person4_1 ...
+==============> Switch To Deploy
+  50/1501  2s  21.27 fps  eta 68s
+  100/1501  4s  23.42 fps  eta 60s
+  150/1501  6s  24.22 fps  eta 56s
+  200/1501  8s  24.66 fps  eta 53s
+  250/1501  10s  24.91 fps  eta 50s
+  300/1501  12s  25.06 fps  eta 48s
+  350/1501  14s  25.17 fps  eta 46s
+  400/1501  16s  25.24 fps  eta 44s
+  450/1501  18s  25.30 fps  eta 42s
+  500/1501  20s  25.35 fps  eta 39s
+  550/1501  22s  25.38 fps  eta 37s
+  600/1501  24s  25.38 fps  eta 35s
+  650/1501  26s  25.39 fps  eta 34s
+  700/1501  28s  25.39 fps  eta 32s
+  750/1501  30s  25.38 fps  eta 30s
+  800/1501  32s  25.34 fps  eta 28s
+  850/1501  34s  25.28 fps  eta 26s
+  900/1501  36s  25.22 fps  eta 24s
+  950/1501  38s  25.18 fps  eta 22s
+  1000/1501  40s  25.14 fps  eta 20s
+  1050/1501  42s  25.12 fps  eta 18s
+  1100/1501  44s  25.10 fps  eta 16s
+  1150/1501  46s  25.09 fps  eta 14s
+  1200/1501  48s  25.07 fps  eta 12s
+  1250/1501  50s  25.06 fps  eta 10s
+  1300/1501  52s  25.06 fps  eta 8s
+  1350/1501  54s  25.06 fps  eta 6s
+  1400/1501  56s  25.06 fps  eta 4s
+  1450/1501  58s  25.03 fps  eta 2s
+  1500/1501  60s  25.00 fps  eta 0s
+{"arm": "asym_s", "seq": "person4_1", "frames": 1501, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1501, "init_ms": 5114.123038947582, "warmup_frames": 5, "ms_p50": 29.91045592352748, "ms_p95": 31.520286621525884, "ms_p99": 31.9622110389173, "ms_max": 32.605546060949564, "fps": 33.43312460888979, "decode_ms_p50": 8.167978841811419, "lost_frames": 0, "conf_frames": 1500, "rss_peak_mb": 1017.6328125, "gpu_peak_mb": 35.89306640625}
+  67.0s wall, temps NoneC
+[34/120] asym_s x truck3 ...
+==============> Switch To Deploy
+  50/535  2s  22.15 fps  eta 22s
+  100/535  4s  24.48 fps  eta 18s
+  150/535  7s  21.43 fps  eta 18s
+  200/535  10s  20.03 fps  eta 17s
+  250/535  13s  19.31 fps  eta 15s
+  300/535  16s  18.84 fps  eta 12s
+  350/535  19s  18.69 fps  eta 10s
+  400/535  21s  18.68 fps  eta 7s
+  450/535  24s  18.60 fps  eta 5s
+  500/535  27s  18.52 fps  eta 2s
+{"arm": "asym_s", "seq": "truck3", "frames": 535, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 535, "init_ms": 5089.309378992766, "warmup_frames": 5, "ms_p50": 48.221609089523554, "ms_p95": 51.913243252784014, "ms_p99": 56.77430663257837, "ms_max": 59.004916809499264, "fps": 20.737590861878896, "decode_ms_p50": 8.21698852814734, "lost_frames": 0, "conf_frames": 534, "rss_peak_mb": 1078.890625, "gpu_peak_mb": 35.89306640625}
+  35.9s wall, temps NoneC
+[35/120] cv_vit x person18 ...
+  50/1393  1s  49.42 fps  eta 27s
+  100/1393  2s  48.38 fps  eta 27s
+  150/1393  3s  48.02 fps  eta 26s
+  200/1393  4s  47.76 fps  eta 25s
+  250/1393  5s  47.51 fps  eta 24s
+  300/1393  6s  47.41 fps  eta 23s
+  350/1393  7s  47.68 fps  eta 22s
+  400/1393  8s  48.04 fps  eta 21s
+  450/1393  9s  48.38 fps  eta 19s
+  500/1393  10s  48.66 fps  eta 18s
+  550/1393  11s  48.88 fps  eta 17s
+  600/1393  12s  49.07 fps  eta 16s
+  650/1393  13s  49.22 fps  eta 15s
+  700/1393  14s  49.34 fps  eta 14s
+  750/1393  15s  49.45 fps  eta 13s
+  800/1393  16s  49.52 fps  eta 12s
+  850/1393  17s  49.55 fps  eta 11s
+  900/1393  18s  49.61 fps  eta 10s
+  950/1393  19s  49.66 fps  eta 9s
+  1000/1393  20s  49.67 fps  eta 8s
+  1050/1393  21s  49.15 fps  eta 7s
+  1100/1393  23s  48.02 fps  eta 6s
+  1150/1393  24s  47.05 fps  eta 5s
+  1200/1393  26s  46.23 fps  eta 4s
+  1250/1393  27s  45.53 fps  eta 3s
+  1300/1393  29s  44.85 fps  eta 2s
+  1350/1393  31s  44.25 fps  eta 1s
+{"arm": "cv_vit", "seq": "person18", "frames": 1393, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1393, "init_ms": 18.541401252150536, "warmup_frames": 5, "ms_p50": 12.577411253005266, "ms_p95": 23.77856681123376, "ms_p99": 24.337284369394183, "ms_max": 24.814041797071695, "fps": 79.50761725796781, "decode_ms_p50": 7.200252963230014, "lost_frames": 1, "conf_frames": 0, "rss_peak_mb": 135.265625, "gpu_peak_mb": 0.0}
+  35.1s wall, temps NoneC
+[36/120] cv_vit x bird1_3 ...
+  50/865  1s  50.94 fps  eta 16s
+  100/865  2s  49.59 fps  eta 15s
+  150/865  3s  49.60 fps  eta 14s
+  200/865  4s  49.70 fps  eta 13s
+  250/865  5s  49.76 fps  eta 12s
+  300/865  6s  49.81 fps  eta 11s
+  350/865  7s  49.77 fps  eta 10s
+  400/865  8s  49.80 fps  eta 9s
+  450/865  9s  49.83 fps  eta 8s
+  500/865  10s  49.84 fps  eta 7s
+  550/865  11s  49.86 fps  eta 6s
+  600/865  12s  49.87 fps  eta 5s
+  650/865  13s  49.84 fps  eta 4s
+  700/865  14s  49.64 fps  eta 3s
+  750/865  15s  49.42 fps  eta 2s
+  800/865  16s  49.21 fps  eta 1s
+  850/865  17s  49.02 fps  eta 0s
+{"arm": "cv_vit", "seq": "bird1_3", "frames": 865, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 865, "init_ms": 18.40520603582263, "warmup_frames": 5, "ms_p50": 11.917613912373781, "ms_p95": 12.636842438951135, "ms_p99": 12.72053627297282, "ms_max": 18.15547002479434, "fps": 83.90941402806507, "decode_ms_p50": 8.4801004268229, "lost_frames": 828, "conf_frames": 0, "rss_peak_mb": 77.9296875, "gpu_peak_mb": 0.0}
+  21.0s wall, temps NoneC
+[37/120] asym_t x group2_3 ...
+==============> Switch To Deploy
+  50/913  2s  23.61 fps  eta 37s
+  100/913  4s  26.27 fps  eta 31s
+  150/913  6s  27.26 fps  eta 28s
+  200/913  7s  27.77 fps  eta 26s
+  250/913  9s  28.05 fps  eta 24s
+  300/913  11s  28.21 fps  eta 22s
+  350/913  12s  28.27 fps  eta 20s
+  400/913  14s  28.33 fps  eta 18s
+  450/913  16s  28.36 fps  eta 16s
+  500/913  18s  28.41 fps  eta 15s
+  550/913  19s  28.49 fps  eta 13s
+  600/913  21s  28.58 fps  eta 11s
+  650/913  23s  28.66 fps  eta 9s
+  700/913  24s  28.74 fps  eta 7s
+  750/913  26s  28.81 fps  eta 6s
+  800/913  28s  28.74 fps  eta 4s
+  850/913  30s  28.75 fps  eta 2s
+  900/913  31s  28.74 fps  eta 0s
+{"arm": "asym_t", "seq": "group2_3", "frames": 913, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 913, "init_ms": 5096.335370559245, "warmup_frames": 5, "ms_p50": 26.492557022720575, "ms_p95": 27.176303323358297, "ms_p99": 32.00020477175712, "ms_max": 34.10031087696552, "fps": 37.746450791532844, "decode_ms_p50": 7.608936866745353, "lost_frames": 0, "conf_frames": 912, "rss_peak_mb": 1018.41015625, "gpu_peak_mb": 34.7099609375}
+  38.6s wall, temps NoneC
+[38/120] asym_s x uav2 ...
+==============> Switch To Deploy
+  50/133  2s  24.25 fps  eta 3s
+  100/133  4s  27.18 fps  eta 1s
+{"arm": "asym_s", "seq": "uav2", "frames": 133, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 133, "init_ms": 5089.482237119228, "warmup_frames": 5, "ms_p50": 27.77518890798092, "ms_p95": 29.213418532162905, "ms_p99": 30.500789405778047, "ms_max": 32.25030191242695, "fps": 36.0033554879859, "decode_ms_p50": 3.1719214748591185, "lost_frames": 0, "conf_frames": 132, "rss_peak_mb": 1009.921875, "gpu_peak_mb": 35.89306640625}
+  11.6s wall, temps NoneC
+[39/120] asym_t x uav1_2 ...
+==============> Switch To Deploy
+  50/823  2s  25.32 fps  eta 31s
+  100/823  4s  28.45 fps  eta 25s
+  150/823  5s  29.68 fps  eta 23s
+  200/823  7s  30.37 fps  eta 21s
+  250/823  8s  30.86 fps  eta 19s
+  300/823  10s  31.22 fps  eta 17s
+  350/823  11s  31.47 fps  eta 15s
+  400/823  13s  31.67 fps  eta 13s
+  450/823  14s  31.78 fps  eta 12s
+  500/823  16s  31.81 fps  eta 10s
+  550/823  17s  31.88 fps  eta 9s
+  600/823  19s  31.91 fps  eta 7s
+  650/823  20s  31.80 fps  eta 5s
+  700/823  22s  31.34 fps  eta 4s
+  750/823  24s  31.14 fps  eta 2s
+  800/823  26s  31.24 fps  eta 1s
+{"arm": "asym_t", "seq": "uav1_2", "frames": 823, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 823, "init_ms": 5051.698731724173, "warmup_frames": 5, "ms_p50": 26.008895132690668, "ms_p95": 32.50669352710247, "ms_p99": 34.01497332379222, "ms_max": 39.10219203680754, "fps": 38.4483844814729, "decode_ms_p50": 3.4575145691633224, "lost_frames": 0, "conf_frames": 822, "rss_peak_mb": 1021.0, "gpu_peak_mb": 34.7099609375}
+  33.2s wall, temps NoneC
+[40/120] cv_vit x uav2 ...
+  50/133  1s  71.04 fps  eta 1s
+  100/133  1s  70.87 fps  eta 0s
+{"arm": "cv_vit", "seq": "uav2", "frames": 133, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 133, "init_ms": 18.02964136004448, "warmup_frames": 5, "ms_p50": 10.807275772094727, "ms_p95": 11.048655863851309, "ms_p99": 11.457364149391651, "ms_max": 11.507073417305946, "fps": 92.53025656864259, "decode_ms_p50": 3.349095117300749, "lost_frames": 125, "conf_frames": 0, "rss_peak_mb": 72.44921875, "gpu_peak_mb": 0.0}
+  5.2s wall, temps NoneC
+[41/120] cv_nano x group1_2 ...
+  50/1183  1s  49.76 fps  eta 23s
+  100/1183  2s  46.94 fps  eta 23s
+  150/1183  3s  46.19 fps  eta 22s
+  200/1183  4s  45.91 fps  eta 21s
+  250/1183  5s  45.69 fps  eta 20s
+  300/1183  7s  45.57 fps  eta 19s
+  350/1183  8s  45.54 fps  eta 18s
+  400/1183  9s  45.53 fps  eta 17s
+  450/1183  10s  45.46 fps  eta 16s
+  500/1183  11s  45.55 fps  eta 15s
+  550/1183  12s  45.70 fps  eta 14s
+  600/1183  13s  45.69 fps  eta 13s
+  650/1183  14s  45.78 fps  eta 12s
+  700/1183  15s  45.95 fps  eta 11s
+  750/1183  16s  45.97 fps  eta 9s
+  800/1183  17s  46.01 fps  eta 8s
+  850/1183  18s  46.05 fps  eta 7s
+  900/1183  20s  46.11 fps  eta 6s
+  950/1183  21s  46.19 fps  eta 5s
+  1000/1183  22s  46.26 fps  eta 4s
+  1050/1183  23s  46.32 fps  eta 3s
+  1100/1183  24s  46.37 fps  eta 2s
+  1150/1183  25s  46.42 fps  eta 1s
+{"arm": "cv_nano", "seq": "group1_2", "frames": 1183, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1183, "init_ms": 23.27172178775072, "warmup_frames": 5, "ms_p50": 12.131412047892809, "ms_p95": 12.415421288460493, "ms_p99": 13.75887956470251, "ms_max": 21.942657884210348, "fps": 82.43063511915722, "decode_ms_p50": 8.264221716672182, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 82.2734375, "gpu_peak_mb": 0.0}
+  28.8s wall, temps NoneC
+[42/120] cv_vit x bike2 ...
+  50/553  1s  45.13 fps  eta 11s
+  100/553  2s  44.53 fps  eta 10s
+  150/553  3s  44.28 fps  eta 9s
+  200/553  5s  44.13 fps  eta 8s
+  250/553  6s  44.04 fps  eta 7s
+  300/553  7s  43.97 fps  eta 6s
+  350/553  8s  43.97 fps  eta 5s
+  400/553  9s  44.01 fps  eta 3s
+  450/553  10s  44.04 fps  eta 2s
+  500/553  11s  44.05 fps  eta 1s
+  550/553  12s  44.02 fps  eta 0s
+{"arm": "cv_vit", "seq": "bike2", "frames": 553, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 553, "init_ms": 18.147052731364965, "warmup_frames": 5, "ms_p50": 11.394461616873741, "ms_p95": 11.666233139112592, "ms_p99": 11.711208699271083, "ms_max": 11.84897217899561, "fps": 87.76193501930165, "decode_ms_p50": 10.915375081822276, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 77.78125, "gpu_peak_mb": 0.0}
+  15.9s wall, temps NoneC
+[43/120] asym_s x boat6 ...
+==============> Switch To Deploy
+  50/805  2s  21.32 fps  eta 35s
+  100/805  4s  23.75 fps  eta 30s
+  150/805  6s  24.72 fps  eta 26s
+  200/805  8s  25.23 fps  eta 24s
+  250/805  10s  25.51 fps  eta 22s
+  300/805  12s  25.70 fps  eta 20s
+  350/805  14s  25.84 fps  eta 18s
+  400/805  15s  25.93 fps  eta 16s
+  450/805  17s  25.99 fps  eta 14s
+  500/805  19s  26.04 fps  eta 12s
+  550/805  21s  26.07 fps  eta 10s
+  600/805  23s  26.09 fps  eta 8s
+  650/805  25s  26.07 fps  eta 6s
+  700/805  27s  26.05 fps  eta 4s
+  750/805  29s  25.96 fps  eta 2s
+  800/805  31s  25.67 fps  eta 0s
+{"arm": "asym_s", "seq": "boat6", "frames": 805, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 805, "init_ms": 5106.694639194757, "warmup_frames": 5, "ms_p50": 29.444295912981033, "ms_p95": 34.965645940974326, "ms_p99": 43.603853285312645, "ms_max": 45.80310080200434, "fps": 33.9624354732535, "decode_ms_p50": 6.489526946097612, "lost_frames": 0, "conf_frames": 804, "rss_peak_mb": 1001.8671875, "gpu_peak_mb": 35.89306640625}
+  38.3s wall, temps NoneC
+[44/120] asym_t x truck2 ...
+==============> Switch To Deploy
+  50/385  2s  23.01 fps  eta 15s
+  100/385  4s  25.58 fps  eta 11s
+  150/385  6s  26.59 fps  eta 9s
+  200/385  7s  27.07 fps  eta 7s
+  250/385  9s  27.20 fps  eta 5s
+  300/385  11s  27.30 fps  eta 3s
+  350/385  13s  27.34 fps  eta 1s
+{"arm": "asym_t", "seq": "truck2", "frames": 385, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 385, "init_ms": 5228.258410003036, "warmup_frames": 5, "ms_p50": 25.840536691248417, "ms_p95": 26.27966348081827, "ms_p99": 26.444707550108433, "ms_max": 26.580046862363815, "fps": 38.69888663491562, "decode_ms_p50": 8.245596662163734, "lost_frames": 0, "conf_frames": 384, "rss_peak_mb": 995.66015625, "gpu_peak_mb": 34.7099609375}
+  21.1s wall, temps NoneC
+[45/120] asym_t x building5 ...
+==============> Switch To Deploy
+  50/481  2s  23.89 fps  eta 18s
+  100/481  4s  26.76 fps  eta 14s
+  150/481  5s  27.82 fps  eta 12s
+  200/481  7s  28.37 fps  eta 10s
+  250/481  9s  28.75 fps  eta 8s
+  300/481  10s  28.99 fps  eta 6s
+  350/481  12s  29.15 fps  eta 4s
+  400/481  14s  29.29 fps  eta 3s
+  450/481  15s  29.38 fps  eta 1s
+{"arm": "asym_t", "seq": "building5", "frames": 481, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 481, "init_ms": 5096.883039921522, "warmup_frames": 5, "ms_p50": 26.34621597826481, "ms_p95": 26.592015847563744, "ms_p99": 26.78197154775262, "ms_max": 27.380680199712515, "fps": 37.956114867690424, "decode_ms_p50": 5.947734462097287, "lost_frames": 0, "conf_frames": 480, "rss_peak_mb": 993.63671875, "gpu_peak_mb": 34.7099609375}
+  23.2s wall, temps NoneC
+[46/120] cv_vit x group1_2 ...
+  50/1183  1s  47.46 fps  eta 24s
+  100/1183  2s  47.35 fps  eta 23s
+  150/1183  3s  47.47 fps  eta 22s
+  200/1183  4s  47.62 fps  eta 21s
+  250/1183  5s  47.68 fps  eta 20s
+  300/1183  6s  47.50 fps  eta 19s
+  350/1183  7s  47.47 fps  eta 18s
+  400/1183  8s  47.50 fps  eta 16s
+  450/1183  9s  47.52 fps  eta 15s
+  500/1183  11s  47.58 fps  eta 14s
+  550/1183  12s  47.64 fps  eta 13s
+  600/1183  13s  47.71 fps  eta 12s
+  650/1183  14s  47.76 fps  eta 11s
+  700/1183  15s  47.79 fps  eta 10s
+  750/1183  16s  47.81 fps  eta 9s
+  800/1183  17s  47.83 fps  eta 8s
+  850/1183  18s  47.84 fps  eta 7s
+  900/1183  19s  47.86 fps  eta 6s
+  950/1183  20s  47.88 fps  eta 5s
+  1000/1183  21s  47.89 fps  eta 4s
+  1050/1183  22s  47.91 fps  eta 3s
+  1100/1183  23s  47.92 fps  eta 2s
+  1150/1183  24s  47.92 fps  eta 1s
+{"arm": "cv_vit", "seq": "group1_2", "frames": 1183, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1183, "init_ms": 18.09354731813073, "warmup_frames": 5, "ms_p50": 11.490561068058014, "ms_p95": 12.22656387835741, "ms_p99": 12.517950367182493, "ms_max": 13.238294050097466, "fps": 87.02795225377163, "decode_ms_p50": 9.586966596543789, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 70.47265625, "gpu_peak_mb": 0.0}
+  28.1s wall, temps NoneC
+[47/120] cv_vit x boat6 ...
+  50/805  1s  51.91 fps  eta 15s
+  100/805  2s  51.86 fps  eta 14s
+  150/805  3s  51.82 fps  eta 13s
+  200/805  4s  51.40 fps  eta 12s
+  250/805  5s  51.10 fps  eta 11s
+  300/805  6s  50.88 fps  eta 10s
+  350/805  7s  50.72 fps  eta 9s
+  400/805  8s  50.61 fps  eta 8s
+  450/805  9s  50.51 fps  eta 7s
+  500/805  10s  50.42 fps  eta 6s
+  550/805  11s  50.35 fps  eta 5s
+  600/805  12s  50.29 fps  eta 4s
+  650/805  13s  50.29 fps  eta 3s
+  700/805  14s  50.20 fps  eta 2s
+  750/805  15s  50.05 fps  eta 1s
+  800/805  16s  49.87 fps  eta 0s
+{"arm": "cv_vit", "seq": "boat6", "frames": 805, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 805, "init_ms": 17.989447806030512, "warmup_frames": 5, "ms_p50": 11.657796800136566, "ms_p95": 12.853763950988649, "ms_p99": 14.624377461150289, "ms_max": 15.128303784877062, "fps": 85.7795016626371, "decode_ms_p50": 7.717916974797845, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 79.609375, "gpu_peak_mb": 0.0}
+  19.4s wall, temps NoneC
+[48/120] asym_t x truck3 ...
+==============> Switch To Deploy
+  50/535  2s  23.17 fps  eta 21s
+  100/535  4s  25.75 fps  eta 17s
+  150/535  6s  26.55 fps  eta 15s
+  200/535  8s  25.13 fps  eta 13s
+  250/535  11s  23.14 fps  eta 12s
+  300/535  14s  22.16 fps  eta 11s
+  350/535  16s  21.79 fps  eta 8s
+  400/535  19s  21.51 fps  eta 6s
+  450/535  21s  21.62 fps  eta 4s
+  500/535  23s  21.74 fps  eta 2s
+{"arm": "asym_t", "seq": "truck3", "frames": 535, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 535, "init_ms": 5069.523766171187, "warmup_frames": 5, "ms_p50": 38.43903494998813, "ms_p95": 48.43708872795105, "ms_p99": 54.96161300688995, "ms_max": 72.04521773383021, "fps": 26.015221279646326, "decode_ms_p50": 8.218716131523252, "lost_frames": 0, "conf_frames": 534, "rss_peak_mb": 1051.6875, "gpu_peak_mb": 34.7099609375}
+  31.6s wall, temps NoneC
+[49/120] cv_vit x wakeboard7 ...
+  50/199  1s  46.85 fps  eta 3s
+  100/199  2s  46.68 fps  eta 2s
+  150/199  3s  46.41 fps  eta 1s
+{"arm": "cv_vit", "seq": "wakeboard7", "frames": 199, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 199, "init_ms": 18.26103962957859, "warmup_frames": 5, "ms_p50": 11.147093959152699, "ms_p95": 11.493574548512697, "ms_p99": 11.95426020771265, "ms_max": 11.969294864684343, "fps": 89.70947976794581, "decode_ms_p50": 9.744522860273719, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 69.828125, "gpu_peak_mb": 0.0}
+  7.6s wall, temps NoneC
+[50/120] cv_vit x uav5 ...
+  50/139  1s  72.58 fps  eta 1s
+  100/139  1s  70.40 fps  eta 1s
+{"arm": "cv_vit", "seq": "uav5", "frames": 139, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 139, "init_ms": 17.94131798669696, "warmup_frames": 5, "ms_p50": 11.095956899225712, "ms_p95": 11.430763266980648, "ms_p99": 11.705241687595846, "ms_max": 11.818347033113241, "fps": 90.12291675986783, "decode_ms_p50": 3.337350208312273, "lost_frames": 138, "conf_frames": 0, "rss_peak_mb": 65.13671875, "gpu_peak_mb": 0.0}
+  5.3s wall, temps NoneC
+[51/120] asym_t x wakeboard7 ...
+==============> Switch To Deploy
+  50/199  2s  23.78 fps  eta 6s
+  100/199  4s  26.46 fps  eta 4s
+  150/199  5s  27.31 fps  eta 2s
+{"arm": "asym_t", "seq": "wakeboard7", "frames": 199, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 199, "init_ms": 5072.220405098051, "warmup_frames": 5, "ms_p50": 26.819479186087847, "ms_p95": 27.23812824115157, "ms_p99": 27.32830310240388, "ms_max": 27.4441703222692, "fps": 37.2863318135847, "decode_ms_p50": 6.936916382983327, "lost_frames": 0, "conf_frames": 198, "rss_peak_mb": 997.6953125, "gpu_peak_mb": 34.7099609375}
+  14.0s wall, temps NoneC
+[52/120] asym_s x boat3 ...
+==============> Switch To Deploy
+  50/901  2s  20.06 fps  eta 42s
+  100/901  5s  21.92 fps  eta 37s
+  150/901  7s  22.53 fps  eta 33s
+  200/901  9s  22.69 fps  eta 31s
+  250/901  11s  22.69 fps  eta 29s
+  300/901  13s  22.62 fps  eta 27s
+  350/901  16s  22.54 fps  eta 24s
+  400/901  18s  22.49 fps  eta 22s
+  450/901  20s  22.46 fps  eta 20s
+  500/901  22s  22.49 fps  eta 18s
+  550/901  24s  22.53 fps  eta 16s
+  600/901  27s  22.58 fps  eta 13s
+  650/901  29s  22.64 fps  eta 11s
+  700/901  31s  22.72 fps  eta 9s
+  750/901  33s  22.79 fps  eta 7s
+  800/901  35s  22.88 fps  eta 4s
+  850/901  37s  22.99 fps  eta 2s
+  900/901  39s  23.10 fps  eta 0s
+{"arm": "asym_s", "seq": "boat3", "frames": 901, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 901, "init_ms": 5100.433072075248, "warmup_frames": 5, "ms_p50": 33.88391900807619, "ms_p95": 35.91086412779987, "ms_p99": 36.50852602906523, "ms_max": 39.35851901769638, "fps": 29.512524798611732, "decode_ms_p50": 7.363297510892153, "lost_frames": 0, "conf_frames": 900, "rss_peak_mb": 1004.234375, "gpu_peak_mb": 35.89306640625}
+  45.9s wall, temps NoneC
+[53/120] asym_s x uav5 ...
+==============> Switch To Deploy
+  50/139  2s  25.46 fps  eta 3s
+  100/139  4s  28.56 fps  eta 1s
+{"arm": "asym_s", "seq": "uav5", "frames": 139, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 139, "init_ms": 5129.697151016444, "warmup_frames": 5, "ms_p50": 28.06098898872733, "ms_p95": 28.28244175761938, "ms_p99": 28.362995963543653, "ms_max": 28.488073963671923, "fps": 35.63666271355298, "decode_ms_p50": 2.6106240693479776, "lost_frames": 0, "conf_frames": 138, "rss_peak_mb": 986.921875, "gpu_peak_mb": 35.89306640625}
+  11.6s wall, temps NoneC
+[54/120] cv_nano x wakeboard7 ...
+  50/199  1s  58.34 fps  eta 3s
+  100/199  2s  57.96 fps  eta 2s
+  150/199  3s  57.46 fps  eta 1s
+{"arm": "cv_nano", "seq": "wakeboard7", "frames": 199, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 199, "init_ms": 29.994679614901543, "warmup_frames": 5, "ms_p50": 9.150743950158358, "ms_p95": 9.539402928203344, "ms_p99": 9.639693442732096, "ms_max": 11.957678012549877, "fps": 109.28073230403245, "decode_ms_p50": 8.60877544619143, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 73.54296875, "gpu_peak_mb": 0.0}
+  6.8s wall, temps NoneC
+[55/120] cv_vit x boat3 ...
+  50/901  1s  48.88 fps  eta 17s
+  100/901  2s  47.92 fps  eta 17s
+  150/901  3s  47.55 fps  eta 16s
+  200/901  4s  47.25 fps  eta 15s
+  250/901  5s  47.00 fps  eta 14s
+  300/901  6s  46.79 fps  eta 13s
+  350/901  8s  46.62 fps  eta 12s
+  400/901  9s  46.48 fps  eta 11s
+  450/901  10s  46.38 fps  eta 10s
+  500/901  11s  46.32 fps  eta 9s
+  550/901  12s  46.29 fps  eta 8s
+  600/901  13s  46.28 fps  eta 7s
+  650/901  14s  46.29 fps  eta 5s
+  700/901  15s  46.30 fps  eta 4s
+  750/901  16s  46.30 fps  eta 3s
+  800/901  17s  46.30 fps  eta 2s
+  850/901  18s  46.33 fps  eta 1s
+  900/901  19s  46.38 fps  eta 0s
+{"arm": "cv_vit", "seq": "boat3", "frames": 901, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 901, "init_ms": 20.277741830796003, "warmup_frames": 5, "ms_p50": 12.450590264052153, "ms_p95": 13.068931875750422, "ms_p99": 13.151482669636607, "ms_max": 14.520348981022835, "fps": 80.31747722734403, "decode_ms_p50": 9.502226952463388, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 75.1171875, "gpu_peak_mb": 0.0}
+  22.7s wall, temps NoneC
+[56/120] asym_t x person19_3 ...
+==============> Switch To Deploy
+  50/1567  2s  22.90 fps  eta 66s
+  100/1567  4s  25.64 fps  eta 57s
+  150/1567  6s  26.61 fps  eta 53s
+  200/1567  7s  27.09 fps  eta 50s
+  250/1567  9s  27.39 fps  eta 48s
+  300/1567  11s  27.58 fps  eta 46s
+  350/1567  13s  27.62 fps  eta 44s
+  400/1567  14s  27.59 fps  eta 42s
+  450/1567  16s  27.57 fps  eta 41s
+  500/1567  18s  27.58 fps  eta 39s
+  550/1567  20s  27.59 fps  eta 37s
+  600/1567  22s  27.59 fps  eta 35s
+  650/1567  24s  27.64 fps  eta 33s
+  700/1567  25s  27.66 fps  eta 31s
+  750/1567  27s  27.70 fps  eta 29s
+  800/1567  29s  27.78 fps  eta 28s
+  850/1567  31s  27.80 fps  eta 26s
+  900/1567  32s  27.90 fps  eta 24s
+  950/1567  34s  27.96 fps  eta 22s
+  1000/1567  36s  28.10 fps  eta 20s
+  1050/1567  37s  28.19 fps  eta 18s
+  1100/1567  39s  28.28 fps  eta 17s
+  1150/1567  41s  28.35 fps  eta 15s
+  1200/1567  42s  28.42 fps  eta 13s
+  1250/1567  44s  28.49 fps  eta 11s
+  1300/1567  46s  28.51 fps  eta 9s
+  1350/1567  47s  28.56 fps  eta 8s
+  1400/1567  49s  28.59 fps  eta 6s
+  1450/1567  51s  28.59 fps  eta 4s
+  1500/1567  52s  28.63 fps  eta 2s
+  1550/1567  54s  28.65 fps  eta 1s
+{"arm": "asym_t", "seq": "person19_3", "frames": 1567, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1567, "init_ms": 5075.558612123132, "warmup_frames": 5, "ms_p50": 26.598415803164244, "ms_p95": 27.83765411004424, "ms_p99": 30.308341048657905, "ms_max": 42.892162688076496, "fps": 37.59622405335269, "decode_ms_p50": 7.280271267518401, "lost_frames": 0, "conf_frames": 1566, "rss_peak_mb": 998.671875, "gpu_peak_mb": 34.7099609375}
+  61.6s wall, temps NoneC
+[57/120] asym_t x person18 ...
+==============> Switch To Deploy
+  50/1393  2s  21.27 fps  eta 63s
+  100/1393  4s  23.08 fps  eta 56s
+  150/1393  6s  23.56 fps  eta 53s
+  200/1393  8s  23.86 fps  eta 50s
+  250/1393  11s  23.72 fps  eta 48s
+  300/1393  13s  23.59 fps  eta 46s
+  350/1393  15s  23.54 fps  eta 44s
+  400/1393  17s  23.51 fps  eta 42s
+  450/1393  19s  23.55 fps  eta 40s
+  500/1393  21s  23.58 fps  eta 38s
+  550/1393  23s  23.56 fps  eta 36s
+  600/1393  25s  23.58 fps  eta 34s
+  650/1393  28s  23.62 fps  eta 31s
+  700/1393  30s  23.66 fps  eta 29s
+  750/1393  32s  23.71 fps  eta 27s
+  800/1393  34s  23.70 fps  eta 25s
+  850/1393  36s  23.68 fps  eta 23s
+  900/1393  38s  23.67 fps  eta 21s
+  950/1393  40s  23.70 fps  eta 19s
+  1000/1393  42s  23.76 fps  eta 17s
+  1050/1393  44s  23.89 fps  eta 14s
+  1100/1393  46s  24.06 fps  eta 12s
+  1150/1393  47s  24.22 fps  eta 10s
+  1200/1393  49s  24.37 fps  eta 8s
+  1250/1393  51s  24.53 fps  eta 6s
+  1300/1393  53s  24.67 fps  eta 4s
+  1350/1393  55s  24.74 fps  eta 2s
+{"arm": "asym_t", "seq": "person18", "frames": 1393, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1393, "init_ms": 5118.919504806399, "warmup_frames": 5, "ms_p50": 33.99089816957712, "ms_p95": 37.325538182631135, "ms_p99": 38.995144357904806, "ms_max": 40.18833627924323, "fps": 29.4196403699338, "decode_ms_p50": 6.654092110693455, "lost_frames": 0, "conf_frames": 1392, "rss_peak_mb": 1005.1484375, "gpu_peak_mb": 34.7099609375}
+  63.2s wall, temps NoneC
+[58/120] cv_vit x truck2 ...
+  50/385  1s  49.76 fps  eta 7s
+  100/385  2s  49.28 fps  eta 6s
+  150/385  3s  48.98 fps  eta 5s
+  200/385  4s  48.77 fps  eta 4s
+  250/385  5s  48.55 fps  eta 3s
+  300/385  6s  48.29 fps  eta 2s
+  350/385  7s  48.04 fps  eta 1s
+{"arm": "cv_vit", "seq": "truck2", "frames": 385, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 385, "init_ms": 18.393248785287142, "warmup_frames": 5, "ms_p50": 11.367261875420809, "ms_p95": 11.905263317748904, "ms_p99": 12.060574898496268, "ms_max": 12.27583084255457, "fps": 87.97193299138107, "decode_ms_p50": 9.698302717879415, "lost_frames": 260, "conf_frames": 0, "rss_peak_mb": 70.41796875, "gpu_peak_mb": 0.0}
+  11.4s wall, temps NoneC
+[59/120] asym_s x wakeboard7 ...
+==============> Switch To Deploy
+  50/199  2s  22.42 fps  eta 7s
+  100/199  4s  24.75 fps  eta 4s
+  150/199  6s  25.47 fps  eta 2s
+{"arm": "asym_s", "seq": "wakeboard7", "frames": 199, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 199, "init_ms": 5093.783820979297, "warmup_frames": 5, "ms_p50": 29.397303704172373, "ms_p95": 30.010913405567408, "ms_p99": 30.13632297515869, "ms_max": 30.18154902383685, "fps": 34.01672514129483, "decode_ms_p50": 6.971459137275815, "lost_frames": 0, "conf_frames": 198, "rss_peak_mb": 1001.1640625, "gpu_peak_mb": 35.89306640625}
+  14.5s wall, temps NoneC
+[60/120] cv_nano x uav3 ...
+  50/265  1s  85.79 fps  eta 3s
+  100/265  1s  77.22 fps  eta 2s
+  150/265  2s  74.67 fps  eta 2s
+  200/265  3s  73.42 fps  eta 1s
+  250/265  3s  72.78 fps  eta 0s
+{"arm": "cv_nano", "seq": "uav3", "frames": 265, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 265, "init_ms": 21.193234249949455, "warmup_frames": 5, "ms_p50": 9.747602045536041, "ms_p95": 10.401415126398206, "ms_p99": 10.546267796307802, "ms_max": 10.688139591366053, "fps": 102.58933380009645, "decode_ms_p50": 3.932973835617304, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 69.7578125, "gpu_peak_mb": 0.0}
+  6.9s wall, temps NoneC
+[61/120] asym_t x boat3 ...
+==============> Switch To Deploy
+  50/901  2s  22.30 fps  eta 38s
+  100/901  4s  24.55 fps  eta 33s
+  150/901  6s  25.29 fps  eta 30s
+  200/901  8s  25.52 fps  eta 27s
+  250/901  10s  25.62 fps  eta 25s
+  300/901  12s  25.63 fps  eta 23s
+  350/901  14s  25.59 fps  eta 22s
+  400/901  16s  25.58 fps  eta 20s
+  450/901  18s  25.57 fps  eta 18s
+  500/901  20s  25.63 fps  eta 16s
+  550/901  21s  25.70 fps  eta 14s
+  600/901  23s  25.78 fps  eta 12s
+  650/901  25s  25.87 fps  eta 10s
+  700/901  27s  25.97 fps  eta 8s
+  750/901  29s  26.09 fps  eta 6s
+  800/901  30s  26.23 fps  eta 4s
+  850/901  32s  26.38 fps  eta 2s
+  900/901  34s  26.52 fps  eta 0s
+{"arm": "asym_t", "seq": "boat3", "frames": 901, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 901, "init_ms": 5089.9706752970815, "warmup_frames": 5, "ms_p50": 30.65340407192707, "ms_p95": 32.41625241935253, "ms_p99": 33.31344463862479, "ms_max": 34.74664129316807, "fps": 32.6228042292966, "decode_ms_p50": 6.7662864457815886, "lost_frames": 0, "conf_frames": 900, "rss_peak_mb": 1002.66796875, "gpu_peak_mb": 34.7099609375}
+  40.8s wall, temps NoneC
+[62/120] cv_nano x uav1_2 ...
+  50/823  1s  87.53 fps  eta 9s
+  100/823  1s  88.66 fps  eta 8s
+  150/823  2s  88.41 fps  eta 8s
+  200/823  2s  88.43 fps  eta 7s
+  250/823  3s  88.94 fps  eta 6s
+  300/823  3s  89.15 fps  eta 6s
+  350/823  4s  89.34 fps  eta 5s
+  400/823  5s  87.62 fps  eta 5s
+  450/823  5s  85.78 fps  eta 4s
+  500/823  6s  84.44 fps  eta 4s
+  550/823  7s  83.28 fps  eta 3s
+  600/823  7s  82.27 fps  eta 3s
+  650/823  8s  81.51 fps  eta 2s
+  700/823  9s  81.06 fps  eta 2s
+  750/823  9s  80.65 fps  eta 1s
+  800/823  10s  80.45 fps  eta 0s
+{"arm": "cv_nano", "seq": "uav1_2", "frames": 823, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 823, "init_ms": 20.990224089473486, "warmup_frames": 5, "ms_p50": 9.706162847578526, "ms_p95": 10.503337066620585, "ms_p99": 11.060870662331592, "ms_max": 11.274334043264389, "fps": 103.02732559751746, "decode_ms_p50": 3.3718713093549013, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 68.15234375, "gpu_peak_mb": 0.0}
+  13.6s wall, temps NoneC
+[63/120] cv_nano x uav2 ...
+  50/133  1s  91.56 fps  eta 1s
+  100/133  1s  85.30 fps  eta 0s
+{"arm": "cv_nano", "seq": "uav2", "frames": 133, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 133, "init_ms": 20.767339039593935, "warmup_frames": 5, "ms_p50": 9.720177855342627, "ms_p95": 10.434195818379521, "ms_p99": 10.45646145939827, "ms_max": 10.471239686012268, "fps": 102.8787759732562, "decode_ms_p50": 3.612837754189968, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 67.625, "gpu_peak_mb": 0.0}
+  4.9s wall, temps NoneC
+[64/120] asym_s x car9 ...
+==============> Switch To Deploy
+  50/1879  3s  19.40 fps  eta 94s
+  100/1879  5s  21.36 fps  eta 83s
+  150/1879  7s  22.19 fps  eta 78s
+  200/1879  9s  22.76 fps  eta 74s
+  250/1879  11s  23.14 fps  eta 70s
+  300/1879  13s  23.42 fps  eta 67s
+  350/1879  15s  23.60 fps  eta 65s
+  400/1879  17s  23.78 fps  eta 62s
+  450/1879  19s  23.92 fps  eta 60s
+  500/1879  21s  24.03 fps  eta 57s
+  550/1879  23s  24.12 fps  eta 55s
+  600/1879  25s  24.20 fps  eta 53s
+  650/1879  27s  24.26 fps  eta 51s
+  700/1879  29s  24.32 fps  eta 48s
+  750/1879  31s  24.36 fps  eta 46s
+  800/1879  33s  24.41 fps  eta 44s
+  850/1879  35s  24.47 fps  eta 42s
+  900/1879  37s  24.50 fps  eta 40s
+  950/1879  39s  24.53 fps  eta 38s
+  1000/1879  41s  24.57 fps  eta 36s
+  1050/1879  43s  24.59 fps  eta 34s
+  1100/1879  45s  24.62 fps  eta 32s
+  1150/1879  47s  24.64 fps  eta 30s
+  1200/1879  49s  24.67 fps  eta 28s
+  1250/1879  51s  24.69 fps  eta 25s
+  1300/1879  53s  24.71 fps  eta 23s
+  1350/1879  55s  24.72 fps  eta 21s
+  1400/1879  57s  24.72 fps  eta 19s
+  1450/1879  59s  24.73 fps  eta 17s
+  1500/1879  61s  24.74 fps  eta 15s
+  1550/1879  64s  24.39 fps  eta 13s
+  1600/1879  67s  24.03 fps  eta 12s
+  1650/1879  70s  23.69 fps  eta 10s
+  1700/1879  73s  23.40 fps  eta 8s
+  1750/1879  75s  23.29 fps  eta 6s
+  1800/1879  77s  23.31 fps  eta 3s
+  1850/1879  79s  23.34 fps  eta 1s
+{"arm": "asym_s", "seq": "car9", "frames": 1879, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1879, "init_ms": 5104.418330825865, "warmup_frames": 5, "ms_p50": 28.879893012344837, "ms_p95": 50.035904720425606, "ms_p99": 50.67496471107006, "ms_max": 71.90531678497791, "fps": 34.626167055831736, "decode_ms_p50": 10.31214906834066, "lost_frames": 0, "conf_frames": 1878, "rss_peak_mb": 1047.2734375, "gpu_peak_mb": 35.89306640625}
+  87.9s wall, temps NoneC
+[65/120] asym_s x bike2 ...
+==============> Switch To Deploy
+  50/553  2s  22.07 fps  eta 23s
+  100/553  4s  24.40 fps  eta 19s
+  150/553  6s  25.25 fps  eta 16s
+  200/553  8s  25.71 fps  eta 14s
+  250/553  10s  26.00 fps  eta 12s
+  300/553  11s  26.20 fps  eta 10s
+  350/553  13s  26.36 fps  eta 8s
+  400/553  15s  26.49 fps  eta 6s
+  450/553  17s  26.58 fps  eta 4s
+  500/553  19s  26.64 fps  eta 2s
+  550/553  21s  26.68 fps  eta 0s
+{"arm": "asym_s", "seq": "bike2", "frames": 553, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 553, "init_ms": 5184.982297942042, "warmup_frames": 5, "ms_p50": 29.041856061667204, "ms_p95": 29.2732335627079, "ms_p99": 29.450755463913083, "ms_max": 29.55662226304412, "fps": 34.43306095438974, "decode_ms_p50": 7.686923956498504, "lost_frames": 0, "conf_frames": 552, "rss_peak_mb": 995.61328125, "gpu_peak_mb": 35.89306640625}
+  27.7s wall, temps NoneC
+[66/120] cv_nano x wakeboard1 ...
+  50/421  1s  56.93 fps  eta 7s
+  100/421  2s  56.41 fps  eta 6s
+  150/421  3s  55.93 fps  eta 5s
+  200/421  4s  55.39 fps  eta 4s
+  250/421  5s  54.78 fps  eta 3s
+  300/421  6s  54.18 fps  eta 2s
+  350/421  7s  53.75 fps  eta 1s
+  400/421  7s  53.44 fps  eta 0s
+{"arm": "cv_nano", "seq": "wakeboard1", "frames": 421, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 421, "init_ms": 23.534595035016537, "warmup_frames": 5, "ms_p50": 9.678165894001722, "ms_p95": 11.540184123441577, "ms_p99": 11.824917644262314, "ms_max": 12.266816105693579, "fps": 103.32536256893201, "decode_ms_p50": 7.564457133412361, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 75.96484375, "gpu_peak_mb": 0.0}
+  11.2s wall, temps NoneC
+[67/120] cv_nano x bird1_3 ...
+  50/865  1s  51.78 fps  eta 16s
+  100/865  2s  50.96 fps  eta 15s
+  150/865  3s  50.73 fps  eta 14s
+  200/865  4s  50.59 fps  eta 13s
+  250/865  5s  50.54 fps  eta 12s
+  300/865  6s  50.54 fps  eta 11s
+  350/865  7s  50.54 fps  eta 10s
+  400/865  8s  50.55 fps  eta 9s
+  450/865  9s  50.57 fps  eta 8s
+  500/865  10s  50.59 fps  eta 7s
+  550/865  11s  50.60 fps  eta 6s
+  600/865  12s  50.56 fps  eta 5s
+  650/865  13s  50.79 fps  eta 4s
+  700/865  14s  50.79 fps  eta 3s
+  750/865  15s  50.78 fps  eta 2s
+  800/865  16s  50.78 fps  eta 1s
+  850/865  17s  50.77 fps  eta 0s
+{"arm": "cv_nano", "seq": "bird1_3", "frames": 865, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 865, "init_ms": 22.8170077316463, "warmup_frames": 5, "ms_p50": 11.531978845596313, "ms_p95": 12.611596938222647, "ms_p99": 12.723613977432251, "ms_max": 15.02692885696888, "fps": 86.71538626537347, "decode_ms_p50": 8.914576144888997, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 76.33203125, "gpu_peak_mb": 0.0}
+  20.3s wall, temps NoneC
+[68/120] asym_t x bike1 ...
+==============> Switch To Deploy
+  50/3085  2s  21.65 fps  eta 140s
+  100/3085  4s  23.42 fps  eta 127s
+  150/3085  6s  24.25 fps  eta 121s
+  200/3085  8s  24.93 fps  eta 116s
+  250/3085  10s  25.43 fps  eta 111s
+  300/3085  12s  25.78 fps  eta 108s
+  350/3085  13s  26.05 fps  eta 105s
+  400/3085  15s  26.25 fps  eta 102s
+  450/3085  17s  26.39 fps  eta 100s
+  500/3085  19s  26.50 fps  eta 98s
+  550/3085  21s  26.58 fps  eta 95s
+  600/3085  23s  26.64 fps  eta 93s
+  650/3085  24s  26.71 fps  eta 91s
+  700/3085  26s  26.77 fps  eta 89s
+  750/3085  28s  26.84 fps  eta 87s
+  800/3085  30s  26.90 fps  eta 85s
+  850/3085  32s  26.94 fps  eta 83s
+  900/3085  33s  26.99 fps  eta 81s
+  950/3085  35s  27.01 fps  eta 79s
+  1000/3085  37s  27.03 fps  eta 77s
+  1050/3085  39s  27.02 fps  eta 75s
+  1100/3085  41s  27.02 fps  eta 73s
+  1150/3085  43s  27.02 fps  eta 72s
+  1200/3085  44s  27.04 fps  eta 70s
+  1250/3085  46s  27.06 fps  eta 68s
+  1300/3085  48s  27.06 fps  eta 66s
+  1350/3085  50s  27.08 fps  eta 64s
+  1400/3085  52s  27.10 fps  eta 62s
+  1450/3085  53s  27.11 fps  eta 60s
+  1500/3085  55s  27.13 fps  eta 58s
+  1550/3085  57s  27.14 fps  eta 57s
+  1600/3085  59s  27.16 fps  eta 55s
+  1650/3085  61s  27.17 fps  eta 53s
+  1700/3085  63s  27.18 fps  eta 51s
+  1750/3085  64s  27.19 fps  eta 49s
+  1800/3085  66s  27.19 fps  eta 47s
+  1850/3085  68s  27.18 fps  eta 45s
+  1900/3085  70s  27.15 fps  eta 44s
+  1950/3085  72s  27.14 fps  eta 42s
+  2000/3085  74s  27.14 fps  eta 40s
+  2050/3085  76s  27.15 fps  eta 38s
+  2100/3085  77s  27.15 fps  eta 36s
+  2150/3085  79s  27.16 fps  eta 34s
+  2200/3085  81s  27.17 fps  eta 33s
+  2250/3085  83s  27.17 fps  eta 31s
+  2300/3085  85s  27.17 fps  eta 29s
+  2350/3085  87s  27.14 fps  eta 27s
+  2400/3085  89s  27.07 fps  eta 25s
+  2450/3085  91s  26.96 fps  eta 24s
+  2500/3085  93s  26.86 fps  eta 22s
+  2550/3085  95s  26.77 fps  eta 20s
+  2600/3085  97s  26.68 fps  eta 18s
+  2650/3085  100s  26.61 fps  eta 16s
+  2700/3085  102s  26.58 fps  eta 14s
+  2750/3085  104s  26.56 fps  eta 13s
+  2800/3085  105s  26.56 fps  eta 11s
+  2850/3085  107s  26.57 fps  eta 9s
+  2900/3085  109s  26.59 fps  eta 7s
+  2950/3085  111s  26.61 fps  eta 5s
+  3000/3085  113s  26.62 fps  eta 3s
+  3050/3085  114s  26.64 fps  eta 1s
+{"arm": "asym_t", "seq": "bike1", "frames": 3085, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 3085, "init_ms": 5085.805333219469, "warmup_frames": 5, "ms_p50": 27.288344223052263, "ms_p95": 35.14696438796818, "ms_p99": 35.782839367166154, "ms_max": 38.366171065717936, "fps": 36.64568256051366, "decode_ms_p50": 7.538298610597849, "lost_frames": 0, "conf_frames": 3084, "rss_peak_mb": 991.1171875, "gpu_peak_mb": 34.7099609375}
+  122.7s wall, temps NoneC
+[69/120] cv_vit x truck3 ...
+  50/535  1s  46.80 fps  eta 10s
+  100/535  2s  46.34 fps  eta 9s
+  150/535  3s  45.99 fps  eta 8s
+  200/535  4s  45.67 fps  eta 7s
+  250/535  6s  45.43 fps  eta 6s
+  300/535  7s  45.18 fps  eta 5s
+  350/535  8s  44.96 fps  eta 4s
+  400/535  9s  44.78 fps  eta 3s
+  450/535  10s  44.66 fps  eta 2s
+  500/535  11s  44.54 fps  eta 1s
+{"arm": "cv_vit", "seq": "truck3", "frames": 535, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 535, "init_ms": 17.951369751244783, "warmup_frames": 5, "ms_p50": 12.150466442108154, "ms_p95": 12.863171007484198, "ms_p99": 13.067725487053394, "ms_max": 13.18601705133915, "fps": 82.30136717504452, "decode_ms_p50": 10.860139969736338, "lost_frames": 5, "conf_frames": 0, "rss_peak_mb": 72.2578125, "gpu_peak_mb": 0.0}
+  15.4s wall, temps NoneC
+[70/120] asym_t x car9 ...
+==============> Switch To Deploy
+  50/1879  2s  21.82 fps  eta 84s
+  100/1879  4s  24.13 fps  eta 74s
+  150/1879  6s  25.09 fps  eta 69s
+  200/1879  8s  25.71 fps  eta 65s
+  250/1879  10s  26.14 fps  eta 62s
+  300/1879  11s  26.48 fps  eta 60s
+  350/1879  13s  26.72 fps  eta 57s
+  400/1879  15s  26.91 fps  eta 55s
+  450/1879  17s  27.07 fps  eta 53s
+  500/1879  18s  27.21 fps  eta 51s
+  550/1879  20s  27.34 fps  eta 49s
+  600/1879  22s  27.46 fps  eta 47s
+  650/1879  24s  27.54 fps  eta 45s
+  700/1879  25s  27.61 fps  eta 43s
+  750/1879  27s  27.64 fps  eta 41s
+  800/1879  29s  27.70 fps  eta 39s
+  850/1879  31s  27.22 fps  eta 38s
+  900/1879  33s  27.09 fps  eta 36s
+  950/1879  35s  27.22 fps  eta 34s
+  1000/1879  37s  27.34 fps  eta 32s
+  1050/1879  38s  27.45 fps  eta 30s
+  1100/1879  40s  27.56 fps  eta 28s
+  1150/1879  42s  27.66 fps  eta 26s
+  1200/1879  43s  27.75 fps  eta 24s
+  1250/1879  45s  27.83 fps  eta 23s
+  1300/1879  47s  27.91 fps  eta 21s
+  1350/1879  48s  27.98 fps  eta 19s
+  1400/1879  50s  28.05 fps  eta 17s
+  1450/1879  52s  28.10 fps  eta 15s
+  1500/1879  53s  28.15 fps  eta 13s
+  1550/1879  55s  28.20 fps  eta 12s
+  1600/1879  57s  28.25 fps  eta 10s
+  1650/1879  58s  28.29 fps  eta 8s
+  1700/1879  60s  28.33 fps  eta 6s
+  1750/1879  62s  28.38 fps  eta 5s
+  1800/1879  63s  28.44 fps  eta 3s
+  1850/1879  65s  28.49 fps  eta 1s
+{"arm": "asym_t", "seq": "car9", "frames": 1879, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1879, "init_ms": 5084.761237259954, "warmup_frames": 5, "ms_p50": 26.096475776284933, "ms_p95": 28.828789759427305, "ms_p99": 39.855905268341296, "ms_max": 44.49845291674137, "fps": 38.31935042005733, "decode_ms_p50": 7.567758206278086, "lost_frames": 0, "conf_frames": 1878, "rss_peak_mb": 994.5390625, "gpu_peak_mb": 34.7099609375}
+  72.8s wall, temps NoneC
+[71/120] asym_t x bike2 ...
+==============> Switch To Deploy
+  50/553  2s  23.43 fps  eta 21s
+  100/553  4s  26.04 fps  eta 17s
+  150/553  6s  27.04 fps  eta 15s
+  200/553  7s  27.59 fps  eta 13s
+  250/553  9s  27.92 fps  eta 11s
+  300/553  11s  28.17 fps  eta 9s
+  350/553  12s  28.34 fps  eta 7s
+  400/553  14s  28.49 fps  eta 5s
+  450/553  16s  28.59 fps  eta 4s
+  500/553  17s  28.64 fps  eta 2s
+  550/553  19s  28.70 fps  eta 0s
+{"arm": "asym_t", "seq": "bike2", "frames": 553, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 553, "init_ms": 5075.98931202665, "warmup_frames": 5, "ms_p50": 26.357541792094707, "ms_p95": 26.661582104861736, "ms_p99": 27.866235617548227, "ms_max": 32.0595009252429, "fps": 37.93980515663738, "decode_ms_p50": 7.678769063204527, "lost_frames": 0, "conf_frames": 552, "rss_peak_mb": 988.56640625, "gpu_peak_mb": 34.7099609375}
+  26.1s wall, temps NoneC
+[72/120] cv_vit x bird1_1 ...
+  50/253  1s  48.16 fps  eta 4s
+  100/253  2s  47.94 fps  eta 3s
+  150/253  3s  47.82 fps  eta 2s
+  200/253  4s  48.16 fps  eta 1s
+  250/253  5s  48.61 fps  eta 0s
+{"arm": "cv_vit", "seq": "bird1_1", "frames": 253, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 253, "init_ms": 18.318618182092905, "warmup_frames": 5, "ms_p50": 11.284779757261276, "ms_p95": 11.99060776270926, "ms_p99": 12.414452703669667, "ms_max": 12.668851763010025, "fps": 88.61493281306997, "decode_ms_p50": 9.198606014251709, "lost_frames": 94, "conf_frames": 0, "rss_peak_mb": 74.234375, "gpu_peak_mb": 0.0}
+  8.5s wall, temps NoneC
+[73/120] asym_t x car12 ...
+==============> Switch To Deploy
+  50/499  2s  21.94 fps  eta 20s
+  100/499  5s  21.15 fps  eta 19s
+  150/499  7s  20.51 fps  eta 17s
+  200/499  9s  21.88 fps  eta 14s
+  250/499  11s  22.69 fps  eta 11s
+  300/499  13s  23.33 fps  eta 9s
+  350/499  15s  23.85 fps  eta 6s
+  400/499  16s  24.34 fps  eta 4s
+  450/499  18s  24.78 fps  eta 2s
+{"arm": "asym_t", "seq": "car12", "frames": 499, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 499, "init_ms": 5065.142286941409, "warmup_frames": 5, "ms_p50": 26.33114205673337, "ms_p95": 44.745974615216255, "ms_p99": 45.63855899497866, "ms_max": 56.27045314759016, "fps": 37.97784379596559, "decode_ms_p50": 8.693103678524494, "lost_frames": 0, "conf_frames": 498, "rss_peak_mb": 1010.7734375, "gpu_peak_mb": 34.7099609375}
+  26.7s wall, temps NoneC
+[74/120] cv_vit x wakeboard1 ...
+  50/421  1s  50.13 fps  eta 7s
+  100/421  2s  49.52 fps  eta 6s
+  150/421  3s  49.01 fps  eta 6s
+  200/421  4s  48.62 fps  eta 5s
+  250/421  5s  48.23 fps  eta 4s
+  300/421  6s  48.38 fps  eta 3s
+  350/421  7s  48.55 fps  eta 1s
+  400/421  8s  48.46 fps  eta 0s
+{"arm": "cv_vit", "seq": "wakeboard1", "frames": 421, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 421, "init_ms": 24.19530414044857, "warmup_frames": 5, "ms_p50": 12.650132179260254, "ms_p95": 14.000216871500015, "ms_p99": 16.102322097867727, "ms_max": 18.401373643428087, "fps": 79.05055740362053, "decode_ms_p50": 7.464811904355884, "lost_frames": 58, "conf_frames": 0, "rss_peak_mb": 102.9921875, "gpu_peak_mb": 0.0}
+  12.1s wall, temps NoneC
+[75/120] cv_nano x building5 ...
+  50/481  1s  60.29 fps  eta 7s
+  100/481  2s  59.66 fps  eta 6s
+  150/481  3s  56.93 fps  eta 6s
+  200/481  4s  55.41 fps  eta 5s
+  250/481  5s  54.52 fps  eta 4s
+  300/481  6s  53.94 fps  eta 3s
+  350/481  7s  53.51 fps  eta 2s
+  400/481  8s  53.19 fps  eta 2s
+  450/481  9s  52.88 fps  eta 1s
+{"arm": "cv_nano", "seq": "building5", "frames": 481, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 481, "init_ms": 23.19953078404069, "warmup_frames": 5, "ms_p50": 11.317132972180843, "ms_p95": 12.538436707109213, "ms_p99": 14.203233076259492, "ms_max": 25.449838023632765, "fps": 88.36160204692702, "decode_ms_p50": 8.463993668556213, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 75.76953125, "gpu_peak_mb": 0.0}
+  12.5s wall, temps NoneC
+[76/120] asym_s x wakeboard1 ...
+==============> Switch To Deploy
+  50/421  2s  21.45 fps  eta 17s
+  100/421  4s  23.69 fps  eta 14s
+  150/421  6s  24.47 fps  eta 11s
+  200/421  8s  24.92 fps  eta 9s
+  250/421  10s  25.29 fps  eta 7s
+  300/421  12s  25.66 fps  eta 5s
+  350/421  13s  25.98 fps  eta 3s
+  400/421  15s  26.19 fps  eta 1s
+{"arm": "asym_s", "seq": "wakeboard1", "frames": 421, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 421, "init_ms": 5140.560514293611, "warmup_frames": 5, "ms_p50": 30.605606734752655, "ms_p95": 32.293543918058276, "ms_p99": 33.02241651341319, "ms_max": 33.27797306701541, "fps": 32.67375186078244, "decode_ms_p50": 6.145668914541602, "lost_frames": 0, "conf_frames": 420, "rss_peak_mb": 992.6796875, "gpu_peak_mb": 35.89306640625}
+  22.9s wall, temps NoneC
+[77/120] cv_vit x wakeboard8 ...
+  50/1543  1s  47.36 fps  eta 32s
+  100/1543  2s  45.85 fps  eta 31s
+  150/1543  3s  45.43 fps  eta 31s
+  200/1543  4s  45.81 fps  eta 29s
+  250/1543  5s  45.80 fps  eta 28s
+  300/1543  7s  45.70 fps  eta 27s
+  350/1543  8s  45.62 fps  eta 26s
+  400/1543  9s  45.56 fps  eta 25s
+  450/1543  10s  45.52 fps  eta 24s
+  500/1543  11s  45.50 fps  eta 23s
+  550/1543  12s  45.50 fps  eta 22s
+  600/1543  13s  45.52 fps  eta 21s
+  650/1543  14s  45.53 fps  eta 20s
+  700/1543  15s  45.53 fps  eta 19s
+  750/1543  16s  45.51 fps  eta 17s
+  800/1543  18s  45.47 fps  eta 16s
+  850/1543  19s  45.44 fps  eta 15s
+  900/1543  20s  45.48 fps  eta 14s
+  950/1543  21s  45.61 fps  eta 13s
+  1000/1543  22s  45.67 fps  eta 12s
+  1050/1543  23s  45.66 fps  eta 11s
+  1100/1543  24s  45.62 fps  eta 10s
+  1150/1543  25s  45.62 fps  eta 9s
+  1200/1543  26s  45.54 fps  eta 8s
+  1250/1543  27s  45.46 fps  eta 6s
+  1300/1543  29s  45.40 fps  eta 5s
+  1350/1543  30s  45.35 fps  eta 4s
+  1400/1543  31s  45.31 fps  eta 3s
+  1450/1543  32s  45.34 fps  eta 2s
+  1500/1543  33s  45.36 fps  eta 1s
+{"arm": "cv_vit", "seq": "wakeboard8", "frames": 1543, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1543, "init_ms": 18.121750093996525, "warmup_frames": 5, "ms_p50": 11.635512113571167, "ms_p95": 12.18697763979435, "ms_p99": 12.51410549506545, "ms_max": 13.854233082383871, "fps": 85.94378917225676, "decode_ms_p50": 9.997431188821793, "lost_frames": 102, "conf_frames": 0, "rss_peak_mb": 73.41015625, "gpu_peak_mb": 0.0}
+  37.3s wall, temps NoneC
+[78/120] cv_nano x car8_2 ...
+  50/1219  1s  55.54 fps  eta 21s
+  100/1219  2s  55.79 fps  eta 20s
+  150/1219  3s  55.79 fps  eta 19s
+  200/1219  4s  56.05 fps  eta 18s
+  250/1219  4s  56.24 fps  eta 17s
+  300/1219  5s  56.30 fps  eta 16s
+  350/1219  6s  56.07 fps  eta 15s
+  400/1219  7s  56.05 fps  eta 15s
+  450/1219  8s  56.12 fps  eta 14s
+  500/1219  9s  56.10 fps  eta 13s
+  550/1219  10s  56.10 fps  eta 12s
+  600/1219  11s  56.08 fps  eta 11s
+  650/1219  12s  55.76 fps  eta 10s
+  700/1219  13s  55.30 fps  eta 9s
+  750/1219  14s  54.95 fps  eta 9s
+  800/1219  15s  54.66 fps  eta 8s
+  850/1219  16s  54.41 fps  eta 7s
+  900/1219  17s  54.16 fps  eta 6s
+  950/1219  18s  53.96 fps  eta 5s
+  1000/1219  19s  53.76 fps  eta 4s
+  1050/1219  20s  53.55 fps  eta 3s
+  1100/1219  21s  53.33 fps  eta 2s
+  1150/1219  22s  53.06 fps  eta 1s
+  1200/1219  23s  52.70 fps  eta 0s
+{"arm": "cv_nano", "seq": "car8_2", "frames": 1219, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1219, "init_ms": 23.00484012812376, "warmup_frames": 5, "ms_p50": 11.068550869822502, "ms_p95": 13.106173742562529, "ms_p99": 15.37292450666427, "ms_max": 15.983544755727053, "fps": 90.34606352367392, "decode_ms_p50": 8.112367708235979, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 98.50390625, "gpu_peak_mb": 0.0}
+  26.5s wall, temps NoneC
+[79/120] asym_t x wakeboard1 ...
+==============> Switch To Deploy
+  50/421  2s  22.86 fps  eta 16s
+  100/421  4s  25.67 fps  eta 13s
+  150/421  6s  26.68 fps  eta 10s
+  200/421  7s  27.22 fps  eta 8s
+  250/421  9s  27.60 fps  eta 6s
+  300/421  11s  28.01 fps  eta 4s
+  350/421  12s  28.38 fps  eta 3s
+  400/421  14s  28.71 fps  eta 1s
+{"arm": "asym_t", "seq": "wakeboard1", "frames": 421, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 421, "init_ms": 5066.471992060542, "warmup_frames": 5, "ms_p50": 27.294280007481575, "ms_p95": 28.759001195430756, "ms_p99": 29.557288056239486, "ms_max": 29.96930293738842, "fps": 36.63771309321558, "decode_ms_p50": 6.248984951525927, "lost_frames": 0, "conf_frames": 420, "rss_peak_mb": 986.515625, "gpu_peak_mb": 34.7099609375}
+  21.4s wall, temps NoneC
+[80/120] cv_nano x person4_1 ...
+  50/1501  1s  56.79 fps  eta 26s
+  100/1501  2s  56.37 fps  eta 25s
+  150/1501  3s  54.09 fps  eta 25s
+  200/1501  4s  52.65 fps  eta 25s
+  250/1501  5s  51.80 fps  eta 24s
+  300/1501  6s  51.23 fps  eta 23s
+  350/1501  7s  50.79 fps  eta 23s
+  400/1501  8s  50.45 fps  eta 22s
+  450/1501  9s  49.99 fps  eta 21s
+  500/1501  10s  49.75 fps  eta 20s
+  550/1501  11s  49.53 fps  eta 19s
+  600/1501  12s  49.31 fps  eta 18s
+  650/1501  13s  49.13 fps  eta 17s
+  700/1501  14s  48.96 fps  eta 16s
+  750/1501  15s  48.79 fps  eta 15s
+  800/1501  16s  48.62 fps  eta 14s
+  850/1501  18s  48.42 fps  eta 13s
+  900/1501  19s  48.44 fps  eta 12s
+  950/1501  20s  48.44 fps  eta 11s
+  1000/1501  21s  48.45 fps  eta 10s
+  1050/1501  22s  48.47 fps  eta 9s
+  1100/1501  23s  48.50 fps  eta 8s
+  1150/1501  24s  48.53 fps  eta 7s
+  1200/1501  25s  48.56 fps  eta 6s
+  1250/1501  26s  48.58 fps  eta 5s
+  1300/1501  27s  48.60 fps  eta 4s
+  1350/1501  28s  48.62 fps  eta 3s
+  1400/1501  29s  48.64 fps  eta 2s
+  1450/1501  30s  48.64 fps  eta 1s
+  1500/1501  31s  48.64 fps  eta 0s
+{"arm": "cv_nano", "seq": "person4_1", "frames": 1501, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1501, "init_ms": 23.06951628997922, "warmup_frames": 5, "ms_p50": 12.070629745721817, "ms_p95": 12.734774686396122, "ms_p99": 13.024864681065077, "ms_max": 16.898708883672953, "fps": 82.84571899444013, "decode_ms_p50": 8.331622928380966, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 76.75, "gpu_peak_mb": 0.0}
+  34.2s wall, temps NoneC
+[81/120] asym_s x car8_2 ...
+==============> Switch To Deploy
+  50/1219  2s  20.46 fps  eta 57s
+  100/1219  4s  22.69 fps  eta 49s
+  150/1219  6s  23.65 fps  eta 45s
+  200/1219  8s  24.22 fps  eta 42s
+  250/1219  10s  24.55 fps  eta 39s
+  300/1219  12s  24.80 fps  eta 37s
+  350/1219  14s  24.97 fps  eta 35s
+  400/1219  16s  25.06 fps  eta 33s
+  450/1219  18s  25.07 fps  eta 31s
+  500/1219  20s  25.11 fps  eta 29s
+  550/1219  22s  25.14 fps  eta 27s
+  600/1219  24s  25.15 fps  eta 25s
+  650/1219  26s  25.16 fps  eta 23s
+  700/1219  28s  25.20 fps  eta 21s
+  750/1219  30s  25.26 fps  eta 19s
+  800/1219  32s  25.31 fps  eta 17s
+  850/1219  34s  25.32 fps  eta 15s
+  900/1219  36s  25.29 fps  eta 13s
+  950/1219  38s  25.09 fps  eta 11s
+  1000/1219  40s  24.94 fps  eta 9s
+  1050/1219  42s  24.85 fps  eta 7s
+  1100/1219  44s  24.79 fps  eta 5s
+  1150/1219  47s  24.73 fps  eta 3s
+  1200/1219  49s  24.67 fps  eta 1s
+{"arm": "asym_s", "seq": "car8_2", "frames": 1219, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1219, "init_ms": 5114.088179077953, "warmup_frames": 5, "ms_p50": 31.886066775768995, "ms_p95": 38.21955490857362, "ms_p99": 40.35759100690484, "ms_max": 45.67921394482255, "fps": 31.361660471711883, "decode_ms_p50": 7.378506939858198, "lost_frames": 0, "conf_frames": 1218, "rss_peak_mb": 993.30859375, "gpu_peak_mb": 35.89306640625}
+  56.4s wall, temps NoneC
+[82/120] asym_s x uav7 ...
+==============> Switch To Deploy
+  50/373  2s  24.03 fps  eta 13s
+  100/373  4s  26.86 fps  eta 10s
+  150/373  5s  27.93 fps  eta 8s
+  200/373  7s  28.42 fps  eta 6s
+  250/373  9s  28.75 fps  eta 4s
+  300/373  10s  28.98 fps  eta 3s
+  350/373  12s  29.15 fps  eta 1s
+{"arm": "asym_s", "seq": "uav7", "frames": 373, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 373, "init_ms": 5106.392420828342, "warmup_frames": 5, "ms_p50": 28.67666119709611, "ms_p95": 29.18012891896069, "ms_p99": 29.681073902174823, "ms_max": 32.01202489435673, "fps": 34.87156308494042, "decode_ms_p50": 3.1062050256878138, "lost_frames": 0, "conf_frames": 372, "rss_peak_mb": 978.2109375, "gpu_peak_mb": 35.89306640625}
+  19.7s wall, temps NoneC
+[83/120] cv_vit x person19_3 ...
+  50/1567  1s  49.74 fps  eta 30s
+  100/1567  2s  48.68 fps  eta 30s
+  150/1567  3s  48.28 fps  eta 29s
+  200/1567  4s  48.10 fps  eta 28s
+  250/1567  5s  47.92 fps  eta 27s
+  300/1567  6s  47.64 fps  eta 27s
+  350/1567  7s  47.13 fps  eta 26s
+  400/1567  9s  46.74 fps  eta 25s
+  450/1567  10s  46.35 fps  eta 24s
+  500/1567  11s  46.02 fps  eta 23s
+  550/1567  12s  45.74 fps  eta 22s
+  600/1567  13s  45.54 fps  eta 21s
+  650/1567  14s  45.40 fps  eta 20s
+  700/1567  15s  45.42 fps  eta 19s
+  750/1567  17s  44.72 fps  eta 18s
+  800/1567  18s  43.52 fps  eta 18s
+  850/1567  20s  42.49 fps  eta 17s
+  900/1567  22s  41.62 fps  eta 16s
+  950/1567  23s  40.85 fps  eta 15s
+  1000/1567  25s  40.18 fps  eta 14s
+  1050/1567  26s  39.63 fps  eta 13s
+  1100/1567  28s  39.17 fps  eta 12s
+  1150/1567  30s  38.78 fps  eta 11s
+  1200/1567  31s  38.43 fps  eta 10s
+  1250/1567  33s  38.13 fps  eta 8s
+  1300/1567  34s  37.86 fps  eta 7s
+  1350/1567  36s  37.58 fps  eta 6s
+  1400/1567  37s  37.35 fps  eta 4s
+  1450/1567  39s  37.13 fps  eta 3s
+  1500/1567  41s  36.92 fps  eta 2s
+  1550/1567  42s  36.76 fps  eta 0s
+{"arm": "cv_vit", "seq": "person19_3", "frames": 1567, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1567, "init_ms": 18.039449118077755, "warmup_frames": 5, "ms_p50": 22.682148031890392, "ms_p95": 24.721791967749596, "ms_p99": 25.279703456908475, "ms_max": 25.794624350965023, "fps": 44.0875352102469, "decode_ms_p50": 8.14809836447239, "lost_frames": 381, "conf_frames": 0, "rss_peak_mb": 146.7578125, "gpu_peak_mb": 0.0}
+  46.0s wall, temps NoneC
+[84/120] cv_nano x wakeboard8 ...
+  50/1543  1s  56.90 fps  eta 26s
+  100/1543  2s  56.66 fps  eta 25s
+  150/1543  3s  56.36 fps  eta 25s
+  200/1543  4s  56.33 fps  eta 24s
+  250/1543  4s  56.38 fps  eta 23s
+  300/1543  5s  56.37 fps  eta 22s
+  350/1543  6s  56.38 fps  eta 21s
+  400/1543  7s  56.37 fps  eta 20s
+  450/1543  8s  56.38 fps  eta 19s
+  500/1543  9s  56.17 fps  eta 19s
+  550/1543  10s  55.72 fps  eta 18s
+  600/1543  11s  55.84 fps  eta 17s
+  650/1543  12s  55.93 fps  eta 16s
+  700/1543  13s  55.99 fps  eta 15s
+  750/1543  13s  55.93 fps  eta 14s
+  800/1543  14s  55.92 fps  eta 13s
+  850/1543  15s  55.91 fps  eta 12s
+  900/1543  16s  56.02 fps  eta 11s
+  950/1543  17s  56.10 fps  eta 11s
+  1000/1543  18s  56.17 fps  eta 10s
+  1050/1543  19s  56.20 fps  eta 9s
+  1100/1543  20s  56.17 fps  eta 8s
+  1150/1543  20s  56.12 fps  eta 7s
+  1200/1543  21s  56.00 fps  eta 6s
+  1250/1543  22s  55.92 fps  eta 5s
+  1300/1543  23s  55.87 fps  eta 4s
+  1350/1543  24s  55.83 fps  eta 3s
+  1400/1543  25s  55.82 fps  eta 3s
+  1450/1543  26s  55.90 fps  eta 2s
+  1500/1543  27s  55.98 fps  eta 1s
+{"arm": "cv_nano", "seq": "wakeboard8", "frames": 1543, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1543, "init_ms": 22.712484933435917, "warmup_frames": 5, "ms_p50": 9.37532028183341, "ms_p95": 11.037295404821629, "ms_p99": 12.060294561088083, "ms_max": 12.363057117909193, "fps": 106.66302269563029, "decode_ms_p50": 8.727764012292027, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 74.91796875, "gpu_peak_mb": 0.0}
+  30.8s wall, temps NoneC
+[85/120] cv_nano x car9 ...
+  50/1879  1s  55.24 fps  eta 33s
+  100/1879  2s  54.97 fps  eta 32s
+  150/1879  3s  55.34 fps  eta 31s
+  200/1879  4s  55.80 fps  eta 30s
+  250/1879  4s  56.08 fps  eta 29s
+  300/1879  5s  56.39 fps  eta 28s
+  350/1879  6s  56.70 fps  eta 27s
+  400/1879  7s  56.95 fps  eta 26s
+  450/1879  8s  57.14 fps  eta 25s
+  500/1879  9s  57.31 fps  eta 24s
+  550/1879  10s  57.44 fps  eta 23s
+  600/1879  10s  57.56 fps  eta 22s
+  650/1879  11s  57.64 fps  eta 21s
+  700/1879  12s  57.71 fps  eta 20s
+  750/1879  13s  57.76 fps  eta 20s
+  800/1879  14s  57.81 fps  eta 19s
+  850/1879  15s  57.87 fps  eta 18s
+  900/1879  16s  57.86 fps  eta 17s
+  950/1879  16s  57.87 fps  eta 16s
+  1000/1879  17s  57.93 fps  eta 15s
+  1050/1879  18s  57.99 fps  eta 14s
+  1100/1879  19s  58.04 fps  eta 13s
+  1150/1879  20s  58.09 fps  eta 13s
+  1200/1879  21s  58.13 fps  eta 12s
+  1250/1879  21s  58.15 fps  eta 11s
+  1300/1879  22s  58.18 fps  eta 10s
+  1350/1879  23s  58.21 fps  eta 9s
+  1400/1879  24s  58.23 fps  eta 8s
+  1450/1879  25s  58.24 fps  eta 7s
+  1500/1879  26s  58.25 fps  eta 7s
+  1550/1879  27s  58.26 fps  eta 6s
+  1600/1879  27s  58.28 fps  eta 5s
+  1650/1879  28s  58.31 fps  eta 4s
+  1700/1879  29s  58.33 fps  eta 3s
+  1750/1879  30s  58.38 fps  eta 2s
+  1800/1879  31s  58.46 fps  eta 1s
+  1850/1879  32s  58.56 fps  eta 0s
+{"arm": "cv_nano", "seq": "car9", "frames": 1879, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1879, "init_ms": 23.416955024003983, "warmup_frames": 5, "ms_p50": 8.757605217397213, "ms_p95": 9.584599081426859, "ms_p99": 11.555516757071018, "ms_max": 12.758301105350256, "fps": 114.18646709644706, "decode_ms_p50": 8.18920461460948, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 79.13671875, "gpu_peak_mb": 0.0}
+  35.4s wall, temps NoneC
+[86/120] cv_nano x bike1 ...
+  50/3085  1s  54.76 fps  eta 55s
+  100/3085  2s  54.68 fps  eta 55s
+  150/3085  3s  55.28 fps  eta 53s
+  200/3085  4s  56.49 fps  eta 51s
+  250/3085  4s  57.36 fps  eta 49s
+  300/3085  5s  57.79 fps  eta 48s
+  350/3085  6s  58.15 fps  eta 47s
+  400/3085  7s  58.39 fps  eta 46s
+  450/3085  8s  57.71 fps  eta 46s
+  500/3085  9s  57.09 fps  eta 45s
+  550/3085  10s  56.57 fps  eta 45s
+  600/3085  11s  56.18 fps  eta 44s
+  650/3085  12s  55.85 fps  eta 44s
+  700/3085  13s  55.58 fps  eta 43s
+  750/3085  14s  55.38 fps  eta 42s
+  800/3085  14s  55.20 fps  eta 41s
+  850/3085  15s  55.04 fps  eta 41s
+  900/3085  16s  54.90 fps  eta 40s
+  950/3085  17s  54.78 fps  eta 39s
+  1000/3085  18s  54.65 fps  eta 38s
+  1050/3085  19s  54.54 fps  eta 37s
+  1100/3085  20s  54.48 fps  eta 36s
+  1150/3085  21s  54.40 fps  eta 36s
+  1200/3085  22s  54.30 fps  eta 35s
+  1250/3085  23s  54.22 fps  eta 34s
+  1300/3085  24s  54.13 fps  eta 33s
+  1350/3085  25s  54.04 fps  eta 32s
+  1400/3085  26s  53.96 fps  eta 31s
+  1450/3085  27s  53.87 fps  eta 30s
+  1500/3085  28s  53.80 fps  eta 29s
+  1550/3085  29s  53.73 fps  eta 29s
+  1600/3085  30s  53.66 fps  eta 28s
+  1650/3085  31s  53.58 fps  eta 27s
+  1700/3085  32s  53.52 fps  eta 26s
+  1750/3085  33s  53.47 fps  eta 25s
+  1800/3085  34s  53.41 fps  eta 24s
+  1850/3085  35s  53.36 fps  eta 23s
+  1900/3085  36s  53.29 fps  eta 22s
+  1950/3085  37s  53.24 fps  eta 21s
+  2000/3085  38s  53.20 fps  eta 20s
+  2050/3085  39s  53.17 fps  eta 19s
+  2100/3085  40s  53.14 fps  eta 19s
+  2150/3085  40s  53.12 fps  eta 18s
+  2200/3085  41s  53.08 fps  eta 17s
+  2250/3085  42s  53.04 fps  eta 16s
+  2300/3085  43s  53.01 fps  eta 15s
+  2350/3085  44s  52.98 fps  eta 14s
+  2400/3085  45s  52.93 fps  eta 13s
+  2450/3085  46s  52.89 fps  eta 12s
+  2500/3085  47s  52.86 fps  eta 11s
+  2550/3085  48s  52.84 fps  eta 10s
+  2600/3085  49s  52.83 fps  eta 9s
+  2650/3085  50s  52.82 fps  eta 8s
+  2700/3085  51s  52.81 fps  eta 7s
+  2750/3085  52s  52.81 fps  eta 6s
+  2800/3085  53s  52.81 fps  eta 5s
+  2850/3085  54s  52.82 fps  eta 4s
+  2900/3085  55s  52.82 fps  eta 4s
+  2950/3085  56s  52.82 fps  eta 3s
+  3000/3085  57s  52.81 fps  eta 2s
+  3050/3085  58s  52.80 fps  eta 1s
+{"arm": "cv_nano", "seq": "bike1", "frames": 3085, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 3085, "init_ms": 22.752488031983376, "warmup_frames": 5, "ms_p50": 11.464694980531931, "ms_p95": 12.154993042349815, "ms_p99": 12.358957082033157, "ms_max": 12.998627964407206, "fps": 87.22430048929245, "decode_ms_p50": 7.625475758686662, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 76.484375, "gpu_peak_mb": 0.0}
+  61.8s wall, temps NoneC
+[87/120] asym_s x group1_2 ...
+==============> Switch To Deploy
+  50/1183  2s  21.95 fps  eta 52s
+  100/1183  4s  24.23 fps  eta 45s
+  150/1183  6s  25.15 fps  eta 41s
+  200/1183  8s  25.67 fps  eta 38s
+  250/1183  10s  25.99 fps  eta 36s
+  300/1183  11s  26.22 fps  eta 34s
+  350/1183  13s  26.39 fps  eta 32s
+  400/1183  15s  26.51 fps  eta 30s
+  450/1183  17s  26.60 fps  eta 28s
+  500/1183  19s  26.69 fps  eta 26s
+  550/1183  21s  26.75 fps  eta 24s
+  600/1183  22s  26.81 fps  eta 22s
+  650/1183  24s  26.85 fps  eta 20s
+  700/1183  26s  26.89 fps  eta 18s
+  750/1183  28s  26.93 fps  eta 16s
+  800/1183  30s  26.95 fps  eta 14s
+  850/1183  32s  26.98 fps  eta 12s
+  900/1183  33s  27.00 fps  eta 10s
+  950/1183  35s  27.03 fps  eta 9s
+  1000/1183  37s  27.05 fps  eta 7s
+  1050/1183  39s  27.07 fps  eta 5s
+  1100/1183  41s  27.09 fps  eta 3s
+  1150/1183  42s  27.10 fps  eta 1s
+{"arm": "asym_s", "seq": "group1_2", "frames": 1183, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1183, "init_ms": 5111.608382780105, "warmup_frames": 5, "ms_p50": 29.440240934491158, "ms_p95": 29.670840874314308, "ms_p99": 29.95236413553357, "ms_max": 31.403981149196625, "fps": 33.9671133203409, "decode_ms_p50": 6.979985628277063, "lost_frames": 0, "conf_frames": 1182, "rss_peak_mb": 985.3515625, "gpu_peak_mb": 35.89306640625}
+  50.5s wall, temps NoneC
+[88/120] cv_nano x wakeboard5 ...
+  50/1675  1s  51.16 fps  eta 32s
+  100/1675  2s  50.30 fps  eta 31s
+  150/1675  3s  50.23 fps  eta 30s
+  200/1675  4s  50.15 fps  eta 29s
+  250/1675  5s  50.05 fps  eta 28s
+  300/1675  6s  50.09 fps  eta 27s
+  350/1675  7s  50.11 fps  eta 26s
+  400/1675  8s  50.17 fps  eta 25s
+  450/1675  9s  50.20 fps  eta 24s
+  500/1675  10s  50.20 fps  eta 23s
+  550/1675  11s  50.18 fps  eta 22s
+  600/1675  12s  50.19 fps  eta 21s
+  650/1675  13s  50.19 fps  eta 20s
+  700/1675  14s  50.20 fps  eta 19s
+  750/1675  15s  50.23 fps  eta 18s
+  800/1675  16s  50.28 fps  eta 17s
+  850/1675  17s  50.37 fps  eta 16s
+  900/1675  18s  50.45 fps  eta 15s
+  950/1675  19s  50.52 fps  eta 14s
+  1000/1675  20s  50.57 fps  eta 13s
+  1050/1675  21s  50.61 fps  eta 12s
+  1100/1675  22s  50.68 fps  eta 11s
+  1150/1675  23s  50.75 fps  eta 10s
+  1200/1675  24s  50.81 fps  eta 9s
+  1250/1675  25s  50.88 fps  eta 8s
+  1300/1675  26s  50.98 fps  eta 7s
+  1350/1675  26s  51.07 fps  eta 6s
+  1400/1675  27s  51.17 fps  eta 5s
+  1450/1675  28s  51.26 fps  eta 4s
+  1500/1675  29s  51.34 fps  eta 3s
+  1550/1675  30s  51.42 fps  eta 2s
+  1600/1675  31s  51.49 fps  eta 1s
+  1650/1675  32s  51.55 fps  eta 0s
+{"arm": "cv_nano", "seq": "wakeboard5", "frames": 1675, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1675, "init_ms": 22.395743057131767, "warmup_frames": 5, "ms_p50": 11.205040384083986, "ms_p95": 11.838863976299763, "ms_p99": 11.919605936855078, "ms_max": 13.80476588383317, "fps": 89.24555072737029, "decode_ms_p50": 7.517633959650993, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 77.1484375, "gpu_peak_mb": 0.0}
+  35.8s wall, temps NoneC
+[89/120] asym_t x car16_1 ...
+==============> Switch To Deploy
+  50/415  2s  23.17 fps  eta 16s
+  100/415  4s  25.89 fps  eta 12s
+  150/415  6s  26.84 fps  eta 10s
+  200/415  7s  27.17 fps  eta 8s
+  250/415  9s  27.08 fps  eta 6s
+  300/415  12s  25.55 fps  eta 5s
+  350/415  14s  24.69 fps  eta 3s
+  400/415  16s  24.90 fps  eta 1s
+{"arm": "asym_t", "seq": "car16_1", "frames": 415, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 415, "init_ms": 5106.518879067153, "warmup_frames": 5, "ms_p50": 27.95159025117755, "ms_p95": 44.15458543226123, "ms_p99": 48.17065931856633, "ms_max": 53.5594942048192, "fps": 35.7761397835986, "decode_ms_p50": 6.98614539578557, "lost_frames": 0, "conf_frames": 414, "rss_peak_mb": 1009.609375, "gpu_peak_mb": 34.7099609375}
+  23.5s wall, temps NoneC
+[90/120] cv_vit x wakeboard5 ...
+  50/1675  1s  49.62 fps  eta 33s
+  100/1675  2s  48.37 fps  eta 33s
+  150/1675  3s  47.99 fps  eta 32s
+  200/1675  4s  47.83 fps  eta 31s
+  250/1675  5s  47.73 fps  eta 30s
+  300/1675  6s  47.73 fps  eta 29s
+  350/1675  7s  47.75 fps  eta 28s
+  400/1675  8s  47.78 fps  eta 27s
+  450/1675  9s  47.76 fps  eta 26s
+  500/1675  10s  47.77 fps  eta 25s
+  550/1675  12s  47.75 fps  eta 24s
+  600/1675  13s  47.72 fps  eta 23s
+  650/1675  14s  47.75 fps  eta 21s
+  700/1675  15s  47.75 fps  eta 20s
+  750/1675  16s  47.85 fps  eta 19s
+  800/1675  17s  47.93 fps  eta 18s
+  850/1675  18s  48.03 fps  eta 17s
+  900/1675  19s  48.14 fps  eta 16s
+  950/1675  20s  48.22 fps  eta 15s
+  1000/1675  21s  48.28 fps  eta 14s
+  1050/1675  22s  48.34 fps  eta 13s
+  1100/1675  23s  48.41 fps  eta 12s
+  1150/1675  24s  48.47 fps  eta 11s
+  1200/1675  25s  48.54 fps  eta 10s
+  1250/1675  26s  48.61 fps  eta 9s
+  1300/1675  27s  48.69 fps  eta 8s
+  1350/1675  28s  48.77 fps  eta 7s
+  1400/1675  29s  48.85 fps  eta 6s
+  1450/1675  30s  48.92 fps  eta 5s
+  1500/1675  31s  49.00 fps  eta 4s
+  1550/1675  32s  49.06 fps  eta 3s
+  1600/1675  33s  49.12 fps  eta 2s
+  1650/1675  34s  49.16 fps  eta 1s
+{"arm": "cv_vit", "seq": "wakeboard5", "frames": 1675, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1675, "init_ms": 18.38064705953002, "warmup_frames": 5, "ms_p50": 11.612349189817905, "ms_p95": 12.14760234579444, "ms_p99": 12.32636146247387, "ms_max": 12.445494066923857, "fps": 86.11521955237389, "decode_ms_p50": 8.66203592158854, "lost_frames": 6, "conf_frames": 0, "rss_peak_mb": 75.46484375, "gpu_peak_mb": 0.0}
+  37.4s wall, temps NoneC
+[91/120] asym_s x car16_1 ...
+==============> Switch To Deploy
+  50/415  2s  23.17 fps  eta 16s
+  100/415  4s  25.75 fps  eta 12s
+  150/415  6s  26.68 fps  eta 10s
+  200/415  7s  27.16 fps  eta 8s
+  250/415  9s  27.18 fps  eta 6s
+  300/415  12s  25.70 fps  eta 4s
+  350/415  14s  24.85 fps  eta 3s
+  400/415  16s  25.12 fps  eta 1s
+{"arm": "asym_s", "seq": "car16_1", "frames": 415, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 415, "init_ms": 5098.809814080596, "warmup_frames": 5, "ms_p50": 29.22753430902958, "ms_p95": 45.87451694533229, "ms_p99": 52.07265939563515, "ms_max": 54.0630635805428, "fps": 34.21431275819456, "decode_ms_p50": 6.171480985358357, "lost_frames": 0, "conf_frames": 414, "rss_peak_mb": 1007.57421875, "gpu_peak_mb": 35.89306640625}
+  23.3s wall, temps NoneC
+[92/120] asym_t x person4_1 ...
+==============> Switch To Deploy
+  50/1501  2s  23.63 fps  eta 61s
+  100/1501  4s  26.28 fps  eta 53s
+  150/1501  5s  27.28 fps  eta 50s
+  200/1501  7s  27.81 fps  eta 47s
+  250/1501  9s  28.12 fps  eta 44s
+  300/1501  11s  28.34 fps  eta 42s
+  350/1501  12s  28.49 fps  eta 40s
+  400/1501  14s  28.60 fps  eta 38s
+  450/1501  16s  28.67 fps  eta 37s
+  500/1501  17s  28.73 fps  eta 35s
+  550/1501  19s  28.75 fps  eta 33s
+  600/1501  21s  28.76 fps  eta 31s
+  650/1501  23s  28.76 fps  eta 30s
+  700/1501  24s  28.76 fps  eta 28s
+  750/1501  26s  28.75 fps  eta 26s
+  800/1501  28s  28.68 fps  eta 24s
+  850/1501  30s  28.59 fps  eta 23s
+  900/1501  32s  28.52 fps  eta 21s
+  950/1501  33s  28.47 fps  eta 19s
+  1000/1501  35s  28.41 fps  eta 18s
+  1050/1501  37s  28.38 fps  eta 16s
+  1100/1501  39s  28.36 fps  eta 14s
+  1150/1501  41s  28.34 fps  eta 12s
+  1200/1501  42s  28.31 fps  eta 11s
+  1250/1501  44s  28.29 fps  eta 9s
+  1300/1501  46s  28.28 fps  eta 7s
+  1350/1501  48s  28.28 fps  eta 5s
+  1400/1501  50s  28.28 fps  eta 4s
+  1450/1501  51s  28.24 fps  eta 2s
+  1500/1501  53s  28.18 fps  eta 0s
+{"arm": "asym_t", "seq": "person4_1", "frames": 1501, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1501, "init_ms": 5087.818958796561, "warmup_frames": 5, "ms_p50": 27.696672827005386, "ms_p95": 29.29366771131754, "ms_p99": 29.882796658203006, "ms_max": 35.527244210243225, "fps": 36.10541981869242, "decode_ms_p50": 7.362013449892402, "lost_frames": 0, "conf_frames": 1500, "rss_peak_mb": 987.52734375, "gpu_peak_mb": 34.7099609375}
+  60.1s wall, temps NoneC
+[93/120] cv_nano x person21 ...
+  50/487  1s  51.61 fps  eta 8s
+  100/487  2s  47.89 fps  eta 8s
+  150/487  3s  47.40 fps  eta 7s
+  200/487  4s  47.37 fps  eta 6s
+  250/487  5s  46.86 fps  eta 5s
+  300/487  6s  46.39 fps  eta 4s
+  350/487  8s  45.94 fps  eta 3s
+  400/487  9s  45.53 fps  eta 2s
+  450/487  10s  45.44 fps  eta 1s
+{"arm": "cv_nano", "seq": "person21", "frames": 487, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 487, "init_ms": 22.955602034926414, "warmup_frames": 5, "ms_p50": 11.936742812395096, "ms_p95": 12.325746938586235, "ms_p99": 14.275738038122654, "ms_max": 14.382896944880486, "fps": 83.77494729647702, "decode_ms_p50": 9.849656606093049, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 75.84765625, "gpu_peak_mb": 0.0}
+  14.0s wall, temps NoneC
+[94/120] cv_vit x bike1 ...
+  50/3085  1s  47.67 fps  eta 64s
+  100/3085  2s  47.52 fps  eta 63s
+  150/3085  3s  47.62 fps  eta 62s
+  200/3085  4s  47.62 fps  eta 61s
+  250/3085  5s  47.64 fps  eta 60s
+  300/3085  6s  47.64 fps  eta 58s
+  350/3085  7s  47.83 fps  eta 57s
+  400/3085  8s  48.02 fps  eta 56s
+  450/3085  9s  48.03 fps  eta 55s
+  500/3085  10s  47.96 fps  eta 54s
+  550/3085  11s  47.87 fps  eta 53s
+  600/3085  13s  47.81 fps  eta 52s
+  650/3085  14s  47.79 fps  eta 51s
+  700/3085  15s  47.77 fps  eta 50s
+  750/3085  16s  47.76 fps  eta 49s
+  800/3085  17s  47.84 fps  eta 48s
+  850/3085  18s  47.87 fps  eta 47s
+  900/3085  19s  47.91 fps  eta 46s
+  950/3085  20s  47.89 fps  eta 45s
+  1000/3085  21s  47.86 fps  eta 44s
+  1050/3085  22s  47.83 fps  eta 43s
+  1100/3085  23s  47.83 fps  eta 42s
+  1150/3085  24s  47.81 fps  eta 40s
+  1200/3085  25s  47.78 fps  eta 39s
+  1250/3085  26s  47.75 fps  eta 38s
+  1300/3085  27s  47.73 fps  eta 37s
+  1350/3085  28s  47.71 fps  eta 36s
+  1400/3085  29s  47.69 fps  eta 35s
+  1450/3085  30s  47.68 fps  eta 34s
+  1500/3085  31s  47.67 fps  eta 33s
+  1550/3085  33s  47.67 fps  eta 32s
+  1600/3085  34s  47.66 fps  eta 31s
+  1650/3085  35s  47.65 fps  eta 30s
+  1700/3085  36s  47.65 fps  eta 29s
+  1750/3085  37s  47.65 fps  eta 28s
+  1800/3085  38s  47.65 fps  eta 27s
+  1850/3085  39s  47.66 fps  eta 26s
+  1900/3085  40s  47.66 fps  eta 25s
+  1950/3085  41s  47.67 fps  eta 24s
+  2000/3085  42s  47.67 fps  eta 23s
+  2050/3085  43s  47.67 fps  eta 22s
+  2100/3085  44s  47.66 fps  eta 21s
+  2150/3085  45s  47.65 fps  eta 20s
+  2200/3085  46s  47.63 fps  eta 19s
+  2250/3085  47s  47.60 fps  eta 18s
+  2300/3085  48s  47.57 fps  eta 17s
+  2350/3085  49s  47.55 fps  eta 15s
+  2400/3085  51s  47.51 fps  eta 14s
+  2450/3085  52s  47.48 fps  eta 13s
+  2500/3085  53s  47.46 fps  eta 12s
+  2550/3085  54s  47.45 fps  eta 11s
+  2600/3085  55s  47.44 fps  eta 10s
+  2650/3085  56s  47.43 fps  eta 9s
+  2700/3085  57s  47.44 fps  eta 8s
+  2750/3085  58s  47.48 fps  eta 7s
+  2800/3085  59s  47.55 fps  eta 6s
+  2850/3085  60s  47.63 fps  eta 5s
+  2900/3085  61s  47.69 fps  eta 4s
+  2950/3085  62s  47.75 fps  eta 3s
+  3000/3085  63s  47.77 fps  eta 2s
+  3050/3085  64s  47.81 fps  eta 1s
+{"arm": "cv_vit", "seq": "bike1", "frames": 3085, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 3085, "init_ms": 18.25210079550743, "warmup_frames": 5, "ms_p50": 11.94119080901146, "ms_p95": 13.25627421028912, "ms_p99": 13.650558721274137, "ms_max": 14.82284627854824, "fps": 83.74374180884428, "decode_ms_p50": 8.640100248157978, "lost_frames": 17, "conf_frames": 0, "rss_peak_mb": 77.72265625, "gpu_peak_mb": 0.0}
+  67.8s wall, temps NoneC
+[95/120] cv_nano x car1_3 ...
+  50/1003  1s  57.01 fps  eta 17s
+  100/1003  2s  56.59 fps  eta 16s
+  150/1003  3s  56.25 fps  eta 15s
+  200/1003  4s  55.90 fps  eta 14s
+  250/1003  4s  55.94 fps  eta 13s
+  300/1003  5s  56.37 fps  eta 12s
+  350/1003  6s  56.71 fps  eta 12s
+  400/1003  7s  56.97 fps  eta 11s
+  450/1003  8s  56.95 fps  eta 10s
+  500/1003  9s  57.26 fps  eta 9s
+  550/1003  10s  57.44 fps  eta 8s
+  600/1003  10s  57.50 fps  eta 7s
+  650/1003  11s  57.65 fps  eta 6s
+  700/1003  12s  57.79 fps  eta 5s
+  750/1003  13s  57.89 fps  eta 4s
+  800/1003  14s  57.94 fps  eta 4s
+  850/1003  15s  57.98 fps  eta 3s
+  900/1003  16s  57.89 fps  eta 2s
+  950/1003  16s  57.73 fps  eta 1s
+  1000/1003  17s  57.50 fps  eta 0s
+{"arm": "cv_nano", "seq": "car1_3", "frames": 1003, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1003, "init_ms": 22.89070514962077, "warmup_frames": 5, "ms_p50": 9.363929275423288, "ms_p95": 9.858082700520754, "ms_p99": 11.896721310913561, "ms_max": 13.098507188260555, "fps": 106.79277583018651, "decode_ms_p50": 7.56323616951704, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 76.375, "gpu_peak_mb": 0.0}
+  20.7s wall, temps NoneC
+[96/120] asym_s x bird1_1 ...
+==============> Switch To Deploy
+  50/253  2s  22.17 fps  eta 9s
+  100/253  4s  24.55 fps  eta 6s
+  150/253  6s  25.27 fps  eta 4s
+  200/253  8s  25.49 fps  eta 2s
+  250/253  10s  25.47 fps  eta 0s
+{"arm": "asym_s", "seq": "bird1_1", "frames": 253, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 253, "init_ms": 5097.876197192818, "warmup_frames": 5, "ms_p50": 30.348113738000393, "ms_p95": 32.46830594725907, "ms_p99": 35.08446749299764, "ms_max": 39.22898881137371, "fps": 32.950977073341136, "decode_ms_p50": 6.208619102835655, "lost_frames": 0, "conf_frames": 252, "rss_peak_mb": 991.0, "gpu_peak_mb": 35.89306640625}
+  16.8s wall, temps NoneC
+[97/120] cv_nano x truck2 ...
+  50/385  1s  51.92 fps  eta 6s
+  100/385  2s  49.89 fps  eta 6s
+  150/385  3s  49.05 fps  eta 5s
+  200/385  4s  48.62 fps  eta 4s
+  250/385  5s  48.59 fps  eta 3s
+  300/385  6s  48.53 fps  eta 2s
+  350/385  7s  48.46 fps  eta 1s
+{"arm": "cv_nano", "seq": "truck2", "frames": 385, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 385, "init_ms": 22.20383705571294, "warmup_frames": 5, "ms_p50": 12.112556956708431, "ms_p95": 12.296508671715856, "ms_p99": 14.377904459834097, "ms_max": 14.492627698928118, "fps": 82.55895130764763, "decode_ms_p50": 8.53569689206779, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 75.65625, "gpu_peak_mb": 0.0}
+  11.2s wall, temps NoneC
+[98/120] asym_t x group1_2 ...
+==============> Switch To Deploy
+  50/1183  2s  23.28 fps  eta 49s
+  100/1183  4s  25.92 fps  eta 42s
+  150/1183  6s  26.99 fps  eta 38s
+  200/1183  7s  27.58 fps  eta 36s
+  250/1183  9s  27.94 fps  eta 33s
+  300/1183  11s  28.22 fps  eta 31s
+  350/1183  12s  28.42 fps  eta 29s
+  400/1183  14s  28.55 fps  eta 27s
+  450/1183  16s  28.65 fps  eta 26s
+  500/1183  17s  28.75 fps  eta 24s
+  550/1183  19s  28.82 fps  eta 22s
+  600/1183  21s  28.89 fps  eta 20s
+  650/1183  22s  28.94 fps  eta 18s
+  700/1183  24s  28.99 fps  eta 17s
+  750/1183  26s  29.03 fps  eta 15s
+  800/1183  28s  29.07 fps  eta 13s
+  850/1183  29s  29.11 fps  eta 11s
+  900/1183  31s  29.14 fps  eta 10s
+  950/1183  33s  29.17 fps  eta 8s
+  1000/1183  34s  29.19 fps  eta 6s
+  1050/1183  36s  29.21 fps  eta 5s
+  1100/1183  38s  29.23 fps  eta 3s
+  1150/1183  39s  29.25 fps  eta 1s
+{"arm": "asym_t", "seq": "group1_2", "frames": 1183, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1183, "init_ms": 5069.172989111394, "warmup_frames": 5, "ms_p50": 26.70086920261383, "ms_p95": 27.1224619820714, "ms_p99": 27.345761116594076, "ms_max": 28.540411964058876, "fps": 37.45196429418511, "decode_ms_p50": 6.980209844186902, "lost_frames": 0, "conf_frames": 1182, "rss_peak_mb": 983.06640625, "gpu_peak_mb": 34.7099609375}
+  47.3s wall, temps NoneC
+[99/120] cv_vit x building5 ...
+  50/481  1s  54.13 fps  eta 8s
+  100/481  2s  53.40 fps  eta 7s
+  150/481  3s  53.38 fps  eta 6s
+  200/481  4s  53.65 fps  eta 5s
+  250/481  5s  53.77 fps  eta 4s
+  300/481  6s  53.84 fps  eta 3s
+  350/481  7s  53.64 fps  eta 2s
+  400/481  7s  53.47 fps  eta 2s
+  450/481  8s  53.29 fps  eta 1s
+{"arm": "cv_vit", "seq": "building5", "frames": 481, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 481, "init_ms": 18.11494631692767, "warmup_frames": 5, "ms_p50": 11.501433793455362, "ms_p95": 11.872025299817324, "ms_p99": 11.910773804411292, "ms_max": 12.034283019602299, "fps": 86.94568155224508, "decode_ms_p50": 7.7980749774724245, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 70.2734375, "gpu_peak_mb": 0.0}
+  12.4s wall, temps NoneC
+[100/120] cv_vit x car9 ...
+  50/1879  1s  50.12 fps  eta 36s
+  100/1879  2s  50.13 fps  eta 35s
+  150/1879  3s  50.36 fps  eta 34s
+  200/1879  4s  50.69 fps  eta 33s
+  250/1879  5s  50.97 fps  eta 32s
+  300/1879  6s  51.21 fps  eta 31s
+  350/1879  7s  51.36 fps  eta 30s
+  400/1879  8s  51.53 fps  eta 29s
+  450/1879  9s  51.64 fps  eta 28s
+  500/1879  10s  51.58 fps  eta 27s
+  550/1879  11s  51.52 fps  eta 26s
+  600/1879  12s  51.48 fps  eta 25s
+  650/1879  13s  51.45 fps  eta 24s
+  700/1879  14s  51.41 fps  eta 23s
+  750/1879  15s  51.48 fps  eta 22s
+  800/1879  16s  51.55 fps  eta 21s
+  850/1879  16s  51.62 fps  eta 20s
+  900/1879  17s  51.60 fps  eta 19s
+  950/1879  18s  51.57 fps  eta 18s
+  1000/1879  19s  51.55 fps  eta 17s
+  1050/1879  20s  51.54 fps  eta 16s
+  1100/1879  21s  51.52 fps  eta 15s
+  1150/1879  22s  51.50 fps  eta 14s
+  1200/1879  23s  51.48 fps  eta 13s
+  1250/1879  24s  51.46 fps  eta 12s
+  1300/1879  25s  51.44 fps  eta 11s
+  1350/1879  26s  51.42 fps  eta 10s
+  1400/1879  27s  51.40 fps  eta 9s
+  1450/1879  28s  51.37 fps  eta 8s
+  1500/1879  29s  51.34 fps  eta 7s
+  1550/1879  30s  51.32 fps  eta 6s
+  1600/1879  31s  51.30 fps  eta 5s
+  1650/1879  32s  51.28 fps  eta 4s
+  1700/1879  33s  51.26 fps  eta 3s
+  1750/1879  34s  51.27 fps  eta 3s
+  1800/1879  35s  51.30 fps  eta 2s
+  1850/1879  36s  51.34 fps  eta 1s
+{"arm": "cv_vit", "seq": "car9", "frames": 1879, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1879, "init_ms": 18.698739353567362, "warmup_frames": 5, "ms_p50": 11.397208087146282, "ms_p95": 11.514772567898035, "ms_p99": 11.63664098829031, "ms_max": 12.16740719974041, "fps": 87.74078637098812, "decode_ms_p50": 8.152437163516879, "lost_frames": 15, "conf_frames": 0, "rss_peak_mb": 72.33984375, "gpu_peak_mb": 0.0}
+  39.9s wall, temps NoneC
+[101/120] asym_s x building5 ...
+==============> Switch To Deploy
+  50/481  2s  22.95 fps  eta 19s
+  100/481  4s  25.48 fps  eta 15s
+  150/481  6s  26.46 fps  eta 13s
+  200/481  7s  26.98 fps  eta 10s
+  250/481  9s  27.29 fps  eta 8s
+  300/481  11s  27.49 fps  eta 7s
+  350/481  13s  27.63 fps  eta 5s
+  400/481  14s  27.74 fps  eta 3s
+  450/481  16s  27.81 fps  eta 1s
+{"arm": "asym_s", "seq": "building5", "frames": 481, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 481, "init_ms": 5099.716484081, "warmup_frames": 5, "ms_p50": 29.5331459492445, "ms_p95": 29.806678323075175, "ms_p99": 30.01657268963754, "ms_max": 30.201038345694542, "fps": 33.86025998444576, "decode_ms_p50": 5.438147811219096, "lost_frames": 0, "conf_frames": 480, "rss_peak_mb": 990.40234375, "gpu_peak_mb": 35.89306640625}
+  24.2s wall, temps NoneC
+[102/120] asym_t x person21 ...
+==============> Switch To Deploy
+  50/487  2s  23.61 fps  eta 19s
+  100/487  4s  26.27 fps  eta 15s
+  150/487  5s  27.30 fps  eta 12s
+  200/487  7s  27.87 fps  eta 10s
+  250/487  9s  28.13 fps  eta 8s
+  300/487  11s  28.20 fps  eta 7s
+  350/487  12s  28.27 fps  eta 5s
+  400/487  14s  28.34 fps  eta 3s
+  450/487  16s  28.38 fps  eta 1s
+{"arm": "asym_t", "seq": "person21", "frames": 487, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 487, "init_ms": 5056.500083301216, "warmup_frames": 5, "ms_p50": 26.54233667999506, "ms_p95": 38.1929287686944, "ms_p99": 44.49588945135474, "ms_max": 50.082630943506956, "fps": 37.675658027264014, "decode_ms_p50": 7.653094828128815, "lost_frames": 0, "conf_frames": 486, "rss_peak_mb": 1009.6640625, "gpu_peak_mb": 34.7099609375}
+  24.4s wall, temps NoneC
+[103/120] cv_nano x boat3 ...
+  50/901  1s  59.43 fps  eta 14s
+  100/901  2s  59.39 fps  eta 13s
+  150/901  3s  59.01 fps  eta 13s
+  200/901  4s  56.69 fps  eta 12s
+  250/901  5s  55.30 fps  eta 12s
+  300/901  6s  54.36 fps  eta 11s
+  350/901  7s  53.68 fps  eta 10s
+  400/901  8s  53.18 fps  eta 9s
+  450/901  9s  52.80 fps  eta 9s
+  500/901  10s  52.52 fps  eta 8s
+  550/901  11s  52.32 fps  eta 7s
+  600/901  12s  52.16 fps  eta 6s
+  650/901  12s  52.05 fps  eta 5s
+  700/901  13s  51.95 fps  eta 4s
+  750/901  14s  51.86 fps  eta 3s
+  800/901  15s  51.80 fps  eta 2s
+  850/901  16s  51.80 fps  eta 1s
+  900/901  17s  51.81 fps  eta 0s
+{"arm": "cv_nano", "seq": "boat3", "frames": 901, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 901, "init_ms": 24.60054960101843, "warmup_frames": 5, "ms_p50": 12.22590496763587, "ms_p95": 12.304477067664266, "ms_p99": 12.347646253183484, "ms_max": 12.95008696615696, "fps": 81.79353615517024, "decode_ms_p50": 7.5654760003089905, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 76.21875, "gpu_peak_mb": 0.0}
+  20.7s wall, temps NoneC
+[104/120] asym_t x wakeboard5 ...
+==============> Switch To Deploy
+  50/1675  2s  23.18 fps  eta 70s
+  100/1675  4s  25.51 fps  eta 62s
+  150/1675  6s  26.40 fps  eta 58s
+  200/1675  7s  26.79 fps  eta 55s
+  250/1675  9s  27.09 fps  eta 53s
+  300/1675  11s  27.35 fps  eta 50s
+  350/1675  13s  27.52 fps  eta 48s
+  400/1675  14s  27.69 fps  eta 46s
+  450/1675  16s  27.79 fps  eta 44s
+  500/1675  18s  27.90 fps  eta 42s
+  550/1675  20s  27.93 fps  eta 40s
+  600/1675  21s  27.94 fps  eta 38s
+  650/1675  23s  28.02 fps  eta 37s
+  700/1675  25s  28.05 fps  eta 35s
+  750/1675  27s  28.11 fps  eta 33s
+  800/1675  28s  28.16 fps  eta 31s
+  850/1675  30s  28.23 fps  eta 29s
+  900/1675  32s  28.29 fps  eta 27s
+  950/1675  34s  28.35 fps  eta 26s
+  1000/1675  35s  28.42 fps  eta 24s
+  1050/1675  37s  28.48 fps  eta 22s
+  1100/1675  38s  28.57 fps  eta 20s
+  1150/1675  40s  28.65 fps  eta 18s
+  1200/1675  42s  28.73 fps  eta 17s
+  1250/1675  43s  28.79 fps  eta 15s
+  1300/1675  45s  28.85 fps  eta 13s
+  1350/1675  47s  28.93 fps  eta 11s
+  1400/1675  48s  28.99 fps  eta 9s
+  1450/1675  50s  29.05 fps  eta 8s
+  1500/1675  52s  29.11 fps  eta 6s
+  1550/1675  53s  29.15 fps  eta 4s
+  1600/1675  55s  29.19 fps  eta 3s
+  1650/1675  56s  29.21 fps  eta 1s
+{"arm": "asym_t", "seq": "wakeboard5", "frames": 1675, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1675, "init_ms": 5100.679848808795, "warmup_frames": 5, "ms_p50": 26.82605804875493, "ms_p95": 27.872969023883343, "ms_p99": 28.28522779047489, "ms_max": 29.240145813673735, "fps": 37.27718765770779, "decode_ms_p50": 6.91116857342422, "lost_frames": 0, "conf_frames": 1674, "rss_peak_mb": 991.82421875, "gpu_peak_mb": 34.7099609375}
+  64.2s wall, temps NoneC
+[105/120] cv_nano x person18 ...
+  50/1393  1s  55.04 fps  eta 24s
+  100/1393  2s  54.05 fps  eta 24s
+  150/1393  3s  52.61 fps  eta 24s
+  200/1393  4s  51.37 fps  eta 23s
+  250/1393  5s  50.29 fps  eta 23s
+  300/1393  6s  49.52 fps  eta 22s
+  350/1393  7s  49.20 fps  eta 21s
+  400/1393  8s  49.23 fps  eta 20s
+  450/1393  9s  49.32 fps  eta 19s
+  500/1393  10s  49.37 fps  eta 18s
+  550/1393  11s  49.40 fps  eta 17s
+  600/1393  12s  49.46 fps  eta 16s
+  650/1393  13s  49.46 fps  eta 15s
+  700/1393  14s  49.49 fps  eta 14s
+  750/1393  15s  49.50 fps  eta 13s
+  800/1393  16s  49.53 fps  eta 12s
+  850/1393  17s  49.57 fps  eta 11s
+  900/1393  18s  49.56 fps  eta 10s
+  950/1393  19s  49.56 fps  eta 9s
+  1000/1393  20s  49.51 fps  eta 8s
+  1050/1393  21s  49.44 fps  eta 7s
+  1100/1393  22s  49.39 fps  eta 6s
+  1150/1393  23s  49.41 fps  eta 5s
+  1200/1393  24s  49.43 fps  eta 4s
+  1250/1393  25s  49.46 fps  eta 3s
+  1300/1393  26s  49.47 fps  eta 2s
+  1350/1393  27s  49.47 fps  eta 1s
+{"arm": "cv_nano", "seq": "person18", "frames": 1393, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1393, "init_ms": 22.813936695456505, "warmup_frames": 5, "ms_p50": 12.186160311102867, "ms_p95": 12.513123545795679, "ms_p99": 12.624722365289927, "ms_max": 14.949026983231306, "fps": 82.06030238162019, "decode_ms_p50": 7.736216997727752, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 81.375, "gpu_peak_mb": 0.0}
+  31.5s wall, temps NoneC
+[106/120] asym_s x person19_3 ...
+==============> Switch To Deploy
+  50/1567  2s  22.08 fps  eta 69s
+  100/1567  4s  24.50 fps  eta 60s
+  150/1567  6s  25.43 fps  eta 56s
+  200/1567  8s  25.92 fps  eta 53s
+  250/1567  10s  26.22 fps  eta 50s
+  300/1567  11s  26.42 fps  eta 48s
+  350/1567  13s  26.51 fps  eta 46s
+  400/1567  15s  26.54 fps  eta 44s
+  450/1567  17s  26.57 fps  eta 42s
+  500/1567  19s  26.60 fps  eta 40s
+  550/1567  21s  26.65 fps  eta 38s
+  600/1567  22s  26.69 fps  eta 36s
+  650/1567  24s  26.72 fps  eta 34s
+  700/1567  26s  26.75 fps  eta 32s
+  750/1567  28s  26.78 fps  eta 31s
+  800/1567  30s  26.83 fps  eta 29s
+  850/1567  32s  26.47 fps  eta 27s
+  900/1567  34s  26.50 fps  eta 25s
+  950/1567  36s  26.52 fps  eta 23s
+  1000/1567  38s  26.59 fps  eta 21s
+  1050/1567  39s  26.65 fps  eta 19s
+  1100/1567  41s  26.71 fps  eta 17s
+  1150/1567  43s  26.76 fps  eta 16s
+  1200/1567  45s  26.81 fps  eta 14s
+  1250/1567  47s  26.86 fps  eta 12s
+  1300/1567  48s  26.90 fps  eta 10s
+  1350/1567  50s  26.93 fps  eta 8s
+  1400/1567  52s  26.96 fps  eta 6s
+  1450/1567  54s  27.00 fps  eta 4s
+  1500/1567  55s  27.03 fps  eta 2s
+  1550/1567  57s  27.06 fps  eta 1s
+{"arm": "asym_s", "seq": "person19_3", "frames": 1567, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1567, "init_ms": 5117.11505940184, "warmup_frames": 5, "ms_p50": 29.80755688622594, "ms_p95": 30.490905977785587, "ms_p99": 48.410178907215624, "ms_max": 76.84232108294964, "fps": 33.548539513552, "decode_ms_p50": 6.748924031853676, "lost_frames": 0, "conf_frames": 1566, "rss_peak_mb": 1044.39453125, "gpu_peak_mb": 35.89306640625}
+  64.8s wall, temps NoneC
+[107/120] cv_nano x bike2 ...
+  50/553  1s  55.49 fps  eta 9s
+  100/553  2s  52.62 fps  eta 9s
+  150/553  3s  50.75 fps  eta 8s
+  200/553  4s  50.97 fps  eta 7s
+  250/553  5s  51.55 fps  eta 6s
+  300/553  6s  51.97 fps  eta 5s
+  350/553  7s  51.58 fps  eta 4s
+  400/553  8s  51.94 fps  eta 3s
+  450/553  9s  51.44 fps  eta 2s
+  500/553  10s  51.03 fps  eta 1s
+  550/553  11s  50.80 fps  eta 0s
+{"arm": "cv_nano", "seq": "bike2", "frames": 553, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 553, "init_ms": 22.326369769871235, "warmup_frames": 5, "ms_p50": 9.779238607734442, "ms_p95": 12.210477842018008, "ms_p99": 12.297936296090484, "ms_max": 12.36965274438262, "fps": 102.25744969645139, "decode_ms_p50": 9.239367442205548, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 77.96875, "gpu_peak_mb": 0.0}
+  14.2s wall, temps NoneC
+[108/120] asym_s x car1_3 ...
+==============> Switch To Deploy
+  50/1003  2s  22.39 fps  eta 43s
+  100/1003  4s  24.74 fps  eta 36s
+  150/1003  6s  25.63 fps  eta 33s
+  200/1003  8s  26.08 fps  eta 31s
+  250/1003  9s  26.35 fps  eta 29s
+  300/1003  11s  26.54 fps  eta 26s
+  350/1003  13s  26.71 fps  eta 24s
+  400/1003  15s  26.82 fps  eta 22s
+  450/1003  17s  26.87 fps  eta 21s
+  500/1003  19s  26.90 fps  eta 19s
+  550/1003  20s  26.94 fps  eta 17s
+  600/1003  23s  26.52 fps  eta 15s
+  650/1003  26s  25.48 fps  eta 14s
+  700/1003  28s  24.67 fps  eta 12s
+  750/1003  31s  24.03 fps  eta 11s
+  800/1003  34s  23.49 fps  eta 9s
+  850/1003  37s  23.05 fps  eta 7s
+  900/1003  40s  22.67 fps  eta 5s
+  950/1003  43s  22.34 fps  eta 2s
+  1000/1003  45s  22.07 fps  eta 0s
+{"arm": "asym_s", "seq": "car1_3", "frames": 1003, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1003, "init_ms": 5110.406364779919, "warmup_frames": 5, "ms_p50": 30.125293880701065, "ms_p95": 50.52742166444659, "ms_p99": 51.57348698005079, "ms_max": 54.432493168860674, "fps": 33.194696920139336, "decode_ms_p50": 6.624792702496052, "lost_frames": 0, "conf_frames": 1002, "rss_peak_mb": 1035.23046875, "gpu_peak_mb": 35.89306640625}
+  52.4s wall, temps NoneC
+[109/120] cv_vit x person20 ...
+  50/1783  1s  46.53 fps  eta 37s
+  100/1783  2s  46.10 fps  eta 37s
+  150/1783  3s  45.99 fps  eta 36s
+  200/1783  4s  46.09 fps  eta 34s
+  250/1783  5s  46.31 fps  eta 33s
+  300/1783  6s  46.29 fps  eta 32s
+  350/1783  8s  46.11 fps  eta 31s
+  400/1783  9s  45.93 fps  eta 30s
+  450/1783  10s  45.76 fps  eta 29s
+  500/1783  11s  45.72 fps  eta 28s
+  550/1783  12s  45.76 fps  eta 27s
+  600/1783  13s  45.76 fps  eta 26s
+  650/1783  14s  45.71 fps  eta 25s
+  700/1783  15s  45.69 fps  eta 24s
+  750/1783  17s  45.22 fps  eta 23s
+  800/1783  18s  43.97 fps  eta 22s
+  850/1783  20s  42.92 fps  eta 22s
+  900/1783  21s  41.98 fps  eta 21s
+  950/1783  23s  41.16 fps  eta 20s
+  1000/1783  25s  40.47 fps  eta 19s
+  1050/1783  26s  39.88 fps  eta 18s
+  1100/1783  28s  39.36 fps  eta 17s
+  1150/1783  30s  38.91 fps  eta 16s
+  1200/1783  31s  38.51 fps  eta 15s
+  1250/1783  33s  38.17 fps  eta 14s
+  1300/1783  34s  37.88 fps  eta 13s
+  1350/1783  36s  37.60 fps  eta 12s
+  1400/1783  37s  37.35 fps  eta 10s
+  1450/1783  39s  37.09 fps  eta 9s
+  1500/1783  41s  36.87 fps  eta 8s
+  1550/1783  42s  36.66 fps  eta 6s
+  1600/1783  44s  36.54 fps  eta 5s
+  1650/1783  45s  36.43 fps  eta 4s
+  1700/1783  47s  36.29 fps  eta 2s
+  1750/1783  48s  36.14 fps  eta 1s
+{"arm": "cv_vit", "seq": "person20", "frames": 1783, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1783, "init_ms": 17.900349106639624, "warmup_frames": 5, "ms_p50": 22.187518887221813, "ms_p95": 23.449784144759178, "ms_p99": 23.820719812065363, "ms_max": 24.307806976139545, "fps": 45.07038416881834, "decode_ms_p50": 8.278666296973825, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 139.0390625, "gpu_peak_mb": 0.0}
+  52.8s wall, temps NoneC
+[110/120] cv_vit x car8_2 ...
+  50/1219  1s  43.53 fps  eta 27s
+  100/1219  2s  44.43 fps  eta 25s
+  150/1219  3s  44.31 fps  eta 24s
+  200/1219  5s  44.28 fps  eta 23s
+  250/1219  6s  44.26 fps  eta 22s
+  300/1219  7s  44.23 fps  eta 21s
+  350/1219  8s  44.21 fps  eta 20s
+  400/1219  9s  44.21 fps  eta 19s
+  450/1219  10s  44.36 fps  eta 17s
+  500/1219  11s  44.65 fps  eta 16s
+  550/1219  12s  44.72 fps  eta 15s
+  600/1219  13s  44.72 fps  eta 14s
+  650/1219  15s  44.72 fps  eta 13s
+  700/1219  16s  44.74 fps  eta 12s
+  750/1219  17s  44.93 fps  eta 10s
+  800/1219  18s  45.13 fps  eta 9s
+  850/1219  19s  45.29 fps  eta 8s
+  900/1219  20s  45.42 fps  eta 7s
+  950/1219  21s  45.49 fps  eta 6s
+  1000/1219  22s  44.66 fps  eta 5s
+  1050/1219  24s  43.97 fps  eta 4s
+  1100/1219  25s  43.33 fps  eta 3s
+  1150/1219  27s  42.76 fps  eta 2s
+  1200/1219  28s  42.23 fps  eta 0s
+{"arm": "cv_vit", "seq": "car8_2", "frames": 1219, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1219, "init_ms": 18.3994360268116, "warmup_frames": 5, "ms_p50": 12.253297958523035, "ms_p95": 22.540131770074368, "ms_p99": 22.81599897891283, "ms_max": 23.629066068679094, "fps": 81.61068174339377, "decode_ms_p50": 9.016657248139381, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 120.76171875, "gpu_peak_mb": 0.0}
+  32.3s wall, temps NoneC
+[111/120] asym_s x uav1_2 ...
+==============> Switch To Deploy
+  50/823  2s  24.26 fps  eta 32s
+  100/823  4s  27.38 fps  eta 26s
+  150/823  5s  28.62 fps  eta 24s
+  200/823  7s  29.34 fps  eta 21s
+  250/823  8s  29.81 fps  eta 19s
+  300/823  10s  30.13 fps  eta 17s
+  350/823  12s  30.36 fps  eta 16s
+  400/823  13s  30.55 fps  eta 14s
+  450/823  15s  30.63 fps  eta 12s
+  500/823  16s  30.66 fps  eta 11s
+  550/823  18s  30.72 fps  eta 9s
+  600/823  20s  30.74 fps  eta 7s
+  650/823  21s  30.60 fps  eta 6s
+  700/823  23s  29.90 fps  eta 4s
+  750/823  26s  29.40 fps  eta 2s
+  800/823  27s  29.43 fps  eta 1s
+{"arm": "asym_s", "seq": "uav1_2", "frames": 823, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 823, "init_ms": 5136.938935145736, "warmup_frames": 5, "ms_p50": 29.060910921543837, "ms_p95": 38.920485973358154, "ms_p99": 42.81646151095634, "ms_max": 56.699986569583416, "fps": 34.41048364587451, "decode_ms_p50": 2.892743330448866, "lost_frames": 0, "conf_frames": 822, "rss_peak_mb": 1015.2265625, "gpu_peak_mb": 35.89306640625}
+  34.9s wall, temps NoneC
+[112/120] cv_nano x bird1_1 ...
+  50/253  1s  57.45 fps  eta 4s
+  100/253  2s  56.69 fps  eta 3s
+  150/253  3s  56.61 fps  eta 2s
+  200/253  4s  55.19 fps  eta 1s
+  250/253  5s  54.52 fps  eta 0s
+{"arm": "cv_nano", "seq": "bird1_1", "frames": 253, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 253, "init_ms": 23.270111996680498, "warmup_frames": 5, "ms_p50": 10.014062747359276, "ms_p95": 12.34479546546936, "ms_p99": 14.18071635067463, "ms_max": 14.89731390029192, "fps": 99.85957000955497, "decode_ms_p50": 7.020484656095505, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 75.63671875, "gpu_peak_mb": 0.0}
+  8.0s wall, temps NoneC
+[113/120] cv_nano x boat6 ...
+  50/805  1s  52.68 fps  eta 14s
+  100/805  2s  52.17 fps  eta 14s
+  150/805  3s  51.91 fps  eta 13s
+  200/805  4s  51.77 fps  eta 12s
+  250/805  5s  51.67 fps  eta 11s
+  300/805  6s  51.58 fps  eta 10s
+  350/805  7s  51.51 fps  eta 9s
+  400/805  8s  51.46 fps  eta 8s
+  450/805  9s  51.41 fps  eta 7s
+  500/805  10s  51.36 fps  eta 6s
+  550/805  11s  51.32 fps  eta 5s
+  600/805  12s  51.29 fps  eta 4s
+  650/805  13s  51.25 fps  eta 3s
+  700/805  14s  51.18 fps  eta 2s
+  750/805  15s  51.09 fps  eta 1s
+  800/805  16s  51.06 fps  eta 0s
+{"arm": "cv_nano", "seq": "boat6", "frames": 805, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 805, "init_ms": 22.205087821930647, "warmup_frames": 5, "ms_p50": 12.060717213898897, "ms_p95": 12.621091213077305, "ms_p99": 12.89597600698471, "ms_max": 15.005765948444605, "fps": 82.91380871177292, "decode_ms_p50": 6.904577370733023, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 76.18359375, "gpu_peak_mb": 0.0}
+  19.1s wall, temps NoneC
+[114/120] asym_s x bird1_3 ...
+==============> Switch To Deploy
+  50/865  2s  21.55 fps  eta 38s
+  100/865  4s  23.73 fps  eta 32s
+  150/865  6s  24.46 fps  eta 29s
+  200/865  8s  24.75 fps  eta 27s
+  250/865  10s  25.14 fps  eta 24s
+  300/865  12s  25.51 fps  eta 22s
+  350/865  14s  25.78 fps  eta 20s
+  400/865  15s  25.95 fps  eta 18s
+  450/865  17s  26.10 fps  eta 16s
+  500/865  19s  26.23 fps  eta 14s
+  550/865  21s  26.35 fps  eta 12s
+  600/865  23s  26.44 fps  eta 10s
+  650/865  25s  26.52 fps  eta 8s
+  700/865  26s  26.56 fps  eta 6s
+  750/865  28s  26.62 fps  eta 4s
+  800/865  30s  26.69 fps  eta 2s
+  850/865  32s  26.74 fps  eta 1s
+{"arm": "asym_s", "seq": "bird1_3", "frames": 865, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 865, "init_ms": 5126.781103666872, "warmup_frames": 5, "ms_p50": 30.410392209887505, "ms_p95": 31.831612717360258, "ms_p99": 33.34844175726175, "ms_max": 36.93542070686817, "fps": 32.88349565168924, "decode_ms_p50": 5.814159754663706, "lost_frames": 0, "conf_frames": 864, "rss_peak_mb": 991.34765625, "gpu_peak_mb": 35.89306640625}
+  39.2s wall, temps NoneC
+[115/120] asym_t x boat6 ...
+==============> Switch To Deploy
+  50/805  2s  24.34 fps  eta 31s
+  100/805  4s  27.21 fps  eta 26s
+  150/805  5s  28.31 fps  eta 23s
+  200/805  7s  28.89 fps  eta 21s
+  250/805  9s  29.23 fps  eta 19s
+  300/805  10s  29.46 fps  eta 17s
+  350/805  12s  29.63 fps  eta 15s
+  400/805  13s  29.77 fps  eta 14s
+  450/805  15s  29.85 fps  eta 12s
+  500/805  17s  29.92 fps  eta 10s
+  550/805  18s  29.97 fps  eta 9s
+  600/805  20s  30.00 fps  eta 7s
+  650/805  22s  30.01 fps  eta 5s
+  700/805  23s  29.97 fps  eta 4s
+  750/805  25s  29.84 fps  eta 2s
+  800/805  27s  29.43 fps  eta 0s
+{"arm": "asym_t", "seq": "boat6", "frames": 805, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 805, "init_ms": 5096.405331045389, "warmup_frames": 5, "ms_p50": 26.716072112321854, "ms_p95": 32.40650398656724, "ms_p99": 39.61763057857751, "ms_max": 45.05800409242511, "fps": 37.430652073243394, "decode_ms_p50": 5.950692109763622, "lost_frames": 0, "conf_frames": 804, "rss_peak_mb": 1000.9609375, "gpu_peak_mb": 34.7099609375}
+  34.3s wall, temps NoneC
+[116/120] asym_s x uav3 ...
+==============> Switch To Deploy
+  50/265  2s  25.32 fps  eta 8s
+  100/265  4s  28.48 fps  eta 6s
+  150/265  5s  29.41 fps  eta 4s
+  200/265  7s  30.06 fps  eta 2s
+  250/265  8s  30.61 fps  eta 0s
+{"arm": "asym_s", "seq": "uav3", "frames": 265, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 265, "init_ms": 5122.978090774268, "warmup_frames": 5, "ms_p50": 27.782472781836987, "ms_p95": 29.489072458818555, "ms_p99": 31.79584370926022, "ms_max": 35.92857625335455, "fps": 35.99391630300662, "decode_ms_p50": 2.615822944790125, "lost_frames": 0, "conf_frames": 264, "rss_peak_mb": 983.61328125, "gpu_peak_mb": 35.89306640625}
+  15.5s wall, temps NoneC
+[117/120] cv_vit x uav3 ...
+  50/265  1s  70.87 fps  eta 3s
+  100/265  1s  69.47 fps  eta 2s
+  150/265  2s  67.87 fps  eta 2s
+  200/265  3s  64.60 fps  eta 1s
+  250/265  4s  63.47 fps  eta 0s
+{"arm": "cv_vit", "seq": "uav3", "frames": 265, "w": 720, "h": 480, "fps_stream": null, "stream_frames": 265, "init_ms": 17.820795066654682, "warmup_frames": 5, "ms_p50": 12.481976766139269, "ms_p95": 15.100149251520634, "ms_p99": 18.325790502130985, "ms_max": 29.899721033871174, "fps": 80.11551525338278, "decode_ms_p50": 3.1211820896714926, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 108.9140625, "gpu_peak_mb": 0.0}
+  7.5s wall, temps NoneC
+[118/120] cv_vit x car12 ...
+  50/499  1s  47.24 fps  eta 10s
+  100/499  2s  46.63 fps  eta 9s
+  150/499  3s  46.17 fps  eta 8s
+  200/499  4s  46.05 fps  eta 6s
+  250/499  6s  44.97 fps  eta 6s
+  300/499  7s  41.95 fps  eta 5s
+  350/499  9s  40.09 fps  eta 4s
+  400/499  10s  38.85 fps  eta 3s
+  450/499  12s  37.93 fps  eta 1s
+{"arm": "cv_vit", "seq": "car12", "frames": 499, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 499, "init_ms": 18.03366607055068, "warmup_frames": 5, "ms_p50": 22.37955667078495, "ms_p95": 24.07521139830351, "ms_p99": 24.354416225105524, "ms_max": 31.853667926043272, "fps": 44.68363760330582, "decode_ms_p50": 8.930109906941652, "lost_frames": 83, "conf_frames": 0, "rss_peak_mb": 131.484375, "gpu_peak_mb": 0.0}
+  16.7s wall, temps NoneC
+[119/120] asym_s x truck2 ...
+==============> Switch To Deploy
+  50/385  2s  22.17 fps  eta 15s
+  100/385  4s  24.55 fps  eta 12s
+  150/385  6s  25.44 fps  eta 9s
+  200/385  8s  25.89 fps  eta 7s
+  250/385  10s  26.13 fps  eta 5s
+  300/385  11s  26.27 fps  eta 3s
+  350/385  13s  26.36 fps  eta 1s
+{"arm": "asym_s", "seq": "truck2", "frames": 385, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 385, "init_ms": 5142.16877380386, "warmup_frames": 5, "ms_p50": 29.111024923622608, "ms_p95": 29.46359273046255, "ms_p99": 29.613635623827577, "ms_max": 30.934696085751057, "fps": 34.35124673980592, "decode_ms_p50": 7.654791697859764, "lost_frames": 0, "conf_frames": 384, "rss_peak_mb": 988.65234375, "gpu_peak_mb": 35.89306640625}
+  21.5s wall, temps NoneC
+[120/120] cv_vit x person4_1 ...
+  50/1501  1s  50.57 fps  eta 29s
+  100/1501  2s  50.48 fps  eta 28s
+  150/1501  3s  50.30 fps  eta 27s
+  200/1501  4s  50.05 fps  eta 26s
+  250/1501  5s  50.00 fps  eta 25s
+  300/1501  6s  49.93 fps  eta 24s
+  350/1501  7s  49.53 fps  eta 23s
+  400/1501  8s  49.29 fps  eta 22s
+  450/1501  9s  49.28 fps  eta 21s
+  500/1501  10s  49.25 fps  eta 20s
+  550/1501  11s  49.04 fps  eta 19s
+  600/1501  12s  48.92 fps  eta 18s
+  650/1501  13s  48.87 fps  eta 17s
+  700/1501  14s  48.83 fps  eta 16s
+  750/1501  15s  48.75 fps  eta 15s
+  800/1501  16s  48.64 fps  eta 14s
+  850/1501  18s  48.46 fps  eta 13s
+  900/1501  19s  48.24 fps  eta 12s
+  950/1501  20s  48.09 fps  eta 11s
+  1000/1501  21s  47.91 fps  eta 10s
+  1050/1501  22s  47.79 fps  eta 9s
+  1100/1501  23s  47.64 fps  eta 8s
+  1150/1501  24s  47.51 fps  eta 7s
+  1200/1501  25s  47.36 fps  eta 6s
+  1250/1501  26s  47.28 fps  eta 5s
+  1300/1501  28s  47.12 fps  eta 4s
+  1350/1501  29s  47.09 fps  eta 3s
+  1400/1501  30s  47.06 fps  eta 2s
+  1450/1501  31s  46.96 fps  eta 1s
+  1500/1501  32s  46.92 fps  eta 0s
+{"arm": "cv_vit", "seq": "person4_1", "frames": 1501, "w": 1280, "h": 720, "fps_stream": null, "stream_frames": 1501, "init_ms": 17.968896310776472, "warmup_frames": 5, "ms_p50": 11.97338616475463, "ms_p95": 12.664936715736985, "ms_p99": 13.02340348251164, "ms_max": 13.328596018254757, "fps": 83.5185624383888, "decode_ms_p50": 9.095315355807543, "lost_frames": 0, "conf_frames": 0, "rss_peak_mb": 73.00390625, "gpu_peak_mb": 0.0}
+  35.3s wall, temps NoneC
+DONE
