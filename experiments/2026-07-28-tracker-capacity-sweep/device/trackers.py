@@ -797,6 +797,70 @@ class AsymArm:
         return [int(x), int(y), int(x + w), int(y + h)], None
 
 
+def clamp_scale(wh, s0: float, lo: float, hi: float) -> float:
+    """Factor that pulls a box's side back into `[lo, hi]` times its frame-0 side. 1.0 inside.
+
+    Aspect-preserving by construction -- one factor on both axes -- because the band is about how
+    much of the frame the box claims, and nothing here has evidence about which axis was wrong.
+    """
+    s = math.sqrt(max(wh[0], 1.0) * max(wh[1], 1.0)) / s0
+    return min(max(s, lo), hi) / s
+
+
+class AsymClampArm(AsymArm):
+    """`AsymArm` with the box side bounded to `[lo, hi]` times its frame-0 side.
+
+    Nota 10 measured this failure in ONE direction on SAM2: the window is sized by the box the arm
+    itself produced, so a shrinking box shrinks the window, which removes context, which shrinks the
+    box. `car9` went 647 px to 52 px and spent its last 1000 frames on a gantry sign. `sam2_f5_floor`
+    bounded the window from below and recovered 4.1 of the 7.1 AUC points that cost.
+
+    AsymTrack has the identical loop -- `step` records the window from `self.t.state`, factor 4.0,
+    no bound -- and CARLA showed the OTHER direction, which nothing here had looked for: on a
+    near-nadir city frame the box reached 265x225 px where a car is 45x55, so the window went to
+    ~977 px resampled into a 384 input, putting any real car at 18 px of model input. Terminal for
+    the same reason a 52 px window is.
+
+    Two differences from `sam2_f5_floor`, both deliberate. It bounds the BOX and not the window,
+    because AsymTrack computes its own window inside `track()` and the box is the thing that
+    actually came apart; writing the clamped box back into `self.t.state` bounds both. And it bounds
+    from ABOVE as well, because the measured failure is growth.
+
+    A band and not a fixed size: a target that genuinely recedes or approaches has to be allowed to
+    change, and 2x either way is roughly the range a copter holding station sees. That is a guess,
+    not a measurement -- `lo`/`hi` are constructor arguments so a sweep can price them.
+
+    NOT a change to `asym_b`. That arm is the control of a sealed pre-registration and clamping it
+    would silently redefine what the sealed run measures.
+    """
+
+    def __init__(self, cfg_name: str = "base", lo: float = 0.5, hi: float = 2.0, **kw):
+        super().__init__(cfg_name, **kw)
+        self.lo, self.hi = lo, hi
+        self._s0 = None
+
+    def init(self, frame, box):
+        out = super().init(frame, box)
+        x1, y1, x2, y2 = box
+        self._s0 = math.sqrt(max(x2 - x1, 1.0) * max(y2 - y1, 1.0))
+        return out
+
+    def step(self, frame):
+        box, cont = super().step(frame)
+        # After the parent, never before: `super().step` opens by recording the window from
+        # `self.t.state`, so clamping here is what the NEXT frame's window is built from. `conf` and
+        # `conf_cos` stay measured on the raw prediction, which is what they are surrogates for.
+        if box is None:
+            return box, cont
+        x, y, w, h = self.t.state
+        k = clamp_scale((w, h), self._s0, self.lo, self.hi)
+        if k == 1.0:
+            return box, cont
+        cx, cy, w, h = x + w / 2, y + h / 2, w * k, h * k
+        self.t.state = [cx - w / 2, cy - h / 2, w, h]
+        return [int(cx - w / 2), int(cy - h / 2), int(cx + w / 2), int(cy + h / 2)], cont
+
+
 class AsymLtArm:
     """AsymTrack plus the long-term wrapper neither tracker in this sweep has.
 
@@ -1009,6 +1073,13 @@ for _v in ("tiny", "small"):
         venv_python="/home/jfdg/tracker-sweep/.venv-asym/bin/python")(
         lambda v=_v: AsymArm(v)
     )
+# Same model, same cost, one bound: the box side stays within [0.5x, 2x] of its frame-0 value.
+# A SEPARATE arm and not a flag on `asym_b`, because `asym_b` is the control of a sealed
+# pre-registration. The band is a guess; `AsymClampArm` takes lo/hi so it can be swept.
+arm("asym_clamp", family="asymtrack", ckpt="base", search_factor=4.0, image_size=None,
+    heur="clamp", venv_python="/home/jfdg/tracker-sweep/.venv-asym/bin/python")(
+    lambda: AsymClampArm("base", lo=0.5, hi=2.0)
+)
 
 # Thresholds are the literal output of `analysis/presence.py raw/asym-conf --thresholds`, fitted on
 # the 17 even-indexed gap sequences and evaluated on the 16 odd-indexed ones. They are not tuned
@@ -1224,6 +1295,44 @@ def _check_cv() -> None:
         # 40 px of drift over 10 frames: an arm that answers the frame-0 box forever also "works"
         assert box is not None and abs(box[0] - (60 + 40)) < 12, (name, box)
     print("cv arms ok (tracked the synthetic drift)")
+def _check_clamp() -> None:
+    """`AsymClampArm`'s band, on the two runaways it exists to stop, with no network.
+
+    The CARLA case is the second one: a box that reaches 265x225 from a 45x55 designation is 5.3x,
+    and 2x is the most it may claim. The first is nota 10's collapse in the direction SAM2 measured.
+    """
+    s0 = math.sqrt(45 * 55)
+    assert clamp_scale((45, 55), s0, 0.5, 2.0) == 1.0                  # frame 0 is never clamped
+    assert clamp_scale((60, 70), s0, 0.5, 2.0) == 1.0                  # normal breathing, untouched
+    k = clamp_scale((265, 225), s0, 0.5, 2.0)                          # the CARLA explosion
+    assert math.isclose(math.sqrt(265 * k * 225 * k) / s0, 2.0), k
+    k = clamp_scale((10, 12), s0, 0.5, 2.0)                            # nota 10's collapse
+    assert math.isclose(math.sqrt(10 * k * 12 * k) / s0, 0.5), k
+
+    # The real `AsymClampArm.step` under a replaced model, so what is exercised is the write-back
+    # into `self.t.state` -- reporting a clamped box while leaving the state to grow would pass a
+    # box-only assertion and still ratchet the window to nothing.
+    import types
+
+    def grow(self, frame):
+        w, h = self.t.state[2] * 1.5, self.t.state[3] * 1.5            # +50% a frame, unbounded
+        self.t.state = [self.t.state[0], self.t.state[1], w, h]
+        x, y = self.t.state[0], self.t.state[1]
+        return [x, y, x + w, y + h], None
+
+    a = AsymClampArm("base")
+    a.t = types.SimpleNamespace(state=[100, 100, 45, 55])
+    a._s0 = s0
+    real, AsymArm.step = AsymArm.step, grow
+    try:
+        for _ in range(12):                                            # 1.5**12 = 130x unclamped
+            a.step(None)
+    finally:
+        AsymArm.step = real
+    side = math.sqrt(a.t.state[2] * a.t.state[3]) / s0
+    assert math.isclose(side, 2.0), side
+    assert math.isclose(a.t.state[2] / a.t.state[3], 45 / 55), a.t.state
+    print("asym box clamp ok")
 
 
 def _check_lt() -> None:
@@ -1349,6 +1458,7 @@ def _check() -> None:
     _check_lt()
     _check_dam_lt()
     _check_cv()
+    _check_clamp()
 
     class Scripted:  # boxes in CROP coords, None = lost; drives the recovery heuristics
         def __init__(self, script): self.script = list(script)
