@@ -30,9 +30,14 @@ H: Final[int] = 720
 FOV: Final[int] = 90
 FRAME_TIMEOUT: Final[float] = 10.0         # seconds to wait for a frame; longer than that is a dead sensor
 CHASE: Final[tuple[float, float, float]] = (-6.0, 3.0, -15.0)   # metres behind the car, metres up, degrees of pitch
+HOOD: Final[tuple[float, float]] = (1.6, 1.4)            # metres forward of the car's centre, metres up -- driver's eyeline
 ORBIT: Final[tuple[float, float]] = (10.0, 6.0)          # world-fixed camera: metres back along each axis, metres up
 ORBIT_AIM: Final[float] = 1.0              # aim this far above the spawn point -- roof height, not tarmac
+TOP_ALT: Final[float] = 30.0               # world-fixed top-down camera, metres above the spawn point
 SPECTATOR_ALT: Final[float] = 25.0         # server-side spectator height above the car, metres
+
+# --- motion ---------------------------------------------------------------
+CRUISE: Final[tuple[float, float]] = (0.4, 0.0)   # open-loop throttle, steer: enough to move, slow enough to watch
 
 # --- window ---------------------------------------------------------------
 QUIT_KEYS: Final[tuple[int, int]] = (ord("q"), 27)   # q, esc

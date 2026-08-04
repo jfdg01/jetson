@@ -45,9 +45,16 @@ def sync_world(town: str = TOWN, hz: int = HZ, host: str = HOST,
     settings.synchronous_mode = True
     settings.fixed_delta_seconds = 1.0 / hz
     world.apply_settings(settings)
+
+    # The traffic manager plans on its own clock unless told otherwise, so in
+    # sync mode it plans against ticks that have not happened and autopilot
+    # cars stutter or stop dead. Costs one call whether or not a scene drives.
+    traffic = client.get_trafficmanager()
+    traffic.set_synchronous_mode(True)  # pyright: ignore[reportUnknownMemberType]  # stub has no return type
     try:
         yield world
     finally:
+        traffic.set_synchronous_mode(False)  # pyright: ignore[reportUnknownMemberType]  # stub has no return type
         world.apply_settings(original)      # never leave the world in sync mode
 
 

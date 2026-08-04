@@ -12,16 +12,21 @@ Nothing here is an experiment: no RESULTS/QUESTIONS/DECISIONS rows, no `experime
 
 ### 2. Layout
 
-A scene is a top-level file in `scenes/`; everything a scene is built from is in the `src/` package below it. A scene is written, run, looked at and often thrown away -- `src/` is what the next one starts from, so something moves down there once a second scene wants it, not before.
+Three things, split by what changes: the scenes, the parts they are built from, and the one script that runs them.
 
     scenes/
-      basic.py        a scene: one per file, top level
-      src/            constants.py, world.py, view.py -- the shared parts
+      run.py          the only entry point -- `run.py <name>`, `--frame` for no window
+      library/        one file per scene, each declaring a module-level SCENE
+      src/            the parts: scene.py, cameras.py, motion.py, world.py, view.py, constants.py
       runs/           frame dumps, gitignored
       mypy.ini        the check that gates a commit
       pyrightconfig.json   the one the editor reads, same rules
 
-`src/` is a real package and scenes import it as one (`from src import view`). Python puts the script's directory first on the path, so that resolves with no `sys.path` handling anywhere, and both checkers are rooted here to match.
+A scene file is a `Scene(...)` and nothing else: which map, which car, seen from where, doing what. No `__main__`, no imports of the runner -- `run.py` lists `library/` to find scenes, so saving a file registers it.
+
+New scene: a file in `library/`. New *kind* of scene -- a camera placement, a behaviour -- a preset in `src.cameras` or `src.motion`, which every later scene then gets by name. Something moves from a scene into `src/` when a second scene wants it, not in anticipation of one.
+
+Both packages are real packages, imported as such (`from src import view`). Python puts `run.py`'s directory first on the path, so that resolves with no `sys.path` handling anywhere, and both checkers are rooted here to match.
 
 `constants.RUNS` resolves from `__file__`, one level up out of `src/`, so output stays in `scenes/runs/` however the code is rearranged.
 
@@ -52,4 +57,4 @@ Server is at `~/carla/CARLA_0.9.16/` (outside the repo, launched in its own shel
 Always `-RenderOffScreen`: windowed dies with `VK_ERROR_DEVICE_LOST` on this box.
 
     (cd ~/carla/CARLA_0.9.16 && ./CarlaUE4.sh -RenderOffScreen -quality-level=Epic -carla-rpc-port=2000)
-    cd ~/jetson-sim && uv run --python .venv-ft/bin/python scenes/basic.py
+    cd ~/jetson-sim && uv run --python .venv-ft/bin/python scenes/run.py basic

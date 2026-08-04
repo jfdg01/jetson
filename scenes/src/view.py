@@ -111,13 +111,24 @@ class Rig:
 
 
 def live(world: carla.World, rig: Rig, title: str = "scene",
+         step: Callable[[], dict[str, carla.Image]] | None = None,
          on_key: Callable[[int], None] | None = None) -> None:
-    """Tick the world and show one camera at a time until q or esc.
+    """Advance the scene and show one camera at a time until q or esc.
 
     In synchronous mode the picture only moves while we tick, so the window loop
-    *is* the simulation loop. Space cycles cameras; anything else goes to
-    `on_key` if a scene wants keys of its own.
+    *is* the simulation loop -- which means whatever else has to happen per tick
+    has to happen in here. `step` is that: one call advances the world by one
+    tick and hands back a frame from each camera. Without one this ticks and
+    pulls frames directly, which is a scene with nothing driving it.
+
+    Space cycles cameras; anything else goes to `on_key` if a scene wants keys
+    of its own.
     """
+    def tick_and_pull() -> dict[str, carla.Image]:
+        world.tick()
+        return rig.step()
+
+    advance = step or tick_and_pull
     # GUI_NORMAL drops the opencv toolbar -- its buttons carry no readable labels
     # on this GTK build anyway, and none of them do anything we want here
     cv2.namedWindow(title, cv2.WINDOW_AUTOSIZE | cv2.WINDOW_GUI_NORMAL)
@@ -132,8 +143,7 @@ def live(world: carla.World, rig: Rig, title: str = "scene",
                 shown = (shown + 1) % len(names)
             elif key != -1 and on_key:
                 on_key(key)
-            world.tick()
-            shots = rig.step()
+            shots = advance()
             cv2.setWindowTitle(title, f"{title} -- {names[shown]}")
             cv2.imshow(title, bgr(shots[names[shown]]))
     finally:
