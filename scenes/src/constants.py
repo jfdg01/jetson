@@ -6,6 +6,7 @@ want to change: a rate, a size, a distance, a key. What does not belong here is
 a value the code would break on if it changed, which is not a knob, it is a fact
 of the implementation and belongs next to the code that depends on it.
 """
+import logging
 import pathlib
 from typing import Final
 
@@ -45,6 +46,12 @@ CRUISE: Final[tuple[float, float]] = (0.4, 0.0)   # open-loop throttle, steer: e
 RATE_WINDOW: Final[int] = 30       # frames the wall-clock rate in the title is averaged over
 QUIT_KEYS: Final[tuple[int, int]] = (ord("q"), 27)   # q, esc
 SWAP_KEY: Final[int] = ord(" ")          # space bar
+
+# --- logging --------------------------------------------------------------
+# The console says what someone watching wants; the file also takes the
+# per-tick detail, which is noise live and the whole point afterwards.
+LOG_FILE_LEVEL: Final[int] = logging.DEBUG
+LOG_STAMP: Final[str] = "%Y-%m-%dT%H%M%S"   # one log file per run, named for when it started
 
 # --- paths ----------------------------------------------------------------
 # One level up from this file -- the code is in src/, the output is not -- and

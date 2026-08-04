@@ -15,6 +15,7 @@ import carla
 
 from src.constants import (HOST, HZ, MAP_POLL, MAP_TIMEOUT, PORT, SPAWN_INDEX,
                            SPECTATOR_ALT, TIMEOUT, TOWN, VEHICLE)
+from src.log import log
 
 
 def pick_map(client: carla.Client, want: str = TOWN) -> str:
@@ -47,7 +48,9 @@ def load_map(client: carla.Client, path: str, timeout: float = MAP_TIMEOUT) -> c
         world = client.get_world()
         loaded = world.get_map().name
         if loaded.rsplit("/", 1)[-1] == want:
+            log.debug("server on %s", loaded)
             return world
+        log.debug("server still on %s, waiting for %s", loaded, want)
         if time.monotonic() > deadline:
             raise SystemExit(f"server still on {loaded!r} {timeout:.0f}s after loading {path!r}")
         time.sleep(MAP_POLL)
@@ -88,7 +91,7 @@ def sync_world(town: str = TOWN, hz: int = HZ, host: str = HOST,
         traffic = client.get_trafficmanager()
         traffic.set_synchronous_mode(True)  # pyright: ignore[reportUnknownMemberType]  # stub has no return type
     except RuntimeError as exc:
-        print(f"no traffic manager ({exc}); autopilot will not work in this process", flush=True)
+        log.warning("no traffic manager (%s); autopilot will not work in this process", exc)
 
     try:
         yield world

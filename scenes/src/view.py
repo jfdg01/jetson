@@ -22,6 +22,7 @@ import numpy as np
 import numpy.typing as npt
 
 from src.constants import FOV, FRAME_TIMEOUT, H, HZ, QUIT_KEYS, RATE_WINDOW, SWAP_KEY, W
+from src.log import log
 
 FLAT = 0.99         # a frame this much one colour is a dead render, not a scene
 STRIDE = 97         # sample every Nth pixel for that check -- prime, so no row alignment
@@ -80,6 +81,8 @@ class Rig:
         cam.listen(cast(Callable[[carla.SensorData], None], frames.put))
         self.cameras[name] = cam
         self.queues[name] = frames
+        log.debug("camera %r at %s, %s", name, transform,
+                  f"on actor {attach_to.id}" if attach_to else "world-fixed")
         return cam
 
     def step(self, timeout: float = FRAME_TIMEOUT) -> dict[str, carla.Image]:
@@ -113,6 +116,7 @@ class Rig:
         out_dir.mkdir(parents=True, exist_ok=True)
         png = out_dir / f"{next(iter(shots.values())).frame:06d}.png"
         cv2.imwrite(str(png), np.hstack([bgr(i) for i in shots.values()]))
+        log.debug("saved %s: %s", png.name, ", ".join(shots))
         for name, image in shots.items():
             px = collections.Counter(memoryview(image.raw_data).cast("I")[::STRIDE])  # BGRA words
             assert px.most_common(1)[0][1] < FLAT * sum(px.values()), \
@@ -159,16 +163,19 @@ def live(world: carla.World, rig: Rig, title: str = "scene",
     # measured over a window rather than per frame: a per-frame number swings
     # too fast to read, and the first frames are slower than the steady state
     clock = collections.deque[float](maxlen=RATE_WINDOW)
+    drawn = 0
     try:
         while True:
             key = cv2.waitKey(1)
             if key in QUIT_KEYS:
+                log.info("quit key")
                 break
             # The window manager's X destroys the window without telling the
             # loop: waitKey keeps returning -1, and the next call against the
             # dead window aborts the run mid-teardown with "NULL guiReceiver".
             # Asking whether it is still there is the only notification there is
             if cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) < 1:
+                log.info("window closed")
                 break
             if key == SWAP_KEY:
                 shown = (shown + 1) % len(names)
@@ -178,6 +185,12 @@ def live(world: carla.World, rig: Rig, title: str = "scene",
             clock.append(time.perf_counter())
             elapsed = clock[-1] - clock[0]
             wall = (len(clock) - 1) / elapsed if elapsed > 0 else 0.0
+            # once per window, not per frame: the file wants the shape of the
+            # run, not one line per tick at thirty a second
+            if len(clock) == clock.maxlen and len(clock) > 1 and not drawn % RATE_WINDOW:
+                log.debug("tick %d, %.1f fps wall against %d fps sim",
+                          world.get_snapshot().frame, wall, HZ)
+            drawn += 1
             cv2.setWindowTitle(
                 title,
                 f"{title} -- {names[shown]}  |  tick {world.get_snapshot().frame}"

@@ -30,7 +30,13 @@ Both packages are real packages, imported as such (`from src import view`). Pyth
 
 `constants.RUNS` resolves from `__file__`, one level up out of `src/`, so output stays in `scenes/runs/` however the code is rearranged.
 
-### 3. Static type
+### 3. Logging
+
+`from src.log import log`, never `print`. Console gets what a person watching wants (INFO); the file gets everything (DEBUG), lands in `runs/<scene>/<timestamp>.log`, one per run, and is written whether or not anyone is watching. `--verbose` only changes what the console shows -- the file already has it.
+
+A log line is not evidence about pixels. "112 frames written" is compatible with 112 black frames, so the flat-colour assert in `view.save` and opening the PNG both still apply, exactly as in the repo's rule below.
+
+### 4. Static type
 
 Static type everything, unless static typing something would be detrimental, in that case, mention it to the user
 

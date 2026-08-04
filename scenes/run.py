@@ -17,9 +17,14 @@ wherever this is invoked.
     scenes/run.py                 # no name: lists what there is
     scenes/run.py patrol
     scenes/run.py patrol --frame  # save one frame and exit, no window
+    scenes/run.py patrol --verbose
+
+Every run writes a log beside its frames, under `runs/<scene>/`, whether or not
+anything is watching the console.
 """
 import argparse
 import importlib
+import logging
 import pkgutil
 from typing import cast
 
@@ -50,10 +55,13 @@ def main() -> None:
     parser.add_argument("scene", nargs="?", choices=names, help="which scene to run")
     parser.add_argument("--frame", action="store_true",
                         help="save one frame and exit -- no window, no display needed")
+    parser.add_argument("--verbose", action="store_true",
+                        help="put the per-tick detail on the console too; the log file always has it")
     args = parser.parse_args()
     if args.scene is None:
         parser.error(f"pick one of: {', '.join(names)}")
-    run(load(cast(str, args.scene)), show=not args.frame)
+    run(load(cast(str, args.scene)), show=not args.frame,
+        console=logging.DEBUG if args.verbose else logging.INFO)
 
 
 if __name__ == "__main__":

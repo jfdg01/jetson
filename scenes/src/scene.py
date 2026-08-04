@@ -10,6 +10,7 @@ Adding a scene is writing a `Scene` and calling `run`. Adding a *kind* of scene
 `motion`, which every later scene then gets for free.
 """
 import itertools
+import logging
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
@@ -17,6 +18,7 @@ import carla
 
 from src import view
 from src.cameras import Cam, chase, orbit
+from src.log import log, setup
 from src.constants import DRIFT_TOL, HZ, RUNS, SETTLE, SPAWN_INDEX, TOWN, VEHICLE
 from src.motion import Motion, parked
 from src.world import overhead, spawn_vehicle, sync_world
@@ -42,7 +44,7 @@ class Scene:
     settle: float = SETTLE
 
 
-def run(scene: Scene, show: bool = True) -> None:
+def run(scene: Scene, show: bool = True, console: int = logging.INFO) -> None:
     """Build the scene, run it forward, save a frame, then show it live.
 
     The frame is saved from the end of the settle run rather than the start:
@@ -51,15 +53,29 @@ def run(scene: Scene, show: bool = True) -> None:
 
     `show=False` stops after that frame. The window needs a display and blocks
     until a key; a check that only wants to know what the cameras saw does not.
+
+    The log file lands beside the frames under `runs/<scene>/` at full detail
+    regardless of `console`, which only decides how much of it you have to read
+    while it happens.
     """
+    out = RUNS / scene.name
+    setup(out, console)
+    log.info("scene %s: %s in %s", scene.name, scene.vehicle, scene.town)
+    log.debug("%s", scene)
+
     with sync_world(scene.town) as world:
-        print("map:", world.get_map().name, flush=True)
+        log.info("map %s", world.get_map().name)
         car, spawn = spawn_vehicle(world, scene.vehicle, scene.spawn_index,
                                    physics=scene.physics)
+        log.info("spawned %s at index %d: %.1f %.1f %.1f, physics %s", scene.vehicle,
+                 scene.spawn_index, spawn.location.x, spawn.location.y, spawn.location.z,
+                 "on" if scene.physics else "off")
         rig = view.Rig(world)
         for cam in scene.cameras:
             # the spawn transform, not car.get_transform(): see spawn_vehicle
             rig.add(cam.name, cam.place(spawn), attach_to=car if cam.attach else None)
+        log.info("cameras: %s", ", ".join(
+            f"{cam.name} ({'on the car' if cam.attach else 'world-fixed'})" for cam in scene.cameras))
         overhead(world, spawn.location)
 
         # one counter for the whole run, so motion does not restart at the
@@ -73,11 +89,12 @@ def run(scene: Scene, show: bool = True) -> None:
 
         try:
             shots = settle(world, car, step, scene)
-            print("frame:", rig.save(shots, RUNS / scene.name), flush=True)
+            log.info("frame %s", rig.save(shots, out))
             if show:
-                print("live view up. space swaps camera, q or esc tears down.", flush=True)
+                log.info("live view up. space swaps camera, q or esc tears down.")
                 view.live(world, rig, title=scene.name, step=step)
         finally:
+            log.info("tearing down at tick %d", world.get_snapshot().frame)
             rig.close()
             # hand the car back before destroying it: the traffic manager keeps
             # its own reference, and pulling the actor out from under it aborts
@@ -104,7 +121,8 @@ def settle(world: carla.World, car: carla.Vehicle,
     for _ in range(int(HZ * scene.settle)):
         shots = step()
     moved = car.get_location().distance(start)
-    print(f"tick={world.get_snapshot().frame}  drift={moved:.3f} m", flush=True)
+    log.info("settled %.1f s: tick %d, moved %.3f m", scene.settle,
+             world.get_snapshot().frame, moved)
     if not scene.physics:
         assert moved < DRIFT_TOL, f"parked car moved {moved:.3f} m -- physics still on?"
     return shots
