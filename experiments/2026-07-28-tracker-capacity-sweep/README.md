@@ -128,7 +128,7 @@ El detalle completo de cada tanda vive en `notes/`. Aquí queda el resumen y el 
 de cada tabla, las verificaciones visuales y los tropiezos están en el fichero enlazado. Cada fichero
 abre con su fecha, su rango horario y su coste de dispositivo.
 
-**Coste total del barrido: ~66.3 h de dispositivo** sobre la Jetson a 15 W, 2818 corridas (la nota
+**Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (la nota
 18 no añade ninguna: es reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
@@ -495,3 +495,22 @@ a los glifos del OSD con `conf` plana. **Fallo de proceso anotado:** la prosa de
 > **§8 corregida antes de usarse.** El +0.101 de `min(z,z)` es diferencia de medianas; pareado da
 > +0.055 contra `conf` y **−0.005 contra el coseno**, o sea que el AND no rompe el techo.
 > Ver `notes/PREREG-presence-out-of-domain.md` §1bis.
+
+> **G2 no generaliza.** Donde esta nota dice que la ventana manda sobre el pico (0.229 de brecha),
+> hay que leer que eso es de UAV123: sobre TLP la misma arista da −0.029 y no separa de cero.
+> Ver `notes/31-el-coseno-cruza-el-dominio-el-pico-no.md` §5.
+
+### 31. El coseno cruza el dominio, el pico no — [`notes/31-el-coseno-cruza-el-dominio-el-pico-no.md`](notes/31-el-coseno-cruza-el-dominio-el-pico-no.md) · 2.96 h
+
+Primera salida del barrido fuera de UAV123: 27 secuencias de TLP recortadas a 6000 fotogramas,
+`asym_b` contra `asym_s`, con el pre-registro sellado antes de tocar el dispositivo. **El hallazgo
+de la ventana de la nota 30 no replica**: −0.255 de brecha en `presence_auc` sobre UAV123 contra
+−0.029 aquí (12/27, p Holm 0.65). La estabilidad del coseno sí cruza (+0.011). La conjunción
+`min(z,z)` gana en magnitud (+0.104 de mediana pareada, p Holm 3.4e-03) pero **falla el veredicto
+pre-registrado por una secuencia** (18/27 contra el umbral de 19) — se anota como fallo de proceso,
+no se rebaja el umbral. Descriptivo y sin p: el coseno sube fuera de dominio (0.781 / 0.844 contra
+0.714 / 0.727) y **la puerta desplegada deja el 70% de los fotogramas de TLP en UNSURE**, o sea que
+no se hereda, se recalibra. **Con verificación visual** (`ISS` y `Elephants`, los dos brazos): sobre
+los mismos píxeles y con cajas casi idénticas, `conf` vale 0.318 en un brazo y 0.771 en el otro
+mientras `cos` coincide. Dos desviaciones del pre-registro, ambas anteriores a correr: `Violinist`
+fuera por GT desalineado (n = 27, sin parchear `data.py`) y umbrales absolutos sin reescalar.

@@ -235,7 +235,14 @@ commit.
 
 | hipótesis | estadístico | umbral | p Holm | veredicto |
 | --- | ---: | --- | ---: | --- |
-| O1 | | >= +0.05 y >= 19/28 | | |
-| O2 | | banda [0.65, 0.79] | | |
-| O3 `presence_auc` | | <= −0.10 y >= 20/28 | | |
-| O3 `cos_auc` | | dentro de ±0.05 | | |
+| O1 | +0.104, 18/27 | >= +0.05 y >= 19/28 | 3.4e-03 | intermedio (falla la cuenta por una) |
+| O2 | 0.781 / 0.844 | banda [0.65, 0.79] | — | techo confirmado en `asym_b`, superado en `asym_s` |
+| O3 `presence_auc` | −0.029, 12/27 | <= −0.10 y >= 20/28 | 6.5e-01 | NO replica |
+| O3 `cos_auc` | +0.011 | dentro de ±0.05 | 6.5e-01 | estable |
+
+Corrido como `tlp-presence27` (n = 27, no 28). Lectura completa en
+[`31-el-coseno-cruza-el-dominio-el-pico-no.md`](31-el-coseno-cruza-el-dominio-el-pico-no.md).
+
+**Fallo de proceso, anotado y no resuelto a posteriori:** esta tabla dice `>= +0.05` y
+`analysis/presence_ood.py` dice `m >= 0.03`. No cambia el veredicto — +0.104 pasa los dos — pero es
+la tercera vez en el barrido que la prosa del pre-registro y el código no coinciden.
