@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 37 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 38 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -613,4 +613,21 @@ el balón está en otro sitio — el veto detecta una deriva real y la métrica 
 la métrica de presencia con la que se han puntuado las notas 31 a 37 es ciega a "sigo al objeto
 equivocado con el objetivo a la vista". Siguiente tanda propuesta: cambiar el marcador a IoU contra
 la verdad fundamental. Octavo fallo de proceso del barrido anotado en el §2 (la prosa llamaba a R0
-"banda desplegada" y "referencia de la nota 33", que no son la misma banda).
+"banda desplegada" y "referencia de la nota 33", que no son la misma banda). **La nota 38 corrige la
+frase "ciega a la mitad del fallo" del §7: el sesgo medido es del 25% en TLP y del 10% en UAV123.**
+
+### 38. El marcador aguanta mejor de lo que dije, y `conf` sigue siendo ciega a la identidad — [`notes/38-el-marcador-aguanta-mejor-de-lo-que-dije-y-conf-sigue-siendo-ciega.md`](notes/38-el-marcador-aguanta-mejor-de-lo-que-dije-y-conf-sigue-siendo-ciega.md) · 0 h
+
+Primera tanda del arco que **audita el marcador** en vez de proponer otra regla: IoU de la caja contra
+la verdad fundamental sobre los fotogramas que hoy cuentan como acierto. El §7 de la nota 37 exageró —
+fuera de objetivo (`iou_gt` < 0.5) están el **25.0%** de los 27594 aciertos de TLP y el **10.5%** de
+los 3627 de UAV123, no la mitad; `iou_gt` mediano 0.781 y 0.799. **Z1 sale "intermedio"** (18/27
+secuencias por encima de la mitad, contra un requisito de 19; p Holm 0.24), así que el marcador tiene
+un sesgo acotado a su favor, no un agujero. El resultado firme es **Z2: `conf` es ciega a la
+identidad**, `auc_id` mediano 0.549 sobre n = 27, indistinguible del azar — ningún umbral sobre esa
+señal podía haber atacado la deriva, lo que cierra el arco 31-37 de la puerta. Las dos celdas con
+n = 27, las primeras desde la nota 33 por encima del mínimo de 25. La verificación visual matiza el
+25%: en `Sam` f2178 la caja está sobre la persona correcta y falla de **extensión** (cuerpo entero
+contra anotación de torso), no de identidad, y las dos clases no se han separado. Noveno fallo de
+proceso anotado en el §1. Única vía viva: apariencia contra la última caja presente, que sí cuesta
+píxeles.

@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T08:27Z (Madrid), antes de escribir `analysis/on_target.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. Resultados en el §9.
 **Coste de dispositivo:** **cero**. Reanálisis de JSON ya commiteados.
 
 ## 1. Por qué existe
@@ -123,9 +123,18 @@ la nota lo dice. Si no se puede producir, la nota dirá "no se pudo verificar, s
    `tau_hi_sweep.py`, `absent_high.py`, `false_present.py` ni `jump_veto.py`.
 6. Los ledgers del proyecto y `proof/` no se tocan.
 
-## 9. Resultados (TBD)
+## 9. Resultados
 
 | id | pregunta | conjunto | n | resultado | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- | --- |
-| Z1 | ¿`en_objetivo_hoy` > 0.5? | TLP | | | | |
-| Z2 | `auc_id` − 0.5 | TLP | | | | |
+| Z1 | ¿`en_objetivo_hoy` > 0.5? | TLP | 27 | 18/27, mediana 0.756 | 2.4e-01 | intermedio |
+| Z2 | `auc_id` − 0.5 | TLP | 27 | 16/27, mediana +0.049 | 3.4e-01 | `conf` es ciega a la identidad |
+
+Las dos celdas con n = 27, por encima del mínimo de 25. Agregado y descriptivo: de los 27594
+fotogramas ACIERTO-HOY de TLP el **75.0%** está en objetivo (`iou_gt` mediano 0.781), y de los 3627 de
+UAV123 el **89.5%** (0.799). Ninguna secuencia se quedó fuera por los mínimos de 5. Las dos
+verificaciones visuales del §7 se hicieron; la primera matiza el 25%. La interpretación del §7 de la
+nota 37 queda corregida en el §2 de la nota. Novena discrepancia prosa-código, anotada allí: el cuarto
+autocomprobante del §6 (`decidido` 0.312) no es aplicable a este código y no se implementó. Lectura
+completa en
+[`38-el-marcador-aguanta-mejor-de-lo-que-dije-y-conf-sigue-siendo-ciega.md`](38-el-marcador-aguanta-mejor-de-lo-que-dije-y-conf-sigue-siendo-ciega.md).
