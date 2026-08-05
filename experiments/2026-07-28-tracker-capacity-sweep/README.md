@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 49 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 50 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -804,3 +804,19 @@ era señal — la banda global cobraba también la diferencia **entre** secuenci
 de cada una. Matiza el §8 de la nota 48 sin contradecir su tabla. Tres de cuatro estimaciones
 falladas. Lo desplegable sigue igual tras cuatro tandas: puerta sobre `z(conf_cos)` con banda global.
 Sin verificación visual de esta tanda.
+
+### 50. En vuelo no hay etiquetas, y la ventana previa casi no tiene ausencias — [`notes/50-en-vuelo-no-hay-etiquetas-y-la-ventana-previa-casi-no-tiene-ausencias.md`](notes/50-en-vuelo-no-hay-etiquetas-y-la-ventana-previa-casi-no-tiene-ausencias.md) · 0.00 h
+
+La otra mitad del "umbral relativo" que la nota 49 dejó abierta: no recentrar el canal, sino **fijar
+la banda entera por secuencia**. Con la restricción que manda sobre el diseño y que el arco no había
+escrito nunca — **en vuelo no hay etiquetas**, así que la banda sólo puede salir de percentiles de la
+ventana previa sin clases (10 y 90 sobre los 100 primeros fotogramas contestados). **Pierden las
+dos: W1 −0.079 (q 6.6e-04) y W2 −0.088 (q 1.3e-02).** El mecanismo es el contrario al de las notas 47
+y 49: aquí la regla **decide de más** (0.780 contra 0.335) y acierta como una moneda, porque el
+`tau_lo` mediano por secuencia sale +0.325 contra −1.114 del global — la ventana previa es casi toda
+presente, luego su percentil 10 es el borde bajo de los presentes y no el corte entre clases. De ahí
+el número más transferible del barrido: **sólo 2 de 27 secuencias (`Jet5`, `Sam`) tienen 5 o más
+ausentes entre los 100 primeros**, o sea que en las otras 25 una banda por secuencia **supervisada**
+no sería construible ni con etiquetas. La banda global no gana por ser global, gana por ser lo único
+calibrado sobre ausencias. La familia "otra forma de puerta" cierra con tres negativos y lo
+desplegable sigue igual desde la nota 46. Sin verificación visual de esta tanda.
