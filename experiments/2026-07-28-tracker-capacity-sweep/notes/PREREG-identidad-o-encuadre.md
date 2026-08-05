@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T08:34Z (Madrid), antes de escribir `analysis/miss_kind.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. W1 **fallida** por el autocomprobante del §6. Resultados en el §9.
 **Coste de dispositivo:** **cero**. Reanálisis de JSON ya commiteados.
 
 ## 1. Por qué existe
@@ -128,9 +128,18 @@ puede producir, la nota dirá "no se pudo verificar, sin fotograma".
    `tau_hi_sweep.py`, `absent_high.py`, `false_present.py`, `jump_veto.py` ni `on_target.py`.
 6. Los ledgers del proyecto y `proof/` no se tocan.
 
-## 9. Resultados (TBD)
+## 9. Resultados
 
 | id | pregunta | conjunto | n | resultado | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- | --- |
-| W1 | ¿`identidad` > 0.5? | TLP | | | | |
-| W2 | ¿`en_objetivo_fallo` > 0.5? | TLP | | | | |
+| W1 | ¿`identidad` > 0.5? | TLP | 23 | 16/23, mediana 0.872 — **no se lee** | 1.9e-01 | **sin veredicto: el corte falla su ancla visual** |
+| W2 | ¿`en_objetivo_fallo` > 0.5? | TLP | 27 | 15/27, mediana 0.804 | 7.0e-01 | intermedio |
+
+El autocomprobante aborta con `Sam f2178: iou 0.138 d 0.693 -> IDENTIDAD`, contra la imagen de la nota
+38 §5. Por la regla del §8 el corte no se retoca y W1 se reporta como fallida; n = 23 la dejaba
+descriptiva de todos modos. Agregado: de los 28145 fotogramas presentes que la puerta descarta en TLP
+el **69.7%** tenía la caja en objetivo (UAV123: 2803 y 45.7%). Las dos verificaciones visuales del §7
+se hicieron y la segunda es la que tumba el corte. Décima discrepancia prosa-código anotada en el §2
+de la nota: el §6 no aclara si "la tanda se reporta como fallida" alcanza a W2, que no depende de `d`.
+Lectura completa en
+[`39-el-corte-de-identidad-falla-y-la-puerta-tira-cajas-buenas.md`](39-el-corte-de-identidad-falla-y-la-puerta-tira-cajas-buenas.md).

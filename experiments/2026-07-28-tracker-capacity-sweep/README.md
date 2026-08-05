@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 38 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 39 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -630,4 +630,20 @@ n = 27, las primeras desde la nota 33 por encima del mínimo de 25. La verificac
 25%: en `Sam` f2178 la caja está sobre la persona correcta y falla de **extensión** (cuerpo entero
 contra anotación de torso), no de identidad, y las dos clases no se han separado. Noveno fallo de
 proceso anotado en el §1. Única vía viva: apariencia contra la última caja presente, que sí cuesta
-píxeles.
+píxeles. **La nota 39 mide el otro lado del marcador: el 69.7% de lo que la puerta descarta en TLP
+llevaba la caja en objetivo.**
+
+### 39. El corte de identidad falla su propio ancla, y la puerta tira cajas buenas — [`notes/39-el-corte-de-identidad-falla-y-la-puerta-tira-cajas-buenas.md`](notes/39-el-corte-de-identidad-falla-y-la-puerta-tira-cajas-buenas.md) · 0 h
+
+Ataca los dos agujeros que dejó la nota 38 §7. **W1 se reporta fallida**: el corte pre-registrado
+(centro de la caja a más de 0.5 diagonales de la verdad fundamental = deriva de identidad) clasifica
+`Sam` f2178 como deriva cuando la imagen enseña al seguidor sobre la persona correcta con una caja del
+doble de tamaño (escala mediana 2.24 en esa clase), el autocomprobante aborta y la regla del §8
+prohíbe retocar el corte, así que sus números —16/23, mediana 0.872— **no se leen**. Un criterio que
+sirva tiene que mirar contención, no distancia entre centros, y probarlo aquí sería elegirlo después
+de ver el resultado. **W2 sí**: de los 28145 fotogramas presentes que la puerta descarta en TLP, el
+**69.7%** llevaba la caja sobre el objetivo (UAV123: 45.7%); el veredicto sale "intermedio" porque
+sólo 15 de 27 secuencias pasan de la mitad —distribución bimodal— pese a una mediana de 0.804. La
+verificación visual: `PolarBear2` f4632, caja y verdad fundamental superpuestas con `iou_gt` 0.992 y
+`conf` 0.379, descartado por la puerta. Junto con la nota 38 el marcador del arco se equivoca en las
+dos direcciones. Décimo fallo de proceso anotado en el §2.
