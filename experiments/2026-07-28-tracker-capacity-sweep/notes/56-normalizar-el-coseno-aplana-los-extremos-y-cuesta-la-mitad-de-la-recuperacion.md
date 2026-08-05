@@ -141,3 +141,7 @@ llegaría a CARLA.
 
 **Sin corrección a notas anteriores.** Mide lo que el §8 de la nota 55 dejó propuesto, y lo mide en
 contra.
+
+> **Puntero (nota 57):** la complementariedad que sugiere el §8 se midió con una
+> disyunción y sale en contra. Ver
+> [`57-la-puerta-doble-no-suma-solo-dispara-mas.md`](57-la-puerta-doble-no-suma-solo-dispara-mas.md).

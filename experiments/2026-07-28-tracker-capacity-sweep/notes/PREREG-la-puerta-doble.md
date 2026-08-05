@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T10:35Z (Madrid), antes de escribir `analysis/clamp_or.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. Resultados en el §8.
 **Coste de dispositivo:** **cero**. Reanálisis de los JSON de la nota 51.
 
 ## 1. Por qué existe
@@ -73,9 +73,14 @@ la tabla por secuencia de los tres.
 5. **Son las 10:35 de Madrid y la sesión acaba a las 11:00.** Si no cierra a tiempo, se documenta el
    estado real y no se rellena ninguna tabla con números a medias.
 
-## 8. Resultados (TBD)
+## 8. Resultados
 
 | id | contraste | n | mediana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- |
-| O1 | recuperación `or` − crudo | | | | |
-| O2 | falsa alarma `or` − crudo | | | | |
+| O1 | recuperación `or` − crudo | 10 | **+0.000** | 2.5e-01 | no cambia |
+| O2 | falsa alarma `or` − crudo | 10 | **+0.019** | 3.1e-02 | no cambia |
+
+O2 sale consistente (q 0.031) y pequeño, así que la regla congelada lo deja en "no cambia". La
+predicción de que las mal servidas no bajarían se cumplió (7 de 10 en los tres canales); las de
+magnitud fallaron. **n < 25: descriptiva entera.** Lectura completa en
+[`57-la-puerta-doble-no-suma-solo-dispara-mas.md`](57-la-puerta-doble-no-suma-solo-dispara-mas.md).

@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.6 h de dispositivo** sobre la Jetson a 15 W, 2905 corridas (las
-notas 18, 32 a 50 y 52 a 56 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
+notas 18, 32 a 50 y 52 a 57 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -897,3 +897,15 @@ recuperación suben de 0.03-0.05 a 0.21-0.29— a cambio de hundir la recuperaci
 Mecanismo: la mediana de 30 **persigue** al canal, así que `rel` detecta el instante de romperse y no
 el estado de roto, y la etiqueta marca todos los fotogramas rotos. **Descriptiva entera: n = 10.**
 Cuatro predicciones, cuatro falladas. Sin verificación visual.
+
+### 57. La puerta doble no suma: sólo dispara más — [`notes/57-la-puerta-doble-no-suma-solo-dispara-mas.md`](notes/57-la-puerta-doble-no-suma-solo-dispara-mas.md) · 0.00 h
+
+Último atajo del arco del clamp: disparar si el coseno crudo **o** el normalizado bajan de su umbral,
+los dos elegidos fuera de la secuencia. **O1 +0.000 de recuperación y O2 +0.019 de falsa alarma**
+(q 0.031, pero por debajo del 0.05 que la regla congelada exige para no llamarlo "no cambia"), y las
+mal servidas se quedan en 7 de 10 en los tres canales. La complementariedad que la nota 56 sugería
+**existe y está mal repartida**: `person7_1` sube de 0.082 a 0.303 de recuperación y `uav1_1` de
+0.069 a 0.241, o sea justo donde el crudo ya era inútil, y en las otras ocho `rel` sólo añade falsas
+alarmas. Una disyunción no elige, sólo añade; lo que la tabla pide es un selector por secuencia, que
+un sistema en línea no tiene. **Descriptiva entera: n = 10.** Cierra el arco: cuatro notas, ninguna
+puerta. Sin verificación visual.
