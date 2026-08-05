@@ -144,12 +144,19 @@ def live(world: carla.World, rig: Rig, title: str = "scene",
 
     Two rates, and confusing them is how a working scene looks broken. Sim rate
     is fixed: one tick per drawn frame, always 1/HZ of world time, whatever the
-    machine does. Wall rate is how fast this loop gets round, and it is lower --
-    a tick renders every camera server-side before any of them arrive. So the
-    picture running slower than real time is the expected case, not a symptom:
-    it is still exactly in lockstep, just watched in slow motion. The title
-    shows both so the difference is visible instead of inferred.
+    machine does. Wall rate is how fast this loop gets round -- and nothing in
+    the server sets it, because a synchronous world only moves when we ask it
+    to. Left alone the loop runs at whatever the renderer can do, which is not
+    30: a cheap map watched at 48 fps is 1.6x fast-forward, in lockstep the
+    whole time, which is why it looks fine and reads wrong.
+
+    So the loop waits out the remainder of each tick's worth of world time. That
+    makes the two rates comparable: equal is real time, and a wall rate below
+    the sim rate is the machine failing to keep up -- the one reading that is
+    actually a symptom. Falling behind never banks credit to spend on a later
+    frame, or one slow tick would be repaid by sprinting through the next ten.
     """
+    period = 1.0 / HZ
     def tick_and_pull() -> dict[str, carla.Image]:
         world.tick()
         return rig.step()
@@ -164,6 +171,7 @@ def live(world: carla.World, rig: Rig, title: str = "scene",
     # too fast to read, and the first frames are slower than the steady state
     clock = collections.deque[float](maxlen=RATE_WINDOW)
     drawn = 0
+    due = time.perf_counter()
     try:
         while True:
             key = cv2.waitKey(1)
@@ -202,5 +210,14 @@ def live(world: carla.World, rig: Rig, title: str = "scene",
                 f"{title} -- {names[shown]}  |  tick {world.get_snapshot().frame}"
                 f"  |  sim {HZ} fps, wall {wall:.1f} fps")
             cv2.imshow(title, bgr(shots[names[shown]]))
+            # sleep out the rest of this tick's world time, so a frame is shown
+            # for as long as it lasts. Behind schedule: give up the debt rather
+            # than carry it, or one slow tick pays for a sprint through the next
+            due += period
+            slack = due - time.perf_counter()
+            if slack > 0:
+                time.sleep(slack)
+            else:
+                due = time.perf_counter()
     finally:
         cv2.destroyAllWindows()
