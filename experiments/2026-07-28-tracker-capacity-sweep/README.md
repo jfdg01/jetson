@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 48 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 49 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -788,3 +788,19 @@ notas 43, 46 y 47 sin tocar ninguna medida: la geometría lleva señal de **anom
 0.181, `g_sig` 0.096. Lo desplegable no cambia (puerta sobre `z(conf_cos)`); el residuo sí: ya no es
 "más canales" sino **otra forma de puerta**, y el candidato que señalan estos números es un umbral
 relativo a la propia secuencia, que ya no sería reanálisis. Sin verificación visual de esta tanda.
+
+### 49. El nivel del canal era señal, no estorbo — [`notes/49-el-nivel-del-canal-era-senal-no-estorbo.md`](notes/49-el-nivel-del-canal-era-senal-no-estorbo.md) · 0.00 h
+
+El residuo que dejaba la nota 48 —una puerta que no sea una constante global— en su versión causal y
+desplegable: centrar cada canal por su mediana sobre los **primeros 100 fotogramas contestados** del
+clip (la ventana previa al prompt, que es la premisa de la Parte V) y excluir esos 100 de la
+evaluación. **No arregla la puerta: la rompe.** Y2 (geometría centrada contra sin centrar) da
+**−0.241 con q 2.6e-06, perdiendo en 25 de 27**; Y1 (coseno) queda **descriptiva por regla 5**, con n
+caída de 27 a 21 justo porque la regla centrada deja de decidir una clase entera en 5 secuencias
+contra 1 de la sin centrar. `decidido` baja de 0.335 a 0.201 y de 0.253 a 0.103, y `acc_bal` se hunde
+a 0.500. El mecanismo lo da un descriptivo: **0 de 27** secuencias tienen la calibración contaminada,
+o sea el desplazamiento que se resta es el nivel del canal **con el objetivo presente**, y ese nivel
+era señal — la banda global cobraba también la diferencia **entre** secuencias, no sólo la de dentro
+de cada una. Matiza el §8 de la nota 48 sin contradecir su tabla. Tres de cuatro estimaciones
+falladas. Lo desplegable sigue igual tras cuatro tandas: puerta sobre `z(conf_cos)` con banda global.
+Sin verificación visual de esta tanda.
