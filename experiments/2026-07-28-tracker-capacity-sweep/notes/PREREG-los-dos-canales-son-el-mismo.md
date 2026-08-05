@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T08:51Z (Madrid), antes de escribir `analysis/id_combo.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. Resultados en el §8.
 **Coste de dispositivo:** **cero**. Reanálisis de JSON ya commiteados.
 
 ## 1. Por qué existe
@@ -113,9 +113,16 @@ producir, la nota dirá "no se pudo verificar, sin fotograma".
 5. No se toca ningún módulo anterior de `analysis/`; este script importa lo que necesite.
 6. Los ledgers del proyecto y `proof/` no se tocan.
 
-## 8. Resultados (TBD)
+## 8. Resultados
 
 | id | contraste | conjunto | n | mediana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- | --- |
-| X1 | `rho_canales` | TLP | | | | |
-| X2 | `auc_id(combo)` − mejor suelto | TLP | | | | |
+| X1 | `rho_canales` | TLP | 27 | +0.135 (positivo 24/27) | 2.9e-04 | solapan en parte |
+| X2 | `auc_id(combo)` − mejor suelto | TLP | 27 | −0.017 (gana 12/27) | 9.5e-02 | intermedio |
+
+Nivel absoluto: `auc_id(combo)` mediano en TLP **0.712**, que **no cruza** el listón de 0.75. En
+UAV123, 0.743 por columna, pero esa comparación no es la del contraste (X2 va contra el mejor canal de
+cada secuencia). Ninguna de las 27 de TLP fuera de los mínimos; en UAV123 seis (`car11`, `person10`,
+`person19_1`, `person19_2`, `person7_1`, `person8_1`). La verificación visual del §6 se hizo sobre
+`KinBall1` (f67 contra f3226) y confirma el mecanismo. Lectura completa en
+[`42-los-dos-canales-solapan-poco-y-aun-asi-juntarlos-no-sube.md`](42-los-dos-canales-solapan-poco-y-aun-asi-juntarlos-no-sube.md).

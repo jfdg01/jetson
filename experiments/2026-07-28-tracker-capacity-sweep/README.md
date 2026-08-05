@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 41 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 42 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -677,4 +677,20 @@ orden de los dos canales **se invierte en UAV123** (0.709 el coseno contra 0.669
 donde los objetivos son pequeños y una caja de 20 px se deforma por ruido; y esto es un AUC de canal,
 no una puerta —la nota 32 ya midió que un canal mejor no garantiza una regla mejor. La verificación
 visual, en `PolarBear2` f1034 contra f1582, enseña el mecanismo limpio: caja **6.4 veces mayor**
-tumbada sobre vegetación con el oso lejos y fuera de ella. Fallo de proceso 11 anotado en el §2.
+tumbada sobre vegetación con el oso lejos y fuera de ella. Fallo de proceso 11 anotado en el §2. **La nota 42 cierra sus dos cabos sueltos: los canales solapan
+poco, y combinarlos no sube.**
+
+### 42. Los dos canales solapan poco, y aun así juntarlos no sube — [`notes/42-los-dos-canales-solapan-poco-y-aun-asi-juntarlos-no-sube.md`](notes/42-los-dos-canales-solapan-poco-y-aun-asi-juntarlos-no-sube.md) · 0 h
+
+Cierra los dos cabos sueltos que la nota 41 declaró. `conf_cos` y la deformación de la caja **solapan
+poco pero casi siempre** (Spearman mediano +0.135, positivo en 24/27, p Holm 2.9e-04), así que la nota
+41 tiene dos hallazgos y no uno. Y aun así **combinarlos no compra nada**: la media de rangos de los
+dos no supera al mejor canal **de cada secuencia** (mediana −0.017, gana en 12/27, p Holm 9.5e-02,
+"intermedio" con tendencia negativa), y su nivel absoluto se queda en `auc_id` **0.712** sobre TLP no
+visto, por debajo del **0.75** que la nota 41 pre-registró —antes de ver nada— como mínimo para
+construir una regla encima. Sin ajustar pesos: media de rangos o nada, por la regla 4 del
+pre-registro. La verificación visual en `KinBall1` f67 contra f3226 enseña los dos canales delatando
+el mismo fallo por vías distintas —coseno −0.249 y caja **5.1 veces** mayor sobre dos jugadores en vez
+del balón— mientras `conf` puntúa **más alto el fotograma malo** (0.408) que el bueno (0.272). La vía
+de los canales gratis queda explorada hasta el final: techo de identidad en torno a 0.72, muy por
+encima del 0.549 de `conf` y todavía insuficiente para una puerta.
