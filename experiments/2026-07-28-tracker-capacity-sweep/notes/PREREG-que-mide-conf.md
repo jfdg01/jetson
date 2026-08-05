@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T08:39Z (Madrid), antes de escribir `analysis/what_conf_sees.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. Resultados en el §8.
 **Coste de dispositivo:** **cero**. Reanálisis de JSON ya commiteados.
 
 ## 1. Por qué existe
@@ -107,9 +107,17 @@ producir, la nota dirá "no se pudo verificar, sin fotograma".
 5. No se toca ningún módulo anterior de `analysis/`; este script importa lo que necesite.
 6. Los ledgers del proyecto y `proof/` no se tocan.
 
-## 8. Resultados (TBD)
+## 8. Resultados
 
 | id | contraste | conjunto | n | mediana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- | --- |
-| V1 | `auc_pres_bueno` − `auc_pres` | TLP | | | | |
-| V2 | `rho_area` | TLP | | | | |
+| V1 | `auc_pres_bueno` − `auc_pres` | TLP | 27 | +0.002 (sube 17/27) | 1.0e+00 | el canal no mejora al controlar la caja |
+| V2 | `rho_area` | TLP | 27 | −0.001 (positivo 13/27) | 1.0e+00 | `conf` no mide tamaño |
+
+Las dos celdas con n = 27. Niveles: `auc_pres` mediano 0.663 en TLP y 0.715 en UAV123. Ninguna
+secuencia de TLP fuera de los mínimos; en UAV123 se queda fuera `uav6` (5 ausentes). Los dos son
+**nulos acotados**, nunca equivalencias, y los veredictos van por tamaño de efecto: p Holm 1.0 en las
+dos. Por la regla del §4, la lectura del §7 de la nota 39 queda **corregida con esas palabras**. La
+verificación visual del §6 se hizo sobre `BreakfastClub` (`rho_area` +0.587, el más alto) y sus dos
+extremos contradicen la hipótesis del tamaño. Lectura completa en
+[`40-conf-no-mide-tamano-y-controlar-la-caja-no-lo-arregla.md`](40-conf-no-mide-tamano-y-controlar-la-caja-no-lo-arregla.md).

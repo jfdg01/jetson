@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 39 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 40 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -646,4 +646,19 @@ de ver el resultado. **W2 sí**: de los 28145 fotogramas presentes que la puerta
 sólo 15 de 27 secuencias pasan de la mitad —distribución bimodal— pese a una mediana de 0.804. La
 verificación visual: `PolarBear2` f4632, caja y verdad fundamental superpuestas con `iou_gt` 0.992 y
 `conf` 0.379, descartado por la puerta. Junto con la nota 38 el marcador del arco se equivoca en las
-dos direcciones. Décimo fallo de proceso anotado en el §2.
+dos direcciones. Décimo fallo de proceso anotado en el §2. **La nota 40 corrige la explicación del §7
+("el canal mide dificultad de apariencia"): `conf` no correlaciona con el tamaño del objetivo.**
+
+### 40. `conf` no mide tamaño, y controlar la caja no lo arregla — [`notes/40-conf-no-mide-tamano-y-controlar-la-caja-no-lo-arregla.md`](notes/40-conf-no-mide-tamano-y-controlar-la-caja-no-lo-arregla.md) · 0 h
+
+Parte en dos celdas falsables la hipótesis que la nota 39 §7 sacó de una imagen. **Las dos salen
+nulas**, con n = 27 cada una: quitar de la clase "presente" los fotogramas mal seguidos no mejora el
+canal (`auc_pres_bueno` − `auc_pres` mediano **+0.002**, sube en 17/27) y `conf` no correlaciona con
+el área de la verdad fundamental (`rho_area` mediano **−0.001**, positivo en 13/27). Nulos acotados,
+nunca equivalencias, y los veredictos van por tamaño de efecto: p Holm 1.0 en las dos. La verificación
+visual se hizo donde la hipótesis tenía más a favor —`BreakfastClub`, `rho_area` +0.587, el más alto
+de TLP— y sus dos extremos pre-registrados la contradicen: la misma actriz, área 12750 contra 13755
+px, `conf` 0.915 contra 0.288, separadas por pose, oclusión y luz. Nivel del canal en datos no vistos:
+`auc_pres` mediano **0.663**. Junto con la nota 38 (`auc_id` 0.549), el cuadro es que `conf` lleva poca
+información y no se sabe de qué, lo que explica que nueve notas de reglas sobre él no compraran nada.
+Cabo suelto nuevo: `conf_cos` va al revés que `conf` en los dos fotogramas mirados.
