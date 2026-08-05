@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.6 h de dispositivo** sobre la Jetson a 15 W, 2905 corridas (las
-notas 18, 32 a 50 y 52 a 57 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
+notas 18, 32 a 50 y 52 a 58 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -909,3 +909,21 @@ mal servidas se quedan en 7 de 10 en los tres canales. La complementariedad que 
 alarmas. Una disyunción no elige, sólo añade; lo que la tabla pide es un selector por secuencia, que
 un sistema en línea no tiene. **Descriptiva entera: n = 10.** Cierra el arco: cuatro notas, ninguna
 puerta. Sin verificación visual.
+
+### 58. La palanca más ortogonal disponible es la plantilla — [`notes/58-la-palanca-mas-ortogonal-disponible-es-la-plantilla.md`](notes/58-la-palanca-mas-ortogonal-disponible-es-la-plantilla.md) · 0.00 h
+
+Inventario de ejes sobre las 57 notas, sin números nuevos, en el formato de la nota 18. El barrido
+ha movido ocho ejes (modelo, ventana, resolución, ritmo, dtype, canal de presencia, clamp de caja,
+re-detección) y **25 de las 57 notas empujan uno solo**, E6, porque era el barato: reanálisis a 0 h.
+Quedan tres sin tocar: **E9 plantilla/memoria**, E10 multi-hipótesis, E11 fuente no visual. Criterio
+escrito antes de aplicarlo: ortogonal = no mueve ninguna perilla ya medida **y** su modo de fallo no
+lo explica ya otro eje; disponible = medible con UAV123 y los brazos que hay. **Gana E9.** E10
+hereda el bloqueo de E6 (resolver entre top-k pide la señal de identidad que 25 notas no lograron
+umbralizar); E11 es la más ortogonal de todas —cambia la fuente de información, no la perilla— pero
+UAV123 no trae telemetría. E9 está congelada **por decisión declarada** (`device/trackers.py:889`,
+plantilla del fotograma 0, y `AsymTrack.py:43` no la reasigna nunca), gobierna el fallo que la nota
+36 midió (deriva a otro objeto), y cuesta lo que costó el clamp: una subclase de `AsymArm`, 33
+secuencias, ~0.31 h estimadas. Confundido obligatorio de diseñar: `conf_cos` se mide contra la
+plantilla del fotograma 0, así que la tanda debe separar canal congelado de plantilla actualizable o
+invalida las notas 30 a 57. Elegida no es prometedora: el comentario del autor predice que salga
+negativo, y esa predicción es justamente lo que no está medido. Sin verificación visual.
