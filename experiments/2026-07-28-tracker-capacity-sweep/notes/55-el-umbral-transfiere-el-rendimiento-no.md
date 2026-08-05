@@ -141,3 +141,7 @@ buscar un corte absoluto. Esa medida no está hecha.
 **Corrección de tono, no de número, al §8 de la nota 54:** donde decía que los canales "harían de red
 de seguridad del propio clamp", hay que leer que la señal está y el corte global no la explota en la
 mitad de las secuencias.
+
+> **Puntero (nota 56):** el arreglo que propone el §8 —normalizar el coseno por su
+> nivel reciente— se midió y sale en contra. Ver
+> [`56-normalizar-el-coseno-aplana-los-extremos-y-cuesta-la-mitad-de-la-recuperacion.md`](56-normalizar-el-coseno-aplana-los-extremos-y-cuesta-la-mitad-de-la-recuperacion.md).

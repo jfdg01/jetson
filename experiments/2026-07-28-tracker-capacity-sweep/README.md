@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.6 h de dispositivo** sobre la Jetson a 15 W, 2905 corridas (las
-notas 18, 32 a 50 y 52 a 55 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
+notas 18, 32 a 50 y 52 a 56 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -885,3 +885,15 @@ medias de 0.710 y 0.206, con `bird1_3` en 0.898 de falsa alarma y `uav1_1` en 0.
 Seis de doce secuencias quedan mal servidas. Los dos veredictos salen "a medias" por falta de
 significación, no por la mediana. **Descriptiva entera: n = 12.** Corrige el tono del §8 de la nota
 54: el clamp es vigilable por secuencia, no todavía con un número. Sin verificación visual.
+
+### 56. Normalizar el coseno aplana los extremos y cuesta la mitad de la recuperación — [`notes/56-normalizar-el-coseno-aplana-los-extremos-y-cuesta-la-mitad-de-la-recuperacion.md`](notes/56-normalizar-el-coseno-aplana-los-extremos-y-cuesta-la-mitad-de-la-recuperacion.md) · 0.00 h
+
+La nota 55 propuso normalizar `conf_cos` por su nivel reciente; esto lo mide y sale **en contra**.
+`rel` = coseno partido por la mediana de los 30 anteriores, misma etiqueta y mismo umbral dejado
+fuera de la secuencia: **N1 −0.350 de recuperación** (intermedio) y **N2 +0.021 de falsa alarma** (no
+cambia), con 7 de 10 secuencias mal servidas contra 6 de 10 del crudo. Lo que sí hace es aplanar los
+extremos —falsa alarma media 0.241 a 0.156, `bird1_3` de 0.898 a 0.309, y las dos secuencias sin
+recuperación suben de 0.03-0.05 a 0.21-0.29— a cambio de hundir la recuperación donde funcionaba.
+Mecanismo: la mediana de 30 **persigue** al canal, así que `rel` detecta el instante de romperse y no
+el estado de roto, y la etiqueta marca todos los fotogramas rotos. **Descriptiva entera: n = 10.**
+Cuatro predicciones, cuatro falladas. Sin verificación visual.

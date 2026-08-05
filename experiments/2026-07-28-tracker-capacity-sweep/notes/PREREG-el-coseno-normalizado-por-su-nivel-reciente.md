@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T10:32Z (Madrid), antes de escribir `analysis/clamp_rel.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. Resultados en el §8.
 **Coste de dispositivo:** **cero**. Reanálisis de los JSON de la nota 51.
 
 ## 1. Por qué existe
@@ -79,9 +79,13 @@ señala como extremos (`bird1_3`, `uav1_1`).
 6. Si no cierra antes de las 11:00 de Madrid, se documenta el estado real y no se rellena ninguna
    tabla con números a medias.
 
-## 8. Resultados (TBD)
+## 8. Resultados
 
 | id | contraste | n | mediana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- |
-| N1 | recuperación `rel` − `conf_cos` | | | | |
-| N2 | falsa alarma `rel` − `conf_cos` | | | | |
+| N1 | recuperación `rel` − `conf_cos` | 10 | **−0.350** | 1.1e-01 | intermedio |
+| N2 | falsa alarma `rel` − `conf_cos` | 10 | **+0.021** | 8.5e-01 | no cambia |
+
+n baja de 12 a 10 porque la ventana de 30 deja a `car12` y `car14` sin el mínimo 5+5. Las cuatro
+predicciones del §4 fallaron. **n < 25: descriptiva entera.** Lectura completa en
+[`56-normalizar-el-coseno-aplana-los-extremos-y-cuesta-la-mitad-de-la-recuperacion.md`](56-normalizar-el-coseno-aplana-los-extremos-y-cuesta-la-mitad-de-la-recuperacion.md).
