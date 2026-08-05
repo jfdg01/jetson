@@ -2,7 +2,7 @@
 
 Parte de [`../README.md`](../README.md).
 
-**Cuándo:** 2026-08-05T10:30Z -> 2026-08-05T10:34Z (Madrid).
+**Cuándo:** 2026-08-05T10:30Z -> 2026-08-05T10:31Z (Madrid).
 **Coste:** 0 corridas, **0.00 h de dispositivo**. Reanálisis de los JSON de la nota 51.
 **Datos:** `raw/asym-clamp33/` y `raw/asym-lt/`, las mismas 33 secuencias pareadas de UAV123.
 **Código:** `analysis/clamp_gate.py`, pre-registro en
