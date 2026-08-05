@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T08:59Z (Madrid), antes de escribir `analysis/deform_gate.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. Resultados en el §8.
 **Coste de dispositivo:** **cero**. Reanálisis de JSON ya commiteados.
 
 ## 1. Por qué existe
@@ -109,9 +109,16 @@ producir, la nota dirá "no se pudo verificar, sin fotograma".
    que necesite de `deform_presence.py`.
 6. Los ledgers del proyecto y `proof/` no se tocan.
 
-## 8. Resultados (TBD)
+## 8. Resultados
 
 | id | contraste | conjunto | n | mediana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- | --- |
-| Z1 | `acc_bal(RN)` − `acc_bal(R0)` | TLP | | | | |
-| Z2 | `decidido(RN)` − `decidido(R0)` | TLP | | | | descriptivo |
+| Z1 | `acc_bal(RN)` − `acc_bal(R0)` | TLP | 26 | +0.092 (gana 19/26) | 9.3e-02 | intermedio |
+| Z2 | `decidido(RN)` − `decidido(R0)` | TLP | 27 | +0.000 (gana 14/27) | 7.7e-01 | descriptivo |
+
+Por columnas en TLP, `acc_bal` sube de 0.668 a 0.720 y `acc_abs` de 0.856 a 1.000; la condición de
+cobertura del §3 se cumple (`decidido` +0.050). El veredicto falla sólo por q. `Jet3` se queda sin
+`acc_bal` en R0 y no entra en Z1. **El §2 y el §5 de este documento resultaron incompatibles: es el
+fallo de proceso 12 y está en el §2 de la nota.** Verificación visual sobre `KinBall3` (f2233 contra
+f5228), hecha y confirmando el mecanismo. Lectura completa en
+[`44-la-puerta-nueva-decide-mejor-pero-no-lo-bastante-para-el-liston.md`](44-la-puerta-nueva-decide-mejor-pero-no-lo-bastante-para-el-liston.md).

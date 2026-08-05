@@ -709,3 +709,17 @@ enseña el mecanismo: con el objetivo fuera de plano la caja **ocupa el fotogram
 área, mientras `conf` sigue en 0.460, por encima de `tau_lo`. Los tres contras, en la nota: es un AUC
 de canal y **no** una puerta (aviso vivo de la nota 32), la geometría sola no gana, y el canal **no
 existe en los primeros 30 fotogramas**, que es donde vive el problema de la Parte V.
+
+### 44. La puerta nueva decide mejor, pero no lo bastante para el listón — [`notes/44-la-puerta-nueva-decide-mejor-pero-no-lo-bastante-para-el-liston.md`](notes/44-la-puerta-nueva-decide-mejor-pero-no-lo-bastante-para-el-liston.md) · 0.00 h
+
+Traducción del AUC de la nota 43 a decisión: `s_nuevo` = `z(conf_cos) + z(deform)` con media y
+desviación de UAV123, misma receta de percentiles 10/95 que la banda desplegada, congelado sobre las
+27 de TLP. El efecto sobrevive —`acc_bal` mediano +0.092 a favor de la puerta nueva, ganando en 19 de
+26, decidiendo un 5% **más** de fotogramas, y por columnas 0.668 a 0.720 con `acc_abs` de 0.856 a
+1.000— pero **p Holm 9.3e-02 no pasa el 0.05** de la familia de 2, así que el veredicto mecánico es
+**intermedio**, no positivo. Es la primera vez en el barrido que un canal mejor produce una regla
+mejor; lo que falta es potencia, no efecto. Contras: fallo de proceso 12 (el §2 y el §5 del
+pre-registro eran incompatibles y la resolución se eligió después de ver fallar el autocomprobante),
+`acc_abs` 1.000 es un artefacto de mediana con pocos ausentes por secuencia, y el canal no existe en
+los primeros 30 fotogramas. Verificación visual en `KinBall3`: con la pelota fuera de plano la caja
+se encoge 40 veces contra el borde mientras `conf` marca 0.638, muy por encima de `tau_lo`.
