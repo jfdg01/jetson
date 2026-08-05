@@ -132,6 +132,10 @@ JSON ya verificados visualmente en la nota 31 §8. La nota resultante llevará l
 
 | id | contraste | métrica | n | mediana pareada | gana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | `cos` − `conf` | `decidido` | | | | | |
-| T2 | `cos` − `conf` | `acc_bal` | | | | | |
-| T3 | `combo` − `cos` | ambas | | | | — | descriptivo |
+| T1 | `cos` − `conf` | `decidido` | 27 | −0.006 | 12/27 | 7.7e-01 | sin diferencia |
+| T2 | `cos` − `conf` | `acc_bal` | 25 | +0.075 | 14/25 | 3.8e-01 | sin coste de acierto |
+| T3 | `combo` − `cos` | `decidido` / `acc_bal` | 27 / 25 | −0.047 / −0.028 | 12/27 y 11/25 | — | descriptivo |
+
+Lectura completa en [`32-la-banda-de-indecision-es-de-la-receta.md`](32-la-banda-de-indecision-es-de-la-receta.md).
+La predicción arriesgada del §6 falla: T1 sale plano. Dos fallos de proceso de este documento
+(el directorio del §1 y el "se importa congelado" del §2) están anotados en el §6 de esa nota.

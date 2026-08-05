@@ -128,8 +128,8 @@ El detalle completo de cada tanda vive en `notes/`. Aquí queda el resumen y el 
 de cada tabla, las verificaciones visuales y los tropiezos están en el fichero enlazado. Cada fichero
 abre con su fecha, su rango horario y su coste de dispositivo.
 
-**Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (la nota
-18 no añade ninguna: es reanálisis). Es una
+**Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
+notas 18 y 32 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -514,3 +514,20 @@ no se hereda, se recalibra. **Con verificación visual** (`ISS` y `Elephants`, l
 los mismos píxeles y con cajas casi idénticas, `conf` vale 0.318 en un brazo y 0.771 en el otro
 mientras `cos` coincide. Dos desviaciones del pre-registro, ambas anteriores a correr: `Violinist`
 fuera por GT desalineado (n = 27, sin parchear `data.py`) y umbrales absolutos sin reescalar.
+
+> **§7 corregido.** La puerta tampoco decide dentro de su propio dominio de calibración (78% de
+> UNSURE sobre UAV123 contra 70% sobre TLP), así que la banda no es del traspaso.
+> Ver `notes/32-la-banda-de-indecision-es-de-la-receta.md` §5.
+
+### 32. La banda de indecisión es de la receta, no del canal ni del dominio — [`notes/32-la-banda-de-indecision-es-de-la-receta.md`](notes/32-la-banda-de-indecision-es-de-la-receta.md) · 0 h
+
+Reanálisis sin dispositivo: umbrales calibrados sobre las 33 secuencias de UAV123 con hueco,
+congelados y puntuados sobre las 27 de TLP, para tres canales (`conf`, `cos`, `min(z,z)`).
+**La predicción arriesgada del pre-registro falla**: el coseno no decide más que el pico (−0.006 de
+mediana pareada, 12/27, p 0.77) y la conjunción decide menos que el coseno solo (−0.047). La ventaja
+del coseno en exactitud balanceada (+0.075, n = 25) no separa de cero — nulo acotado, no equivalencia.
+**El control es el resultado y corrige a la nota 31 §7**: la puerta decide el 22.4% de los fotogramas
+sobre el conjunto con el que se calibró y el 31.2% sobre el que nunca vio, o sea que la banda de
+indecisión no viene del traspaso entre conjuntos sino de la receta de percentiles 10/95, y recalibrar
+mueve los umbrales tres diezmilésimas. Sin verificación visual de esta tanda. Cuarto y quinto fallo
+de prosa contra código del barrido, anotados.

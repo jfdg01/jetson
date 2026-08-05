@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Which channel supports a gate that survives a change of dataset?
 
-    analysis/gate_transfer.py --fit raw/lt-presence33 --eval raw/tlp-presence27
-    analysis/gate_transfer.py --fit raw/lt-presence33 --eval raw/tlp-presence27 --self-check
+    analysis/gate_transfer.py --fit raw/asym-lt --eval raw/tlp-presence27
+    analysis/gate_transfer.py --fit raw/asym-lt --eval raw/tlp-presence27 --self-check
 
 Pre-registered in notes/PREREG-gate-channel-transfer.md. Calibrate tau_lo/tau_hi on ONE dataset with
 the recipe that produced the deployed gate (10th percentile over present frames, 95th over absent),
@@ -53,9 +53,9 @@ def channels(p: Path) -> tuple[str, np.ndarray, dict[str, np.ndarray]] | None:
                               "combo": np.minimum(z(conf[ok]), z(cos[ok]))}
 
 
-def load(d: str) -> dict[str, tuple[np.ndarray, dict[str, np.ndarray]]]:
+def load(d: list[str]) -> dict[str, tuple[np.ndarray, dict[str, np.ndarray]]]:
     out = {}
-    for p in jsons([d]):
+    for p in jsons(d):
         c = channels(p)
         if c:
             out[c[0]] = (c[1], c[2])
@@ -148,8 +148,8 @@ def self_check(ev_seqs: dict, fit_seqs: dict) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--fit", required=True, help="dir to calibrate on")
-    ap.add_argument("--eval", required=True, help="dir to score on, frozen")
+    ap.add_argument("--fit", required=True, nargs="+", help="dir(s) to calibrate on")
+    ap.add_argument("--eval", required=True, nargs="+", help="dir(s) to score on, frozen")
     ap.add_argument("--self-check", action="store_true")
     a = ap.parse_args()
 
@@ -159,8 +159,8 @@ def main() -> None:
 
     taus = {ch: fit(fit_seqs, ch) for ch in CHANNELS}
     ev = evaluate(ev_seqs, taus)
-    levels(f"{Path(a.eval).name} (evaluacion, umbrales congelados)", ev, taus)
-    levels(f"{Path(a.fit).name} (control, DENTRO de muestra)", evaluate(fit_seqs, taus), taus)
+    levels(f"{Path(a.eval[0]).name} (evaluacion, umbrales congelados)", ev, taus)
+    levels(f"{Path(a.fit[0]).name} (control, DENTRO de muestra)", evaluate(fit_seqs, taus), taus)
 
     rows = [("T1", "cos - conf", "decidido") + paired(ev["cos"], ev["conf"], "decidido"),
             ("T2", "cos - conf", "acc_bal") + paired(ev["cos"], ev["conf"], "acc_bal")]
