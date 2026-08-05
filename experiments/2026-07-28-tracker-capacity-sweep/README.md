@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 40 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 41 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -661,4 +661,20 @@ de TLP— y sus dos extremos pre-registrados la contradicen: la misma actriz, á
 px, `conf` 0.915 contra 0.288, separadas por pose, oclusión y luz. Nivel del canal en datos no vistos:
 `auc_pres` mediano **0.663**. Junto con la nota 38 (`auc_id` 0.549), el cuadro es que `conf` lleva poca
 información y no se sabe de qué, lo que explica que nueve notas de reglas sobre él no compraran nada.
-Cabo suelto nuevo: `conf_cos` va al revés que `conf` en los dos fotogramas mirados.
+Cabo suelto nuevo: `conf_cos` va al revés que `conf` en los dos fotogramas mirados. **Su §7 queda
+matizado por la nota 41: el techo era del canal, no del problema.**
+
+### 41. Dos canales gratis sí ven la identidad, y `conf` no — [`notes/41-dos-canales-gratis-si-ven-la-identidad-y-conf-no.md`](notes/41-dos-canales-gratis-si-ven-la-identidad-y-conf-no.md) · 0 h
+
+Primer positivo del arco desde la nota 31, y sale de dejar de escribir reglas sobre `conf`. Las dos
+señales que el seguidor **ya escribe en cada fila del JSON** ven la identidad bastante mejor que el
+pico: sobre las 27 de TLP no vistas, `auc_id` mediano 0.549 para `conf`, **0.693** para `conf_cos` y
+**0.727** para la deformación de la caja contra la mediana de sus 30 áreas anteriores. Los dos
+contrastes pareados pasan sus umbrales pre-registrados con margen (U1 +0.114, gana en 22/27, p Holm
+1.2e-03; U2 +0.125, 21/27, 1.2e-03), n = 27 en las dos celdas y familia Holm de 2. Los contras, tres:
+ninguno alcanza el **0.75** que el pre-registro fijó como mínimo para construir una regla encima; el
+orden de los dos canales **se invierte en UAV123** (0.709 el coseno contra 0.669 la deformación),
+donde los objetivos son pequeños y una caja de 20 px se deforma por ruido; y esto es un AUC de canal,
+no una puerta —la nota 32 ya midió que un canal mejor no garantiza una regla mejor. La verificación
+visual, en `PolarBear2` f1034 contra f1582, enseña el mecanismo limpio: caja **6.4 veces mayor**
+tumbada sobre vegetación con el oso lejos y fuera de ella. Fallo de proceso 11 anotado en el §2.

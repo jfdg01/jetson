@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T08:44Z (Madrid), antes de escribir `analysis/id_channels.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. Resultados en el §8.
 **Coste de dispositivo:** **cero**. Reanálisis de JSON ya commiteados.
 
 ## 1. Por qué existe
@@ -109,9 +109,19 @@ producir, la nota dirá "no se pudo verificar, sin fotograma".
 5. No se toca ningún módulo anterior de `analysis/`; este script importa lo que necesite.
 6. Los ledgers del proyecto y `proof/` no se tocan.
 
-## 8. Resultados (TBD)
+## 8. Resultados
 
 | id | contraste | conjunto | n | mediana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- | --- |
-| U1 | `auc_id(conf_cos)` − `auc_id(conf)` | TLP | | | | |
-| U2 | `auc_id(bloat)` − `auc_id(conf)` | TLP | | | | |
+| U1 | `auc_id(conf_cos)` − `auc_id(conf)` | TLP | 27 | +0.114 (gana 22/27) | 1.2e-03 | el coseno ve algo de identidad |
+| U2 | `auc_id(bloat)` − `auc_id(conf)` | TLP | 27 | +0.125 (gana 21/27) | 1.2e-03 | la geometría ve algo de identidad |
+
+Niveles absolutos de `auc_id` (el número que decide, §3): en TLP `conf` 0.549, `conf_cos` **0.693**,
+deformación **0.727**; en UAV123 0.593, 0.709 y 0.669 — ahí el orden entre los dos canales se invierte.
+Ninguno llega a 0.75. Ninguna secuencia de TLP fuera de los mínimos; en UAV123 quedan fuera cinco
+(`person10`, `person19_1`, `person19_2`, `person7_1`, `person8_1`) por menos de 5 fotogramas fuera de
+objetivo, y una sexta en la columna de deformación. La verificación visual del §6 se hizo sobre
+`PolarBear2` (f1034 contra f1582) y confirma el mecanismo. El §2 de este documento atribuye la ventana
+de 30 a `analysis/false_present.py`, que no la usa: **fallo de proceso 11**, anotado en la nota y no
+corregido aquí, según la regla 1 del §7. Lectura completa en
+[`41-dos-canales-gratis-si-ven-la-identidad-y-conf-no.md`](41-dos-canales-gratis-si-ven-la-identidad-y-conf-no.md).
