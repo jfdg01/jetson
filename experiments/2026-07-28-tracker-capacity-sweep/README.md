@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 36 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 37 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -597,3 +597,20 @@ sobre un todoterreno negro distinto del sedán objetivo, con `conf_cos` subiendo
 arco 32-35 buscaba dónde cortar y el corte no era el problema — nada comprueba la **identidad** del
 objeto seguido. Esta nota corrige además los sellos de hora de las notas 34 y 35, que iban por delante
 del reloj real (§2).
+
+### 37. El veto de continuidad no compra, y la métrica de presencia no puede saber si eso es verdad — [`notes/37-el-veto-de-continuidad-no-compra-y-la-metrica-no-lo-sabe.md`](notes/37-el-veto-de-continuidad-no-compra-y-la-metrica-no-lo-sabe.md) · 0 h
+
+Primera regla del arco que **cambia decisiones**: R4 = la banda de la nota 33 más un veto que
+convierte PRESENTE en AUSENTE cuando el salto del centro sobre 5 fotogramas supera `J` = 0.6510
+diagonales, ajustado en UAV123 antes de mirar TLP. **No compra**: mediana pareada +0.000 en `acc_abs`
+(10/26, umbral +0.02), y la p de 1.0e-02 es degenerada por construcción —un veto nunca puede bajar
+`acc_abs`— así que no se lee. `acc_bal` +0.000, nulo acotado. El veto dispara 171 veces en TLP y
+acierta 25: el **6.0%** de los falsos-presentes que contó la nota 36, contra el 20-50% estimado. La
+verificación visual del caso "vetado con acierto" (`DriftCar2` f5096) enseña la caja saltando al
+recuadro de imagen incrustada, tal como se diseñó. La del "vetado por error" (`KinBall1` f2803)
+enseña algo mejor: el fotograma está etiquetado PRESENTE, pero la caja está sobre **otro jugador** y
+el balón está en otro sitio — el veto detecta una deriva real y la métrica lo castiga. Consecuencia:
+la métrica de presencia con la que se han puntuado las notas 31 a 37 es ciega a "sigo al objeto
+equivocado con el objetivo a la vista". Siguiente tanda propuesta: cambiar el marcador a IoU contra
+la verdad fundamental. Octavo fallo de proceso del barrido anotado en el §2 (la prosa llamaba a R0
+"banda desplegada" y "referencia de la nota 33", que no son la misma banda).

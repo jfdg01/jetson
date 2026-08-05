@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T08:22Z (Madrid), antes de escribir `analysis/jump_veto.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. Resultados en el §10.
 **Coste de dispositivo:** **cero**. Reanálisis de JSON ya commiteados.
 
 ## 1. Por qué existe
@@ -134,9 +134,15 @@ la nota dirá "no se pudo verificar, sin fotograma".
    `tau_hi_sweep.py`, `absent_high.py` ni `false_present.py`.
 6. Los ledgers del proyecto y `proof/` no se tocan.
 
-## 10. Resultados (TBD)
+## 10. Resultados
 
 | id | contraste | conjunto | n | mediana pareada | gana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Y1 | `acc_abs` R4 − R0 | TLP | | | | | |
-| Y2 | `acc_bal` R4 − R0 | TLP | | | | | |
+| Y1 | `acc_abs` R4 − R0 | TLP | 26 | +0.000 | 10/26 | 1.0e-02 | el veto no compra |
+| Y2 | `acc_bal` R4 − R0 | TLP | 26 | +0.000 | 10/26 | 1.6e-01 | no cuesta (nulo acotado) |
+
+`J` = 0.6510 diagonales. El veto dispara sobre 171 fotogramas decididos de TLP y sólo 25 son
+ausentes: el 6.0% de los 416 falsos-presentes que contó la nota 36. La p de Y1 es degenerada por
+construcción y no se lee. Las dos verificaciones visuales del §8 se hicieron; la segunda reinterpreta
+la tabla. Lectura completa en
+[`37-el-veto-de-continuidad-no-compra-y-la-metrica-no-lo-sabe.md`](37-el-veto-de-continuidad-no-compra-y-la-metrica-no-lo-sabe.md).
