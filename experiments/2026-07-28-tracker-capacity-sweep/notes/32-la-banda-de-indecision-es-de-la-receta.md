@@ -2,7 +2,7 @@
 
 Parte de [`../README.md`](../README.md).
 
-**Cuándo:** 2026-08-05T08:35Z -> 2026-08-05T09:20Z
+**Cuándo:** 2026-08-05T07:35Z -> 2026-08-05T08:00Z
 **Coste:** 0 corridas, **0 h de dispositivo** — reanálisis de JSON ya commiteados
 **Datos:** calibración `raw/asym-lt/` (33 secuencias UAV123 con hueco), evaluación `raw/tlp-presence27/` (27 de TLP)
 **Código:** `analysis/gate_transfer.py`, pre-registro [`PREREG-gate-channel-transfer.md`](PREREG-gate-channel-transfer.md)

@@ -2,8 +2,8 @@
 
 Parte de [`../README.md`](../README.md).
 
-**Sellado:** 2026-08-05T08:35Z (Madrid), antes de escribir `analysis/gate_transfer.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Sellado:** 2026-08-05T07:35Z (Madrid), antes de escribir `analysis/gate_transfer.py`.
+**Estado:** CORRIDO. Resultados en el §10.
 **Coste de dispositivo:** **cero**. Es reanálisis de JSON ya commiteados.
 
 ## 1. Por qué existe

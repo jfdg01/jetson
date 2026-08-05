@@ -2,7 +2,7 @@
 
 Parte de [`../README.md`](../README.md).
 
-**Cuándo:** 2026-08-05T05:20Z -> 2026-08-05T08:10Z
+**Cuándo:** 2026-08-05T05:15Z -> 2026-08-05T07:55Z
 **Coste:** 54 corridas, **2.96 h de dispositivo**
 **Datos:** `raw/tlp-presence27/`; control UAV123 sin re-correr, `raw/lt-presence33/` y `raw/asym-lt/`
 **Código:** pre-registro `a2170fc`, `analysis/peek.py` en `3c69c7e`
