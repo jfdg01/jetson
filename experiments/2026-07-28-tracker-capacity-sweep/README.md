@@ -491,3 +491,7 @@ visual**, y falsa mi propia hipótesis del pre-registro: `uav6` no es fallo de e
 real por el arco; en `bird1_3` el control explota la caja al encuadre entero y `asym_s` se engancha
 a los glifos del OSD con `conf` plana. **Fallo de proceso anotado:** la prosa del pre-registro dijo
 `+0.10` y el código `abs(d) > 0.10`; no se resuelve a posteriori, se registra.
+
+> **§8 corregida antes de usarse.** El +0.101 de `min(z,z)` es diferencia de medianas; pareado da
+> +0.055 contra `conf` y **−0.005 contra el coseno**, o sea que el AND no rompe el techo.
+> Ver `notes/PREREG-presence-out-of-domain.md` §1bis.

@@ -173,6 +173,14 @@ no un veredicto, pero es medible y está medido.
 El AND más perezoso posible de dos detectores débiles: tipificar cada canal *dentro* de su secuencia
 y quedarse con el mínimo. Sobre el control sube de 0.711/0.714 a **0.816**.
 
+> **CORREGIDA por `PREREG-presence-out-of-domain.md` §1bis (2026-08-05T04:40Z), antes de que esta
+> nota se usara para nada.** El **+0.101** de la columna "ganancia" es la **diferencia de medianas**
+> (0.816 menos 0.714), no la mediana de las diferencias pareadas. Pareado por secuencia sobre las
+> mismas 33: `min(z,z)` − `conf` = **+0.055** (22/33, p 0.018), `min(z,z)` − `cos` = **−0.005**
+> (16/33, ns). O sea que el AND bate al pico pero **no bate al coseno**, y cae la frase de abajo
+> sobre romper el techo: el techo es el del coseno y el AND lo iguala. Es la misma trampa que §6 de
+> esta nota documenta dos secciones más arriba.
+
 **Esto es descriptivo y no decide nada**, por dos razones que no son formalismo: la señal se
 construyó *después* de ver los datos de esta misma tanda, y se evalúa sobre esos mismos datos. Es
 una hipótesis para pre-registrar, no un resultado. Pero si aguanta fuera de muestra, el techo de la
