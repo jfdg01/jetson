@@ -2,8 +2,8 @@
 
 Parte de [`../README.md`](../README.md).
 
-**Sellado:** 2026-08-05T09:55Z (Madrid), antes de tocar el dispositivo.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Sellado:** 2026-08-05T09:46Z (Madrid), antes de tocar el dispositivo.
+**Estado:** CORRIDO. Resultados en el §7.
 **Coste estimado de dispositivo:** **~0.26 h** (30 747 fotogramas a ~30.4 ms p50, un solo brazo).
 
 ## 1. Por qué existe
@@ -102,5 +102,11 @@ Descriptivo y sin p:
 
 | id | contraste | n | mediana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- |
-| C1 | `auc(asym_clamp)` − `auc(asym_b)` | | | | |
-| C2 | `mean_iou(asym_clamp)` − `mean_iou(asym_b)` | | | | |
+| C1 | `auc(asym_clamp)` − `auc(asym_b)` | 33 | **−0.001** | 2.1e-01 | el clamp no cambia el AUC |
+| C2 | `mean_iou(asym_clamp)` − `mean_iou(asym_b)` | 33 | **−0.000** | 2.1e-01 | el clamp no cambia el IoU |
+
+Los dos nulos, con la media en −0.040 y −0.045 (tres secuencias por debajo de −0.28 de AUC). El clamp
+muerde entre el 14 y el 17% de los fotogramas contestados, no el "menos del 5%" estimado, y corta la
+cola de `g_sig` en ausentes como se predijo (máximo global +7.522 a +2.796). Verificación visual
+hecha sobre `person19_3` f1047. Lectura completa en
+[`51-el-clamp-de-la-caja-no-mueve-la-mediana-y-hunde-la-cola.md`](51-el-clamp-de-la-caja-no-mueve-la-mediana-y-hunde-la-cola.md).

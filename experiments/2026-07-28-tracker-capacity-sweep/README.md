@@ -128,8 +128,8 @@ El detalle completo de cada tanda vive en `notes/`. Aquí queda el resumen y el 
 de cada tabla, las verificaciones visuales y los tropiezos están en el fichero enlazado. Cada fichero
 abre con su fecha, su rango horario y su coste de dispositivo.
 
-**Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 50 no añaden ninguna: son reanálisis). Es una
+**Coste total del barrido: ~69.6 h de dispositivo** sobre la Jetson a 15 W, 2905 corridas (las
+notas 18 y 32 a 50 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -820,3 +820,19 @@ ausentes entre los 100 primeros**, o sea que en las otras 25 una banda por secue
 no sería construible ni con etiquetas. La banda global no gana por ser global, gana por ser lo único
 calibrado sobre ausencias. La familia "otra forma de puerta" cierra con tres negativos y lo
 desplegable sigue igual desde la nota 46. Sin verificación visual de esta tanda.
+
+### 51. El clamp de la caja no mueve la mediana, y hunde la cola — [`notes/51-el-clamp-de-la-caja-no-mueve-la-mediana-y-hunde-la-cola.md`](notes/51-el-clamp-de-la-caja-no-mueve-la-mediana-y-hunde-la-cola.md) · 0.31 h
+
+Primera tanda de dispositivo desde la nota 17. Se corre por fin `AsymClampArm` —el brazo que el autor
+escribió tras ver en el panel de CARLA una caja pasar de 45x55 a 265x225 px sobre asfalto vacío, y
+que nunca se había medido—, acotando el lado de la caja a **[0.5x, 2x]** del lado del fotograma 0
+sobre las mismas 33 secuencias de UAV123 donde `asym_b` ya estaba medido. **Los dos contrastes salen
+nulos: C1 −0.001 de AUC y C2 −0.000 de `mean_iou`** (q 2.1e-01, 13 de 33 a favor), con `ms` p50 a
++0.1%. Pero la media es −0.040 y −0.045: el clamp no mueve casi ninguna secuencia y hunde tres
+(`person19_3` −0.432, `group3_2` −0.302, `uav2` −0.284). **Muerde entre el 14 y el 17% de los
+fotogramas**, contra el "menos del 5%" estimado — la escala del mundo casi no cambia en UAV123, la de
+la caja del seguidor sí. Lo que sí hace, por construcción y medido: **corta la cola de `g_sig` en
+ausentes**, máximo global de +7.522 a +2.796. Con verificación visual: en el fotograma 1047 de
+`person19_3`, GT y `asym_b` están sobre la persona y `asym_clamp` está en la esquina del fotograma.
+Lectura: defensa contra la cola, no mejora de la media; la pregunta que lo motivó (CARLA, lazo
+cerrado) sigue sin contestar.
