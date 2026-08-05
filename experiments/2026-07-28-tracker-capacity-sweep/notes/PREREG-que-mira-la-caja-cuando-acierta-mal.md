@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T08:15Z (Madrid), antes de escribir `analysis/absent_high.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. Resultados en el §9.
 **Coste de dispositivo:** **cero**. Reanálisis de JSON ya commiteados.
 
 ## 1. Por qué existe
@@ -130,5 +130,10 @@ y la lectura del mecanismo queda como hipótesis, no como medida.
 
 | id | contraste | conjunto | n | mediana pareada | gana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| W1 | `d` ALTA − BAJA | TLP | | | | | |
-| W2 | `d` ALTA − BAJA | UAV123 | | | | | |
+| W1 | `d` ALTA − BAJA | TLP | 15 | −0.210 | 12/15 | 4.3e-02 | el desplazamiento no distingue |
+| W2 | `d` ALTA − BAJA | UAV123 | 10 | −0.013 | 5/10 | 1.0 | el desplazamiento no distingue |
+
+Las dos celdas caen muy por debajo del mínimo de 25 y por la regla 3 del §8 son **descriptivas**: 12
+secuencias de TLP y 23 de UAV123 no llegan a 3 fotogramas en algún grupo, contra las 2-6 estimadas.
+La verificación visual del §7 **contradice la lectura de la tabla** y manda ella. Lectura completa en
+[`35-mirar-la-imagen-tumba-la-metrica.md`](35-mirar-la-imagen-tumba-la-metrica.md).

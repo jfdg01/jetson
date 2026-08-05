@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 34 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 35 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -562,3 +562,22 @@ p, con la trampa nombrada: entre el 90 y el 95 la exactitud balanceada no se mue
 mientras la cobertura cae del 46% al 31%. **El arco de tres notas acaba absolviendo a la receta
 10/95**, que no está mal calibrada sino al borde del acantilado y del lado bueno. Sin verificación
 visual de esta tanda.
+
+> **§8 sin apoyo tras la nota 35.** El mecanismo que esa sección atribuye a la señal —el pico casa el
+> fondo donde se perdió el objetivo— se intentó medir y el instrumento no sirve.
+> Ver `notes/35-mirar-la-imagen-tumba-la-metrica.md` §9.
+
+### 35. Mirar la imagen tumba la métrica: el desplazamiento es ciego al tamaño de la caja — [`notes/35-mirar-la-imagen-tumba-la-metrica.md`](notes/35-mirar-la-imagen-tumba-la-metrica.md) · 0 h
+
+Intento de medir el mecanismo que la nota 34 §8 dejaba como hipótesis: cuando `conf` es alta y el
+objetivo no está, ¿la caja está anclada donde se perdió o ha derivado a un distractor? El instrumento
+pre-registrado —desplazamiento del centro en diagonales de la última caja presente— **no distingue**
+(−0.21 diagonales en TLP contra un umbral de media diagonal, −0.01 en UAV123), y las dos celdas son
+descriptivas por caer a n = 15 y n = 10: 12 secuencias de TLP no llegan a 3 fotogramas en algún grupo,
+contra las 2-6 estimadas. Los niveles por grupo (0.326 contra 1.309) sugerían un titular de anclaje
+que **el pareado deshace**, la trampa de siempre. Y la verificación visual obligatoria lo remata: en
+`Billiards2`, elegida por el propio criterio pre-registrado, la caja no está anclada sino **reventada
+a 286 veces el área inicial**, cubriendo la mesa entera con `conf` 0.83 también en fotogramas
+presentes. El desplazamiento del centro es ciego al tamaño, y el criterio de selección estaba sesgado
+hacia ese fallo. Post-hoc y sin p: 6 de 24 secuencias de TLP tienen cajas del grupo ALTA por encima
+de 4x el área inicial.
