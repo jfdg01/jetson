@@ -174,7 +174,13 @@ def live(world: carla.World, rig: Rig, title: str = "scene",
             # loop: waitKey keeps returning -1, and the next call against the
             # dead window aborts the run mid-teardown with "NULL guiReceiver".
             # Asking whether it is still there is the only notification there is
-            if cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) < 1:
+            # -- and on this Qt build the asking is what raises, so the answer
+            # arrives as the exception rather than as a zero. Both mean gone.
+            try:
+                closed = cv2.getWindowProperty(title, cv2.WND_PROP_VISIBLE) < 1
+            except cv2.error:
+                closed = True
+            if closed:
                 log.info("window closed")
                 break
             if key == SWAP_KEY:
