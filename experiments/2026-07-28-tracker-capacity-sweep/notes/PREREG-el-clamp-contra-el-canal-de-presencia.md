@@ -2,7 +2,7 @@
 
 Parte de [`../README.md`](../README.md).
 
-**Sellado:** 2026-08-05T10:27Z (Madrid), antes de escribir `analysis/clamp_channel.py`.
+**Sellado:** 2026-08-05T10:17Z (Madrid), antes de escribir `analysis/clamp_channel.py`.
 **Estado:** CORRIDO. Resultados en el §8.
 **Coste de dispositivo:** **cero**. Reanálisis de los JSON de la nota 51, ya commiteados.
 
@@ -86,7 +86,7 @@ inspeccionadas en el §5 de la nota 51.
 6. Si no cierra antes de las 11:00 de Madrid, se documenta el estado real y no se rellena ninguna
    tabla con números a medias.
 
-## 8. Resultados (TBD)
+## 8. Resultados
 
 | id | contraste | n | mediana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- |

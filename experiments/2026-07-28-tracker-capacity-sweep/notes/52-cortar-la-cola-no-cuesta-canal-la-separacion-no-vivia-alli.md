@@ -2,12 +2,12 @@
 
 Parte de [`../README.md`](../README.md).
 
-**Cuándo:** 2026-08-05T10:27Z -> 2026-08-05T10:40Z (Madrid).
+**Cuándo:** 2026-08-05T10:17Z -> 2026-08-05T10:22Z (Madrid).
 **Coste:** 0 corridas, **0.00 h de dispositivo**. Reanálisis de los JSON de la nota 51.
 **Datos:** `raw/asym-clamp33/` y `raw/asym-lt/`, las mismas 33 secuencias pareadas de UAV123.
 **Código:** `analysis/clamp_channel.py`, pre-registro en
 [`PREREG-el-clamp-contra-el-canal-de-presencia.md`](PREREG-el-clamp-contra-el-canal-de-presencia.md)
-(sellado 10:27Z).
+(sellado 10:17Z).
 
 ## 1. Por qué existe esta tanda
 
