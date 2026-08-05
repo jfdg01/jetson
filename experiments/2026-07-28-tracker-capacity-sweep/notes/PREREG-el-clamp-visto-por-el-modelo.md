@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T10:23Z (Madrid), antes de escribir `analysis/clamp_model.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. Resultados en el §8.
 **Coste de dispositivo:** **cero**. Reanálisis de los JSON de la nota 51, ya commiteados.
 
 ## 1. Por qué existe
@@ -81,9 +81,13 @@ Descriptivo y sin p:
 6. Si no cierra antes de las 11:00 de Madrid, se documenta el estado real y no se rellena ninguna
    tabla con números a medias.
 
-## 8. Resultados (TBD)
+## 8. Resultados
 
 | id | contraste | n | mediana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- |
-| H1 | `auc_pres(conf_cos)` clamp − base | | | | |
-| H2 | `auc_pres(conf)` clamp − base | | | | |
+| H1 | `auc_pres(conf_cos)` clamp − base | 33 | **−0.001** | 6.2e-01 | el clamp no cambia el coseno como canal |
+| H2 | `auc_pres(conf)` clamp − base | 33 | **+0.000** | 6.2e-01 | el clamp no cambia el pico como canal |
+
+Los dos nulos, y el nivel en presentes cambia +0.0000 de mediana en los dos canales. La predicción
+arriesgada del §4 salió entera. Lectura completa en
+[`53-el-modelo-no-nota-el-clamp-salvo-donde-lo-pierde-todo.md`](53-el-modelo-no-nota-el-clamp-salvo-donde-lo-pierde-todo.md).

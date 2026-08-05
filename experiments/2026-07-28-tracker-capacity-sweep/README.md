@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.6 h de dispositivo** sobre la Jetson a 15 W, 2905 corridas (las
-notas 18, 32 a 50 y 52 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
+notas 18, 32 a 50, 52 y 53 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -849,3 +849,16 @@ por encima. La media discrepa otra vez de la mediana (+0.044 y −0.048): el cla
 canal entre secuencias — `uav2` gana 0.35 de `auc_pres` mientras pierde 0.284 de AUC de caja. Falló
 la predicción arriesgada (esperaba G1 negativo) por tratar un estadístico de orden como si fuera de
 valor. Sin verificación visual de esta tanda.
+
+### 53. El modelo no nota el clamp, salvo donde lo pierde todo — [`notes/53-el-modelo-no-nota-el-clamp-salvo-donde-lo-pierde-todo.md`](notes/53-el-modelo-no-nota-el-clamp-salvo-donde-lo-pierde-todo.md) · 0.00 h
+
+Tercera y última mirada al clamp, ahora por lo que **el modelo ve**: `conf` y `conf_cos`, los dos
+canales que el dispositivo ya escribe, sobre las mismas 33 secuencias pareadas. **H1 −0.001 y H2
++0.000 de `auc_pres`, nulos** (q 6.2e-01), y el nivel mediano en fotogramas presentes cambia
+**+0.0000** en los dos canales pese a que el clamp muerde el 14-17% de los fotogramas: recortar el
+lado no reencuadra la ventana. El efecto vive entero en la cola — en `person19_3` el nivel de
+`conf_cos` en presentes se desploma de 0.520 a 0.058, la firma de una pérdida y no de un recorte,
+coherente con la imagen del §5 de la nota 51. Patrón de las tres notas: el clamp o no hace nada, o
+descarrila la secuencia entera. Recomendación para la Parte VI: si entra, entra con salvaguarda de
+descarrilamiento, y los canales para detectarlo siguen funcionando con el clamp puesto. Sin
+verificación visual de esta tanda.
