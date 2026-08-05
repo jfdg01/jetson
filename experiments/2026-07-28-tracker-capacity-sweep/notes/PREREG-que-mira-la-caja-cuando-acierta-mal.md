@@ -2,7 +2,8 @@
 
 Parte de [`../README.md`](../README.md).
 
-**Sellado:** 2026-08-05T08:15Z (Madrid), antes de escribir `analysis/absent_high.py`.
+**Sellado:** 2026-08-05T08:08Z (Madrid), antes de escribir `analysis/absent_high.py`. Sello corregido:
+ver la nota 36 §2.
 **Estado:** CORRIDO. Resultados en el §9.
 **Coste de dispositivo:** **cero**. Reanálisis de JSON ya commiteados.
 

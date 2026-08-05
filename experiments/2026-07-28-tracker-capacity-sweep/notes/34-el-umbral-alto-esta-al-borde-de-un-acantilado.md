@@ -2,7 +2,7 @@
 
 Parte de [`../README.md`](../README.md).
 
-**Cuándo:** 2026-08-05T08:05Z -> 2026-08-05T08:25Z
+**Cuándo:** 2026-08-05T08:05Z -> 2026-08-05T08:08Z (corregido; ver la nota 36 §2)
 **Coste:** 0 corridas, **0 h de dispositivo** — reanálisis de JSON ya commiteados
 **Datos:** calibración `raw/asym-lt/` (33 secuencias UAV123 con hueco), evaluación `raw/tlp-presence27/` (27 de TLP)
 **Código:** `analysis/tau_hi_sweep.py`, pre-registro [`PREREG-mover-solo-tau-hi.md`](PREREG-mover-solo-tau-hi.md)

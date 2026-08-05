@@ -2,8 +2,9 @@
 
 Parte de [`../README.md`](../README.md).
 
-**Sellado:** 2026-08-05T08:50Z (Madrid), antes de escribir `analysis/false_present.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Sellado:** 2026-08-05T08:14Z (Madrid), antes de escribir `analysis/false_present.py`. Sello
+corregido: ver la nota 36 §2.
+**Estado:** CORRIDO. Resultados en el §9.
 **Coste de dispositivo:** **cero**. Reanálisis de JSON ya commiteados.
 
 ## 1. Por qué existe
@@ -124,9 +125,16 @@ se pudo verificar, sin fotograma" y la clase queda como hipótesis.
    `tau_hi_sweep.py` ni `absent_high.py`.
 6. Los ledgers del proyecto y `proof/` no se tocan.
 
-## 9. Resultados (TBD)
+## 9. Resultados
 
 | id | pregunta | conjunto | n | secuencias con ANCLAJE > 0.5 | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- | --- |
-| X1 | ¿domina ANCLAJE? | TLP | | | | |
-| X2 | ¿domina ANCLAJE? | UAV123 | | | | |
+| X1 | ¿domina ANCLAJE? | TLP | 14 | 4/14 | 1.8e-01 | anclaje no domina |
+| X2 | ¿domina ANCLAJE? | UAV123 | 8 | 1/8 | 1.4e-01 | anclaje no domina |
+
+Las dos celdas caen por debajo del mínimo de 25 y por la regla 3 del §8 son **descriptivas**. La
+clase mayoritaria es **DERIVA** (61.3% de los fotogramas de TLP, 79.6% de los de UAV123), que es el
+caso que el §5 marcó como "todo el arco de notas 32 a 35 ha estado buscando en el sitio equivocado".
+Las dos verificaciones visuales del §7 **confirman** la clase que les asigna la tabla, al revés que
+en la nota 35. Lectura completa en
+[`36-el-falso-presente-es-deriva-no-anclaje.md`](36-el-falso-presente-es-deriva-no-anclaje.md).

@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 35 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 36 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -581,3 +581,19 @@ a 286 veces el área inicial**, cubriendo la mesa entera con `conf` 0.83 tambié
 presentes. El desplazamiento del centro es ciego al tamaño, y el criterio de selección estaba sesgado
 hacia ese fallo. Post-hoc y sin p: 6 de 24 secuencias de TLP tienen cajas del grupo ALTA por encima
 de 4x el área inicial.
+
+### 36. El falso "presente" es deriva a otro objeto, no anclaje al fondo — [`notes/36-el-falso-presente-es-deriva-no-anclaje.md`](notes/36-el-falso-presente-es-deriva-no-anclaje.md) · 0 h
+
+La nota 35 dejó el mecanismo sin separar y nombró el instrumento que lo haría: IoU contra la última
+caja presente, que penaliza a la vez desplazamiento y reventón. Con tres clases excluyentes en orden
+fijo —REVENTÓN `ratio > 4`, ANCLAJE `iou >= 0.5`, DERIVA el resto— sobre los fotogramas ausentes que
+superan `tau_hi`, la clase mayoritaria es **DERIVA**: 61.3% de los 416 falsos-presentes de TLP y 79.6%
+de los 137 de UAV123, con `iou` mediano 0.228 y **0.000**. El reventón de `Billiards2` existe pero es
+el 9.6% y el 5.1%. Los dos contrastes pre-registrados salen "anclaje no domina" (4/14 y 1/8) y son
+**descriptivos** por caer a n = 14 y n = 8. Las **dos** verificaciones visuales obligatorias confirman
+la clase de la tabla, al revés que en la nota 35: `PolarBear2` f683 tiene la caja aparcada sobre la
+roca donde estuvo el oso y encogida a una décima parte del área inicial; `CarChase1` f2442 la tiene
+sobre un todoterreno negro distinto del sedán objetivo, con `conf_cos` subiendo a +0.390. Lectura: el
+arco 32-35 buscaba dónde cortar y el corte no era el problema — nada comprueba la **identidad** del
+objeto seguido. Esta nota corrige además los sellos de hora de las notas 34 y 35, que iban por delante
+del reloj real (§2).

@@ -2,7 +2,7 @@
 
 Parte de [`../README.md`](../README.md).
 
-**Cuándo:** 2026-08-05T08:15Z -> 2026-08-05T08:45Z
+**Cuándo:** 2026-08-05T08:09Z -> 2026-08-05T08:14Z (corregido; ver la nota 36 §2)
 **Coste:** 0 corridas, **0 h de dispositivo** — reanálisis de JSON ya commiteados
 **Datos:** `raw/tlp-presence27/` (27 de TLP) y `raw/asym-lt/` (33 de UAV123 con hueco)
 **Código:** `analysis/absent_high.py`, `analysis/peek.py`, pre-registro [`PREREG-que-mira-la-caja-cuando-acierta-mal.md`](PREREG-que-mira-la-caja-cuando-acierta-mal.md)
