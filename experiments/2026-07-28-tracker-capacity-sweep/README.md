@@ -128,7 +128,7 @@ El detalle completo de cada tanda vive en `notes/`. Aquí queda el resumen y el 
 de cada tabla, las verificaciones visuales y los tropiezos están en el fichero enlazado. Cada fichero
 abre con su fecha, su rango horario y su coste de dispositivo.
 
-**Coste total del barrido: ~65.5 h de dispositivo** sobre la Jetson a 15 W, 2686 corridas (la nota
+**Coste total del barrido: ~66.3 h de dispositivo** sobre la Jetson a 15 W, 2818 corridas (la nota
 18 no añade ninguna: es reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
@@ -196,6 +196,10 @@ o rellenar el borde es **indiferente** (`c640` contra `c640_pad`), luego lo que 
 tamaño de ventana. Q3: `asym_lt` es **negativo en todo** — precisión de abstención 26.7%, de
 reenganche 24.7%, por debajo de lo que los brazos SAM2 recuperaban pasivamente. El verificador coseno
 llega al mismo techo: falta una cabeza de score entrenada, no otra heurística.
+
+> **Corregida por la nota 30.** Donde esta nota lee "dos verificadores independientes, el mismo techo
+> mediocre", hay que leer que solo el coseno tiene ese techo: el pico del corner-softmax se mueve
+> −0.229 con solo cambiar la geometría de ventana y cae a 0.456, por debajo del azar.
 
 ### 10. Ventana escalada al objeto: colapso y suelo — [`notes/10-ventana-escalada-al-objeto-colapso-y-suelo.md`](notes/10-ventana-escalada-al-objeto-colapso-y-suelo.md) · 2.85 h
 
@@ -468,3 +472,22 @@ al pre-registro §5:** el anclaje de H2 llamaba −0.014 a una diferencia de med
 Wilcoxon pareado, que vale −0.044; el umbral no era ambiguo y `asym_b` cae dentro con los dos.
 **Con verificación visual** (`truck3` 120 fps FOH y `person20` sin pausar, los cuatro brazos). Una
 tanda invalidada y repetida por contaminación con el panel de CARLA vivo (~20% de coste de más).
+
+### 30. El pico es de la ventana; el coseno sí es del sustituto — [`notes/30-el-pico-es-de-la-ventana-el-coseno-es-del-sustituto.md`](notes/30-el-pico-es-de-la-ventana-el-coseno-es-del-sustituto.md) · 0.80 h
+
+La nota 09 midió dos verificadores de presencia independientes en el mismo techo (0.711 y 0.714) y
+lo leyó como propiedad del sustituto. Los dos leían la misma red. La banda barata da la
+factorización: `asym_s` es `asym_b` con solo la ventana cambiada, `asym_t` con solo la profundidad.
+Sobre las 33 secuencias de UAV123 con hueco de GT, familia Holm de 4, **el techo se parte en dos**.
+El pico del corner-softmax **no** es del sustituto: cae **−0.229** (Holm 1.5e-05) cambiando solo la
+geometría de ventana, hasta 0.456, **por debajo del azar**. El coseno a la plantilla **sí** lo es:
+0.714 / 0.727 / 0.715 a través de ventana y profundidad (+0.001 y −0.014, ninguno significativo).
+Predicción arriesgada **acertada** — ventana movería más que profundidad, 0.229 contra 0.064 — y
+espejo de la nota 29, que midió esas mismas aristas empatadas en mIoU: presencia y calidad de caja
+no dependen de lo mismo. **G3:** `cv_vit` empata con la puerta desplegada (−0.048 y −0.016, 14/33,
+p 0.13/0.45) — nulo acotado; `cv_nano` no tiene canal (0.000 exacta). De paso: el `LOSS_GATE`
+desplegado opera en `maxgm` 0.283 sobre una señal cuyo mejor punto vale 0.482. **Con verificación
+visual**, y falsa mi propia hipótesis del pre-registro: `uav6` no es fallo de etiqueta sino oclusión
+real por el arco; en `bird1_3` el control explota la caja al encuadre entero y `asym_s` se engancha
+a los glifos del OSD con `conf` plana. **Fallo de proceso anotado:** la prosa del pre-registro dijo
+`+0.10` y el código `abs(d) > 0.10`; no se resuelve a posteriori, se registra.
