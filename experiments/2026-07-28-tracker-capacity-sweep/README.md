@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.6 h de dispositivo** sobre la Jetson a 15 W, 2905 corridas (las
-notas 18, 32 a 50, 52 y 53 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
+notas 18, 32 a 50, 52 a 54 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -861,4 +861,16 @@ lado no reencuadra la ventana. El efecto vive entero en la cola — en `person19
 coherente con la imagen del §5 de la nota 51. Patrón de las tres notas: el clamp o no hace nada, o
 descarrila la secuencia entera. Recomendación para la Parte VI: si entra, entra con salvaguarda de
 descarrilamiento, y los canales para detectarlo siguen funcionando con el clamp puesto. Sin
+verificación visual de esta tanda.
+
+### 54. El canal sí ve el descarrilamiento que causa el clamp — [`notes/54-el-canal-si-ve-el-descarrilamiento-que-causa-el-clamp.md`](notes/54-el-canal-si-ve-el-descarrilamiento-que-causa-el-clamp.md) · 0.00 h
+
+La nota 53 recomendaba vigilar el clamp con los canales sin haberlo medido; esto lo mide por
+fotograma. Etiqueta específica del clamp — el brazo acotado ha perdido el objetivo (IoU < 0.1) en un
+fotograma que el libre resuelve (IoU >= 0.5) — sobre 19 745 sanos y 2 123 descarrilados (y 498 al
+revés, donde el clamp gana). **`conf_cos` separa con 0.963 de AUC mediano y `conf` con 0.821**, con
+el nivel del coseno cayendo de 0.645 a **0.104**: lo que el clamp rompe es justo lo que el canal más
+barato detecta, porque un descarrilamiento es la ventana centrada en otra cosa y el coseno compara
+contra la plantilla del fotograma 0. **Toda la tabla es descriptiva: n = 12 secuencias**, y la
+etiqueta usa GT, así que mide que la señal existe, no que una puerta sin GT la explote. Sin
 verificación visual de esta tanda.

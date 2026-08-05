@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T10:25Z (Madrid), antes de escribir `analysis/clamp_derail.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. Resultados en el §8.
 **Coste de dispositivo:** **cero**. Reanálisis de los JSON de la nota 51.
 
 ## 1. Por qué existe
@@ -92,9 +92,14 @@ del arco (`person19_3` f1047) ya está abierto e interpretado en el §5 de la no
 6. Si no cierra antes de las 11:00 de Madrid, se documenta el estado real y no se rellena ninguna
    tabla con números a medias.
 
-## 8. Resultados (TBD)
+## 8. Resultados
 
 | id | canal | n | mediana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- |
-| D1 | `conf_cos` | | | | |
-| D2 | `conf` | | | | |
+| D1 | `conf_cos` | 12 | **0.963** | 2.0e-03 | el coseno ve el descarrilamiento |
+| D2 | `conf` | 12 | **0.821** | 2.0e-03 | el pico ve el descarrilamiento |
+
+**n = 12 < 25, así que toda la tabla es descriptiva** por la regla 4. La predicción arriesgada del
+§4 (D1 >= 0.70 y por encima de D2, nivel del coseno en descarrilados < 0.15) salió entera: 0.963,
+0.821 y 0.104. Lectura completa en
+[`54-el-canal-si-ve-el-descarrilamiento-que-causa-el-clamp.md`](54-el-canal-si-ve-el-descarrilamiento-que-causa-el-clamp.md).
