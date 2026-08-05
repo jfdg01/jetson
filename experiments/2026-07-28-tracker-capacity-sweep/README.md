@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.6 h de dispositivo** sobre la Jetson a 15 W, 2905 corridas (las
-notas 18, 32 a 50, 52 a 54 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
+notas 18, 32 a 50 y 52 a 55 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -874,3 +874,14 @@ barato detecta, porque un descarrilamiento es la ventana centrada en otra cosa y
 contra la plantilla del fotograma 0. **Toda la tabla es descriptiva: n = 12 secuencias**, y la
 etiqueta usa GT, así que mide que la señal existe, no que una puerta sin GT la explote. Sin
 verificación visual de esta tanda.
+
+### 55. El umbral transfiere; el rendimiento, no — [`notes/55-el-umbral-transfiere-el-rendimiento-no.md`](notes/55-el-umbral-transfiere-el-rendimiento-no.md) · 0.00 h
+
+La nota 54 midió que la señal existe; ésta le pone número. Umbral de `conf_cos` elegido **dejando
+fuera la secuencia** (ninguna ve su propio corte), etiqueta congelada de la nota 54. El corte es
+notablemente estable —**0.300 a 0.318** en doce ajustes, aunque se quite `person19_3` con sus 921
+descarrilados— y el rendimiento no: medianas de 0.981 de recuperación y 0.050 de falsa alarma contra
+medias de 0.710 y 0.206, con `bird1_3` en 0.898 de falsa alarma y `uav1_1` en 0.034 de recuperación.
+Seis de doce secuencias quedan mal servidas. Los dos veredictos salen "a medias" por falta de
+significación, no por la mediana. **Descriptiva entera: n = 12.** Corrige el tono del §8 de la nota
+54: el clamp es vigilable por secuencia, no todavía con un número. Sin verificación visual.

@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T10:30Z (Madrid), antes de escribir `analysis/clamp_gate.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. Resultados en el §8.
 **Coste de dispositivo:** **cero**. Reanálisis de los JSON de la nota 51.
 
 ## 1. Por qué existe
@@ -77,9 +77,15 @@ donde la recuperación cae por debajo de 0.5 o la falsa alarma pasa de 0.3.
 6. Si no cierra antes de las 11:00 de Madrid, se documenta el estado real y no se rellena ninguna
    tabla con números a medias.
 
-## 8. Resultados (TBD)
+## 8. Resultados
 
 | id | medida | n | mediana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- |
-| U1 | recuperación fuera de muestra | | | | |
-| U2 | falsa alarma fuera de muestra | | | | |
+| U1 | recuperación fuera de muestra | 12 | **0.981** | 8.4e-01 | lo coge a medias |
+| U2 | falsa alarma fuera de muestra | 12 | **0.050** | 8.5e-01 | molesta a medias |
+
+Las dos medianas caen del lado bueno de los umbrales, pero sin q < 0.05 el veredicto es el
+intermedio. Umbrales elegidos 0.300 a 0.318 (predicho 0.15 a 0.35); el riesgo que predije —dispersión
+del umbral— no ocurrió, y el que sí ocurrió fue la varianza del rendimiento. **n = 12 < 25:
+descriptiva entera.** Lectura completa en
+[`55-el-umbral-transfiere-el-rendimiento-no.md`](55-el-umbral-transfiere-el-rendimiento-no.md).

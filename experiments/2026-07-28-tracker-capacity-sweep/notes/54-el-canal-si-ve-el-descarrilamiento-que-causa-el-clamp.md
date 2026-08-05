@@ -141,3 +141,7 @@ entonces esto dice que la señal está ahí, no que el sistema sepa usarla.
 
 **Sin corrección a notas anteriores.** Da apoyo medido al §8 de la nota 53, que estaba marcado como
 interpretación.
+
+> **Puntero (nota 55):** con un corte global elegido fuera de la secuencia, la señal
+> sólo se explota en la mitad de las secuencias. Ver
+> [`55-el-umbral-transfiere-el-rendimiento-no.md`](55-el-umbral-transfiere-el-rendimiento-no.md).
