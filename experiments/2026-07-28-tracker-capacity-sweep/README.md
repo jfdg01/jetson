@@ -723,3 +723,18 @@ pre-registro eran incompatibles y la resolución se eligió después de ver fall
 `acc_abs` 1.000 es un artefacto de mediana con pocos ausentes por secuencia, y el canal no existe en
 los primeros 30 fotogramas. Verificación visual en `KinBall3`: con la pelota fuera de plano la caja
 se encoge 40 veces contra el borde mientras `conf` marca 0.638, muy por encima de `tau_lo`.
+El mecanismo que su §7 propone (la ganancia crece con la proporción de ausentes) queda **desmentido** por el §4 de la nota 45.
+
+### 45. Las constantes transfieren al otro brazo, y el mecanismo que propuse no era — [`notes/45-las-constantes-transfieren-al-otro-brazo-y-el-mecanismo-que-propuse-no-era.md`](notes/45-las-constantes-transfieren-al-otro-brazo-y-el-mecanismo-que-propuse-no-era.md) · 0.00 h
+
+Los cuatro z y las dos bandas de la nota 44, calibrados en `asym_b`/UAV123 y aplicados **congelados**
+al brazo `asym_s` sobre las 27 de TLP: `acc_bal` 0.598 a 0.766 por columna, contraste pareado +0.120
+ganando en 19 de 27, p Holm 2.2e-02, cobertura +0.031. Las cuatro condiciones del listón — **primer
+veredicto positivo del arco**, y en la versión dura de la pregunta (transferencia entre brazos sin
+recalibrar), porque `asym_s` no existe en el conjunto de calibración y el pre-registro se enmendó por
+escrito antes de correr. Contras: **no es evidencia independiente** (mismas 27 secuencias, mismos
+pesos) y parte del +0.120 es que la banda de `conf` decide **peor** en este brazo (R0 0.668 a 0.598).
+Dos hechos que la nota deja fijados: la n **no puede crecer** —sólo 27 de las 48 secuencias de TLP
+tienen fotogramas ausentes y en UAV123 las 33 son todas, así que el techo de potencia es del conjunto,
+no del presupuesto— y el mecanismo propuesto en el §7 de la nota 44 (la ganancia crece con la
+proporción de ausentes) **se midió y no es**: rho −0.056, p 7.8e-01.
