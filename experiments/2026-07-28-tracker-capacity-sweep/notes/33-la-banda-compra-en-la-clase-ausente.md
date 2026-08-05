@@ -2,7 +2,7 @@
 
 Parte de [`../README.md`](../README.md).
 
-**Cuándo:** 2026-08-05T08:00Z -> 2026-08-05T08:35Z
+**Cuándo:** 2026-08-05T07:55Z -> 2026-08-05T08:05Z
 **Coste:** 0 corridas, **0 h de dispositivo** — reanálisis de JSON ya commiteados
 **Datos:** calibración `raw/asym-lt/` (33 secuencias UAV123 con hueco), evaluación `raw/tlp-presence27/` (27 de TLP)
 **Código:** `analysis/abstention.py`, pre-registro [`PREREG-abstention-worth-it.md`](PREREG-abstention-worth-it.md)

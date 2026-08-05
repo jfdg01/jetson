@@ -2,8 +2,8 @@
 
 Parte de [`../README.md`](../README.md).
 
-**Sellado:** 2026-08-05T08:10Z (Madrid), antes de escribir `analysis/tau_hi_sweep.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Sellado:** 2026-08-05T08:05Z (Madrid), antes de escribir `analysis/tau_hi_sweep.py`.
+**Estado:** CORRIDO. Resultados en el §9.
 **Coste de dispositivo:** **cero**. Reanálisis de JSON ya commiteados.
 
 ## 1. Por qué existe
@@ -114,5 +114,10 @@ verificación visual de esta tanda".
 
 | id | contraste | métrica | n | mediana pareada | gana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| V1 | R3 − R0 | `decidido` | | | | | |
-| V2 | R3 − R0 | `acc_abs` | | | | | |
+| V1 | R3 − R0 | `decidido` | 27 | +0.000 | 0/27 | 1.0 | no ensancha |
+| V2 | R3 − R0 | `acc_abs` | 26 | +0.000 | 0/26 | 1.0 | sin coste en la clase ausente |
+
+La regla del §2 **selecciona el percentil 95**, que es el desplegado, así que R3 sale idéntica a R0 y
+los dos contrastes son degenerados: no informan de nada. Lo que informa es la rejilla dentro de
+muestra. La predicción arriesgada del §5 (percentil 75 u 80) falla. Lectura completa en
+[`34-el-umbral-alto-esta-al-borde-de-un-acantilado.md`](34-el-umbral-alto-esta-al-borde-de-un-acantilado.md).

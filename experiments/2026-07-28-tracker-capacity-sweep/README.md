@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18, 32 y 33 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 34 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -549,3 +549,16 @@ balanceada (17/24) — las dos celdas descriptivas por caer a n = 24, bajo el m�
 99.6% de sus llamadas por encima del umbral y sólo alcanza al 18.2% de los fotogramas ausentes,
 contra el 36.8% de la banda. Control post-hoc sin p: el mismo umbral sin abstención decide todo pero
 baja la exactitud sobre ausentes de 0.856 a 0.424. Sin verificación visual de esta tanda.
+
+### 34. El umbral alto está al borde de un acantilado: la regla elige el statu quo — [`notes/34-el-umbral-alto-esta-al-borde-de-un-acantilado.md`](notes/34-el-umbral-alto-esta-al-borde-de-un-acantilado.md) · 0 h
+
+Cierra el arco de la puerta de presencia con la palanca que nombraba la nota 33 §10: dejar `tau_lo`
+quieto y bajar sólo `tau_hi`. **No se puede mover.** La regla pre-registrada —el percentil más bajo
+de la población ausente que mantenga `acc_abs >= 0.85` dentro de muestra— selecciona el percentil 95,
+que es el desplegado, así que la regla nueva sale idéntica a la vieja y los dos contrastes son
+degenerados (+0.000, 0/27). Lo que informa es la rejilla: `acc_abs` cae en escalón, 0.895 -> 0.810
+entre los percentiles 95 y 90 dentro de muestra, y 0.856 -> 0.667 fuera. Descriptivo post-hoc y sin
+p, con la trampa nombrada: entre el 90 y el 95 la exactitud balanceada no se mueve (0.668 las dos)
+mientras la cobertura cae del 46% al 31%. **El arco de tres notas acaba absolviendo a la receta
+10/95**, que no está mal calibrada sino al borde del acantilado y del lado bueno. Sin verificación
+visual de esta tanda.
