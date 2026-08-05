@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 no añaden ninguna: son reanálisis). Es una
+notas 18, 32 y 33 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -531,3 +531,21 @@ sobre el conjunto con el que se calibró y el 31.2% sobre el que nunca vio, o se
 indecisión no viene del traspaso entre conjuntos sino de la receta de percentiles 10/95, y recalibrar
 mueve los umbrales tres diezmilésimas. Sin verificación visual de esta tanda. Cuarto y quinto fallo
 de prosa contra código del barrido, anotados.
+
+> **§10 matizado por la nota 33.** "La palanca es la regla de decisión y no la señal" sigue en pie,
+> pero moverla hacia un umbral único cuesta la clase ausente: la anchura de la banda viene de la
+> receta y su **colocación** compra +0.522 de exactitud sobre los ausentes.
+> Ver `notes/33-la-banda-compra-en-la-clase-ausente.md` §6.
+
+### 33. La banda de abstención sí compra, y compra en la clase ausente — [`notes/33-la-banda-compra-en-la-clase-ausente.md`](notes/33-la-banda-compra-en-la-clase-ausente.md) · 0 h
+
+Segundo reanálisis sin dispositivo, sobre los mismos JSON: ¿aporta algo la banda una vez se descuenta
+la tautología de "los extremos son fáciles"? Se compara la banda desplegada contra un umbral único en
+el punto de Youden **forzado a decidir el mismo número de fotogramas por secuencia**. La predicción
+arriesgada del pre-registro falla otra vez, ahora en la dirección contraria: **la colocación
+asimétrica compra +0.522 de exactitud sobre los ausentes decididos (23/24)** y +0.090 de exactitud
+balanceada (17/24) — las dos celdas descriptivas por caer a n = 24, bajo el mínimo del barrido, con
+`Jet3`, `CarChase3` y `DriftCar1` sin `acc_bal`. El mecanismo está medido: el umbral único gasta el
+99.6% de sus llamadas por encima del umbral y sólo alcanza al 18.2% de los fotogramas ausentes,
+contra el 36.8% de la banda. Control post-hoc sin p: el mismo umbral sin abstención decide todo pero
+baja la exactitud sobre ausentes de 0.856 a 0.424. Sin verificación visual de esta tanda.
