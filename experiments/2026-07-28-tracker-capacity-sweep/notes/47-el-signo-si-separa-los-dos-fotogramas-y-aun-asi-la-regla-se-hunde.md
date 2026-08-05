@@ -2,7 +2,7 @@
 
 Parte de [`../README.md`](../README.md).
 
-**Cuándo:** 2026-08-05T09:25Z -> 2026-08-05T09:33Z (Madrid).
+**Cuándo:** 2026-08-05T09:25Z -> 2026-08-05T09:29Z (Madrid).
 **Coste:** 0 corridas, **0.00 h de dispositivo**. Reanálisis de JSON ya commiteados.
 **Datos:** `raw/asym-lt/` (calibración, 33 de UAV123), `raw/tlp-presence27/` (evaluación, 27 de TLP).
 **Código:** `analysis/signed_geom.py`, pre-registro en

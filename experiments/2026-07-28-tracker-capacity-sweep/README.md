@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 47 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 48 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -773,3 +773,18 @@ en el presente, donde el canal sin signo daba −7.8 y −9.2. Corrige el §7 de
 residuo barato y concreto: medir `auc_pres(g_sig)` para separar "el canal no informa" de "la receta
 no le vale". Descriptivo aparte (U2): RC se queda sin `acc_bal` en 9 de 87 secuencias contra 1 de RN
 — el pero de recomendar el coseno solo, ahora contado.
+
+### 48. El canal informa, la receta no le vale, y la orientación cambia de secuencia — [`notes/48-el-canal-informa-la-receta-no-le-vale-y-la-orientacion-cambia-de-secuencia.md`](notes/48-el-canal-informa-la-receta-no-le-vale-y-la-orientacion-cambia-de-secuencia.md) · 0.00 h
+
+Las notas 46 y 47 medían el canal geométrico **envuelto** en la banda 10/95. Aquí se mide el canal
+desnudo, con AUC de presencia y sin umbrales, y las dos preguntas que el arco venía mezclando se
+separan. **X2: el canal con signo informa (+0.096 de `abs(auc−0.5)`, q 3.0e-08). X1: informa el
+triple menos que el mismo canal sin signo (−0.149, q 3.0e-05).** El descriptivo da el mecanismo: en
+**17 de 27 secuencias `auc(g_sig)` cae por debajo de 0.5**, o sea la orientación del canal firmado se
+invierte de una secuencia a otra —en unas el fallo típico es hincharse, en otras colapsar— y ninguna
+constante global puede aprovecharla; el valor absoluto es justo lo que lo arregla. Reconcilia las
+notas 43, 46 y 47 sin tocar ninguna medida: la geometría lleva señal de **anomalía**, no de
+**dirección**. Niveles en TLP `asym_b`: `conf_cos` 0.325 de `abs(auc−0.5)`, `deform` 0.306, `conf`
+0.181, `g_sig` 0.096. Lo desplegable no cambia (puerta sobre `z(conf_cos)`); el residuo sí: ya no es
+"más canales" sino **otra forma de puerta**, y el candidato que señalan estos números es un umbral
+relativo a la propia secuencia, que ya no sería reanálisis. Sin verificación visual de esta tanda.
