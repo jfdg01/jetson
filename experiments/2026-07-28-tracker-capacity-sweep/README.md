@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 42 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 43 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -694,3 +694,18 @@ el mismo fallo por vías distintas —coseno −0.249 y caja **5.1 veces** mayor
 del balón— mientras `conf` puntúa **más alto el fotograma malo** (0.408) que el bueno (0.272). La vía
 de los canales gratis queda explorada hasta el final: techo de identidad en torno a 0.72, muy por
 encima del 0.549 de `conf` y todavía insuficiente para una puerta.
+
+### 43. La geometría sí le añade algo al coseno, y rompe el techo de la nota 31 — [`notes/43-la-geometria-si-le-anade-algo-al-coseno-y-rompe-el-techo-de-la-nota-31.md`](notes/43-la-geometria-si-le-anade-algo-al-coseno-y-rompe-el-techo-de-la-nota-31.md) · 0 h
+
+Primer resultado del barrido que **rompe** el techo de la nota 31 en vez de confirmarlo. Las notas 41
+y 42 puntuaron los canales contra identidad; ésta los puntúa contra **presencia**, que es lo que la
+banda decide. La deformación de la caja sola **empata** con el coseno (Y1, mediana pareada +0.001,
+gana en 14/27), pero combinada con él por media de rangos le añade: **+0.043** pareado, gana en 20 de
+27, p Holm 2.8e-03, y el nivel sube de **0.781 a `auc_pres` 0.862** sobre las 27 de TLP no vistas,
+con UAV123 replicando la dirección (0.709 a 0.758). Ninguna secuencia fuera de los mínimos en ninguno
+de los dos conjuntos. El autocomprobante reproduce los dos números de la nota 31 §6 (0.781 y 0.663)
+sobre una población construida de cero. La verificación visual en `MotorcycleChase` f106 contra f1887
+enseña el mecanismo: con el objetivo fuera de plano la caja **ocupa el fotograma entero**, 13 veces su
+área, mientras `conf` sigue en 0.460, por encima de `tau_lo`. Los tres contras, en la nota: es un AUC
+de canal y **no** una puerta (aviso vivo de la nota 32), la geometría sola no gana, y el canal **no
+existe en los primeros 30 fotogramas**, que es donde vive el problema de la Parte V.

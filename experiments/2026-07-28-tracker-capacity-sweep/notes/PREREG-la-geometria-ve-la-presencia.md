@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T08:55Z (Madrid), antes de escribir `analysis/deform_presence.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. Resultados en el §8.
 **Coste de dispositivo:** **cero**. Reanálisis de JSON ya commiteados.
 
 ## 1. Por qué existe
@@ -108,9 +108,15 @@ producir, la nota dirá "no se pudo verificar, sin fotograma".
 5. No se toca ningún módulo anterior de `analysis/`; este script importa lo que necesite.
 6. Los ledgers del proyecto y `proof/` no se tocan.
 
-## 8. Resultados (TBD)
+## 8. Resultados
 
 | id | contraste | conjunto | n | mediana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- | --- |
-| Y1 | `auc_pres(deform)` − `auc_pres(conf_cos)` | TLP | | | | |
-| Y2 | `auc_pres(combo)` − `auc_pres(conf_cos)` | TLP | | | | |
+| Y1 | `auc_pres(deform)` − `auc_pres(conf_cos)` | TLP | 27 | +0.001 (gana 14/27) | 5.6e-01 | empatan |
+| Y2 | `auc_pres(combo)` − `auc_pres(conf_cos)` | TLP | 27 | +0.043 (gana 20/27) | 2.8e-03 | la geometría le añade algo al coseno |
+
+Nivel absoluto: `auc_pres(combo)` mediano en TLP **0.862**, que **supera** el 0.781 del coseno en la
+nota 31 §6. UAV123 replica la dirección (0.709 a 0.758, sin p). Ninguna secuencia fuera de los mínimos
+en ninguno de los dos conjuntos. La verificación visual del §6 se hizo sobre `MotorcycleChase` (f106
+contra f1887) y confirma el mecanismo. Sigue siendo un AUC de canal y no una puerta. Lectura completa
+en [`43-la-geometria-si-le-anade-algo-al-coseno-y-rompe-el-techo-de-la-nota-31.md`](43-la-geometria-si-le-anade-algo-al-coseno-y-rompe-el-techo-de-la-nota-31.md).
