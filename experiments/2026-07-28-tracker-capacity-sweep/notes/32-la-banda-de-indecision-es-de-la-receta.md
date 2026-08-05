@@ -49,9 +49,11 @@ pre-registrada (`abs(d) <= 0.03`) y el signo ni siquiera es el esperado. La vent
 exactitud no separa de cero con n = 25 y se reporta como lo que es: un nulo acotado en la dirección
 buena, **no** una prueba de que el coseno acierte más.
 
-T2 corre sobre n = 25 y no 27 porque dos secuencias no tienen ninguna clase decidida en alguno de los
-dos canales y su `acc_bal` es NaN. Se declaran así, no se cuentan como cero. Está por encima del
-mínimo de 25 del barrido, justo.
+T2 corre sobre n = 25 y no 27 porque `acc_bal` sale NaN en una secuencia de cada canal, y **no son la
+misma**: `Jet3` con `conf` (y también con `combo`) y `BreakfastClub` con `cos`. En las dos, la puerta
+no decide ni un solo fotograma de alguna de las dos clases, así que no hay exactitud balanceada que
+calcular; se declaran NaN y no cero, y el pareado pierde las dos. n = 25 queda justo en el mínimo del
+barrido, no por encima.
 
 **T3, descriptivo y sin p:** `combo` − `cos` da −0.047 en `decidido` (12/27) y −0.028 en `acc_bal`
 (11/25). La conjunción decide **menos** que el coseno solo y no acierta más. Esta mitad de la
