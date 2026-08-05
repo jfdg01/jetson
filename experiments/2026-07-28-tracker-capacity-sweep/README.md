@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 46 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 47 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -756,3 +756,20 @@ Contras: es un nulo acotado con n 26 que no puede crecer, y RC se queda sin `acc
 secuencias que RN. Corrige la atribución de las notas 43 a 45 — la ganancia sobre `conf` es
 compatible con venir entera del coseno. Lo desplegable pasa a ser una puerta sobre `z(conf_cos)`,
 que además existe desde el primer fotograma.
+Su §7 propone un canal geométrico **con signo** como lo que falta; la nota 47 lo mide y **empeora**
+la regla (−0.250 y −0.281, q < 1e-4).
+
+### 47. El signo sí separa los dos fotogramas, y aun así la regla se hunde — [`notes/47-el-signo-si-separa-los-dos-fotogramas-y-aun-asi-la-regla-se-hunde.md`](notes/47-el-signo-si-separa-los-dos-fotogramas-y-aun-asi-la-regla-se-hunde.md) · 0.00 h
+
+La nota 46 dejó escrito que al canal geométrico le faltaba el signo. Se mide: `g_sig` =
+`log(area/mediana)` sin valor absoluto, misma receta, mismas constantes. **U1 (`RS` contra `RC`)
+−0.250 con q 5.2e-05 y U3 (`RG` contra `RD`) −0.281 perdiendo en 26 de 26**: el signo no rescata la
+geometría, la empeora, con el efecto más grande y la p más pequeña del arco. El mecanismo está en el
+umbral, no en el canal: `tau_hi` de RG sale **+4.615** porque el percentil 95 sobre los ausentes se
+lo lleva la cola de hinchazón, y la regla acaba decidiendo el 10% de los fotogramas (RS el 5.5%), con
+`acc_bal` mediana clavada en 0.500. La verificación visual va **a favor** de la hipótesis a nivel de
+fotograma y en contra a nivel de regla: en `Billiards2`, `g_sig` +5.042 en el ausente contra −5.880
+en el presente, donde el canal sin signo daba −7.8 y −9.2. Corrige el §7 de la nota 46. Deja un
+residuo barato y concreto: medir `auc_pres(g_sig)` para separar "el canal no informa" de "la receta
+no le vale". Descriptivo aparte (U2): RC se queda sin `acc_bal` en 9 de 87 secuencias contra 1 de RN
+— el pero de recomendar el coseno solo, ahora contado.
