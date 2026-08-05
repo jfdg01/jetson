@@ -3,7 +3,7 @@
 Parte de [`../README.md`](../README.md).
 
 **Sellado:** 2026-08-05T10:27Z (Madrid), antes de escribir `analysis/clamp_channel.py`.
-**Estado:** PRE-REGISTRADO, sin correr.
+**Estado:** CORRIDO. Resultados en el §8.
 **Coste de dispositivo:** **cero**. Reanálisis de los JSON de la nota 51, ya commiteados.
 
 ## 1. Por qué existe
@@ -90,5 +90,9 @@ inspeccionadas en el §5 de la nota 51.
 
 | id | contraste | n | mediana | p Holm | veredicto |
 | --- | --- | --- | --- | --- | --- |
-| G1 | `auc_pres(g_sig)` clamp − base | | | | |
-| G2 | `auc_pres(deform)` clamp − base | | | | |
+| G1 | `auc_pres(g_sig)` clamp − base | 33 | **+0.001** | 3.2e-01 | el clamp no cambia el canal en la deformación con signo |
+| G2 | `auc_pres(deform)` clamp − base | 33 | **−0.001** | 2.8e-01 | el clamp no cambia el canal en la deformación absoluta |
+
+Los dos nulos: la separación no vivía en la cola, porque `auc_pres` es orden y la cola es valor. La
+predicción arriesgada del §4 (G1 negativo entre −0.03 y −0.12) falló. Lectura completa en
+[`52-cortar-la-cola-no-cuesta-canal-la-separacion-no-vivia-alli.md`](52-cortar-la-cola-no-cuesta-canal-la-separacion-no-vivia-alli.md).

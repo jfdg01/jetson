@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.6 h de dispositivo** sobre la Jetson a 15 W, 2905 corridas (las
-notas 18 y 32 a 50 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
+notas 18, 32 a 50 y 52 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -836,3 +836,16 @@ ausentes**, máximo global de +7.522 a +2.796. Con verificación visual: en el f
 `person19_3`, GT y `asym_b` están sobre la persona y `asym_clamp` está en la esquina del fotograma.
 Lectura: defensa contra la cola, no mejora de la media; la pregunta que lo motivó (CARLA, lazo
 cerrado) sigue sin contestar.
+
+### 52. Cortar la cola no cuesta canal — [`notes/52-cortar-la-cola-no-cuesta-canal-la-separacion-no-vivia-alli.md`](notes/52-cortar-la-cola-no-cuesta-canal-la-separacion-no-vivia-alli.md) · 0.00 h
+
+Reanálisis de los JSON de la nota 51 para cobrar la sospecha que dejaba abierta: si el clamp corta la
+cola de `g_sig` en ausentes, y la nota 47 identificó esa cola como lo que fija `tau_hi` de RG,
+¿cuesta canal de presencia? **No: G1 +0.001 y G2 −0.001 de `auc_pres`, los dos nulos** (q 3.2e-01 y
+2.8e-01, n 33), medido sin bandas y sin ajuste porque `asym_clamp` sólo existe en UAV123 y cualquier
+banda ajustada allí favorecería a un brazo. El mecanismo es que la ROC es un estadístico de **orden**
+y la cola era el **valor extremo**: da igual que un ausente esté 7.5 o 2.8 por encima mientras siga
+por encima. La media discrepa otra vez de la mediana (+0.044 y −0.048): el clamp redistribuye el
+canal entre secuencias — `uav2` gana 0.35 de `auc_pres` mientras pierde 0.284 de AUC de caja. Falló
+la predicción arriesgada (esperaba G1 negativo) por tratar un estadístico de orden como si fuera de
+valor. Sin verificación visual de esta tanda.
