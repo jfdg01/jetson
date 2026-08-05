@@ -129,7 +129,7 @@ de cada tabla, las verificaciones visuales y los tropiezos están en el fichero 
 abre con su fecha, su rango horario y su coste de dispositivo.
 
 **Coste total del barrido: ~69.3 h de dispositivo** sobre la Jetson a 15 W, 2872 corridas (las
-notas 18 y 32 a 43 no añaden ninguna: son reanálisis). Es una
+notas 18 y 32 a 46 no añaden ninguna: son reanálisis). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -709,6 +709,8 @@ enseña el mecanismo: con el objetivo fuera de plano la caja **ocupa el fotogram
 área, mientras `conf` sigue en 0.460, por encima de `tau_lo`. Los tres contras, en la nota: es un AUC
 de canal y **no** una puerta (aviso vivo de la nota 32), la geometría sola no gana, y el canal **no
 existe en los primeros 30 fotogramas**, que es donde vive el problema de la Parte V.
+Su lectura como AUC de canal se sostiene, pero **como puerta la geometría no añade nada sobre el
+coseno**: lo mide la nota 46 (+0.002, p Holm 7.8e-01).
 
 ### 44. La puerta nueva decide mejor, pero no lo bastante para el listón — [`notes/44-la-puerta-nueva-decide-mejor-pero-no-lo-bastante-para-el-liston.md`](notes/44-la-puerta-nueva-decide-mejor-pero-no-lo-bastante-para-el-liston.md) · 0.00 h
 
@@ -738,3 +740,19 @@ Dos hechos que la nota deja fijados: la n **no puede crecer** —sólo 27 de las
 tienen fotogramas ausentes y en UAV123 las 33 son todas, así que el techo de potencia es del conjunto,
 no del presupuesto— y el mecanismo propuesto en el §7 de la nota 44 (la ganancia crece con la
 proporción de ausentes) **se midió y no es**: rho −0.056, p 7.8e-01.
+El positivo sigue en pie tal como está enunciado, pero la nota 46 cambia **a qué se atribuye**: el
+aporte de la geometría por encima del coseno es +0.002.
+
+### 46. La geometría no hace falta: basta el coseno — [`notes/46-la-geometria-no-hace-falta-basta-el-coseno.md`](notes/46-la-geometria-no-hace-falta-basta-el-coseno.md) · 0.00 h
+
+Ablación pre-registrada de la puerta: las notas 44 y 45 midieron `s_nuevo` contra `conf`, nunca
+contra el coseno solo. Con las mismas constantes congeladas y los mismos fotogramas, cuatro reglas —
+R0 (`conf`), RC (`z(conf_cos)`), RD (`z(deform)`), RN (la suma). **V1 = `acc_bal(RN)` − `acc_bal(RC)`
+sale +0.002, ganando 13 de 26, p Holm 7.8e-01: el canal geométrico no aporta nada por encima del
+coseno.** V2 (`RC` − `R0`) +0.066 pero q 3.8e-01, intermedio. La verificación visual da el mecanismo:
+en `Billiards2` la deformación hunde igual un fotograma ausente (f609, RD −7.8) y uno presente
+(f812, RD −9.2), o sea es un detector de anomalía sin señal de presencia y sus errores se cancelan.
+Contras: es un nulo acotado con n 26 que no puede crecer, y RC se queda sin `acc_bal` en más
+secuencias que RN. Corrige la atribución de las notas 43 a 45 — la ganancia sobre `conf` es
+compatible con venir entera del coseno. Lo desplegable pasa a ser una puerta sobre `z(conf_cos)`,
+que además existe desde el primer fotograma.
