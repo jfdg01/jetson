@@ -183,8 +183,8 @@ colapso cuando los datos **descartan** una correlación alta, no cuando
 simplemente no la ven.
 
 Es la única operación de este marco que puede **subir** `n_effective`, y eso
-contradice de frente la invariante I2 de `HANDOFF.md` («`n_effective` sólo puede
-deflactar»). Se admite bajo cuatro condiciones, las cuatro comprobables:
+contradice de frente la regla de que `n_effective` sólo puede
+deflactar. Se admite bajo cuatro condiciones, las cuatro comprobables:
 
 1. la regla es mecánica y se aplica a las 14 afirmaciones agrupadas por igual, no
    a la que convenía;

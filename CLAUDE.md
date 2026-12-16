@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Repo de una tesis de máster sobre LLM locales en una Jetson Orin Nano 8 GB. Los experimentos de las seis Partes están congelados. La tesis es el único entregable, y su trabajo vive en el mapa `Mapa: escribir y entregar la tesis` (#10). Lee `HANDOFF.md` antes de empezar.
+Repo de una tesis de máster sobre LLM locales en una Jetson Orin Nano 8 GB. Los experimentos de las seis Partes están congelados. La tesis es el único entregable, y su trabajo vive en el mapa `Mapa: escribir y entregar la tesis` (#10). Corre `make test` al empezar: una suite en verde es la condición para trabajar.
 
 ## Los números de la tesis
 
@@ -10,6 +10,10 @@ Repo de una tesis de máster sobre LLM locales en una Jetson Orin Nano 8 GB. Los
 - Marca una estimación como estimación. Un resultado negativo es contenido de la tesis.
 - La tesis defiende *maintain-and-deliver*, y no *select* (R-28, decisión del autor). Elegir entre candidatos entra como una propuesta medida, y no como un resultado.
 - Los ID de los experimentos se citan tal cual, sin renumerar.
+- Un negativo de un diseño que nunca podía llegar a alpha no es un hallazgo. `thesis/stats-report.md` marca si cada afirmación era alcanzable, y un negativo inalcanzable lleva ese caveat.
+- Comprueba el párrafo, y no solo el número. Dos cifras ciertas juntas pueden decir algo falso, como 0,14 ms/frame de ByteTrack al lado de unos 160 ms/frame del carry de SAM2.
+- Imprime el esquema de un JSON antes de leer un campo. Un nombre de campo adivinado da un número preciso y falso.
+- Cita un texto por una frase entre comillas, y no por su número de línea.
 
 ## Mira la imagen
 
