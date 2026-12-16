@@ -102,14 +102,9 @@ eeprom.bin
 
 # Auto-continuation runtime state (logs, sentinels, locks) — mechanism in scripts/ is committed
 .auto-continue/
-.claude/loop*
 .claude/settings.local.json
 runners/sitl/external/
 runners/_gz_feed.log
-.claude/autoresearch.log
-.claude/autoresearch-logs/
-.claude/autoresearch.STOP
-.claude/autoresearch.deadline
 
 # showcase clips are large; stills + README are tracked
 showcase/**/*.mp4
