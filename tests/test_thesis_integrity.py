@@ -8,10 +8,6 @@ that claims more independence than the rows support, and a number whose measurin
 machine was never recorded (the defect that let "todo corre en la placa" sit in
 README.md while Part V ran its tracker on an RTX 3090).
 
-The rules themselves, and why each exists, are in HANDOFF.md. This file is only
-the enforcement. A rule that cannot be checked mechanically lives there and not
-here, on purpose - a doc that asks nicely is not an invariant.
-
 RATCHET TESTS
 -------------
 Some invariants are not satisfied yet; making them hard assertions today would
@@ -288,7 +284,7 @@ def test_machine_field_coverage_ratchet(claims):
 
     The thesis premise is edge deployment on a Jetson Orin Nano. A number
     measured on an RTX 3090 does not support that premise, and the registry
-    could not tell the two apart until R-2. See HANDOFF.md invariant 3.
+    could not tell the two apart until R-2.
 
     Ratchet closed at 0 - a new claim without `machine` now fails outright.
     """
@@ -722,4 +718,4 @@ def test_first_read_surfaces_cite_the_deflated_p(claims):
                             f"{rel}:{lineno} quotes {cid}'s undeflated p = {m.group(1)} bare "
                             f"(deflated: {evaluate(by_id[cid]).p_value:.3g})")
     assert not bad, (
-        "first-read surfaces must cite the deflated p (HANDOFF I2):\n  " + "\n  ".join(bad))
+        "first-read surfaces must cite the deflated p:\n  " + "\n  ".join(bad))
