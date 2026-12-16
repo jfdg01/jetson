@@ -36,16 +36,7 @@ Una fecha de un doc va en `YYYY-MM-DDThh:mmZ`, con la hora local de Madrid sin c
 - Una fuente nueva entra en `thesis/refs.bib`.
 - La prosa de la tesis sigue `thesis/guia-de-estilo.md`, que dice también cuándo la revisa el agente.
 
-## Agent skills
+## Las skills de agente
 
-### Issue tracker
-
-GitHub Issues on `jfdg01/jetson`, through the `gh` CLI. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context: `CONTEXT.md` + `docs/adr/` at the root, made lazily by `/domain-modeling`. See `docs/agents/domain.md`.
+- **El tracker de issues:** las issues de GitHub de `jfdg01/jetson`, con el CLI `gh`. Ver `docs/agents/issue-tracker.md`.
+- **Las labels de triage:** las cinco por defecto, `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` y `wontfix`. Ver `docs/agents/triage-labels.md`.
