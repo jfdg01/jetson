@@ -256,7 +256,7 @@ Supporting decisions, each with what was given up:
 - **Co-residency in 8 GB is tight.** VLM + tracker + KV cache + frame buffers may force load-on-demand,
   adding a ~2 s reload to every re-ground.
 - **AerialMind license chain:** derives from VisDrone (CC BY-NC-SA 3.0, academic-only) + UAVDT —
-  fine for the thesis, not for non-academic use (identical to RefDrone; see `docs/dataset-survey-refdrone.md` §5.1).
+  fine for the thesis, not for non-academic use (identical to RefDrone; see `thesis/notas/dataset-survey-refdrone.md` §5.1).
 - **Acquire ambiguity:** "the white car" with three white cars → acquire highest-confidence match,
   document the limitation. Twin white cars mid-track → ID-switch risk (AerialMind ID-consistency
   measures it; reserved mitigation = appearance-embedding gate).
