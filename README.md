@@ -91,7 +91,7 @@ la decisión de **no** volver a medir la Parte V en la placa, y por qué, está 
 
 El repositorio es un cuaderno de laboratorio, y su base son dos partes:
 
-- **Parte I — Exploratoria** (`experiments/`, `runners/`, `runners/legacy/`, `archive/`): campañas de benchmark del dispositivo y el arco inicial de fine-tune del VLM (Stages 1–4). Congelada como registro histórico.
+- **Parte I — Exploratoria** (`experiments/`, `runners/`, `runners/legacy/`): campañas de benchmark del dispositivo y el arco inicial de fine-tune del VLM (Stages 1–4). Congelada como registro histórico.
 - **Parte II — Rebuild principled** (paquete `grounding/`): reconstrucción deliberada organizada en torno a **un único contrato compartido** (`grounding/contract.py`: prompt, parser y métricas, importados por todos los módulos para que no vuelvan a divergir) y un flujo *fidelidad-antes-que-GPU* con fases con puerta. Ver [`grounding/README.md`](grounding/README.md).
 
 El trabajo posterior extiende esta base: seguimiento persistente y permanencia de objeto (Parte III), refinamiento end-to-end del bucle de vuelo (Parte IV) y grounding anticipatorio / warm-start (Parte V) y vuelo en bucle cerrado (Parte VI). Los libros de resultados y decisiones están divididos por parte:
