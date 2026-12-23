@@ -1,15 +1,13 @@
-# Triage Labels
+# Las labels de triage
 
-The skills speak in terms of five canonical triage roles. This file maps those roles to the actual label strings used in this repo's issue tracker.
+Las skills hablan de cinco roles de triage. Esta tabla da la label de cada rol en las issues de este repo.
 
-| Label in mattpocock/skills | Label in our tracker | Meaning                                  |
-| -------------------------- | -------------------- | ---------------------------------------- |
-| `needs-triage`             | `needs-triage`       | Maintainer needs to evaluate this issue  |
-| `needs-info`               | `needs-info`         | Waiting on reporter for more information |
-| `ready-for-agent`          | `ready-for-agent`    | Fully specified, ready for an AFK agent  |
-| `ready-for-human`          | `ready-for-human`    | Requires human implementation            |
-| `wontfix`                  | `wontfix`            | Will not be actioned                     |
+| Rol en mattpocock/skills | Label en este repo | Significado                                 |
+| ------------------------ | ------------------ | ------------------------------------------- |
+| `needs-triage`           | `needs-info`       | Falta algo que solo sabe el dueño           |
+| `needs-info`             | `needs-info`       | Falta algo que solo sabe el dueño           |
+| `ready-for-agent`        | `ready-for-agent`  | Especificada entera, lista para un agente   |
+| `ready-for-human`        | `ready-for-human`  | Necesita la implementación de una persona   |
+| `wontfix`                | `wontfix`          | No se va a hacer                            |
 
-When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table.
-
-Edit the right-hand column to match whatever vocabulary you actually use.
+Una skill que nombra un rol usa la label de su fila.

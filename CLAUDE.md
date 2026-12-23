@@ -39,4 +39,4 @@ Una fecha de un doc va en `YYYY-MM-DDThh:mmZ`, con la hora local de Madrid sin c
 ## Las skills de agente
 
 - **El tracker de issues:** las issues de GitHub de `jfdg01/jetson`, con el CLI `gh`. Ver `docs/agents/issue-tracker.md`.
-- **Las labels de triage:** las cinco por defecto, `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` y `wontfix`. Ver `docs/agents/triage-labels.md`.
+- **Las labels de triage:** cada rol usa una label con su mismo nombre: `needs-info`, `ready-for-agent`, `ready-for-human` y `wontfix`. El rol `needs-triage` usa la label `needs-info`. Ver `docs/agents/triage-labels.md`.
