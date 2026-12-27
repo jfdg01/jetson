@@ -2,7 +2,7 @@
 
 ### La motivación
 
-Un operador que quiere seguir un vehículo con un dron puede señalarlo en una pantalla o pilotar a mano. Describirlo con una frase, como «el coche rojo junto al camión», es más natural, y no exige haber definido antes una lista de objetos. Los modelos de visión y lenguaje (VLM, *vision-language model*) hacen posible esa forma de pedir: reciben una imagen y una frase, y devuelven la posición del objeto descrito.
+Un operador que quiere seguir un vehículo con un dron puede señalarlo en una pantalla o pilotar a mano. Describirlo con una frase, como «el coche rojo junto al camión», no exige haber definido antes una lista de objetos. Los modelos de visión y lenguaje (VLM, *vision-language model*) hacen posible esa forma de pedir: reciben una imagen y una frase, y devuelven la posición del objeto descrito.
 
 Un modelo grande no cabe en una placa pequeña, y se usa a través de un servidor al que hay que enviar las imágenes. Un dron no siempre tiene una conexión estable, y su vídeo puede ser información que no conviene enviar a un tercero. Ejecutar el modelo a bordo evita las dos dependencias. A cambio, el modelo tiene que caber en un ordenador pequeño, alimentado por la misma batería que los motores.
 
@@ -20,7 +20,7 @@ Esta tesis estudia una salida: hacer el trabajo lento antes de que haga falta. E
 
 La tesis defiende que un modelo lento a bordo puede iniciar un seguimiento si su respuesta se prepara antes de la orden y otro modelo más rápido la mantiene. Aporta cuatro resultados y un método:
 
-- **La medida de la espera en una placa de 8 GB.** El VLM acierta el objetivo en la imagen enviada en 25 de 25 secuencias de vídeo aéreo, y su caja sigue siendo válida al llegar en 4 (sección 5.4).
+- **La medida de la espera en una placa de 8 GB.** El VLM acierta el objetivo en la imagen enviada en 24 de 25 secuencias de vídeo aéreo, y su caja sigue siendo válida al llegar en 4 (sección 5.4).
 - **La comparación entre localizar antes y después de la orden.** Con la caja previa se superan 21 de 25 secuencias de vídeo, y con la posterior, 5. El VLM se ejecutó en la placa, y el *tracker*, en un ordenador con una RTX 3090. En vuelo simulado, con la caja inicial verdadera, son 23 y 2 de 25 (secciones 5.5 y 5.6). La condición posterior es la más sencilla posible, así que se defiende la dirección de la diferencia, y no su tamaño.
 - **Un VLM ajustado con imágenes de dron y medido en la placa.** Acierta el 62,6 % de 439 expresiones con un solo objetivo, sin una pérdida apreciable al exportarlo (sección 5.2).
 - **El coste de mantener el objetivo.** Son 5,65 W más que el reposo en la placa, a unas 6 imágenes por segundo, junto con el efecto del tamaño de la imagen en el acierto y en el ritmo (sección 5.6).

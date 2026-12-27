@@ -20,7 +20,7 @@ El trabajo se divide en seis Partes consecutivas. Cada una parte de lo que la an
 El sistema parte de una situación concreta. Un dron ya está en el aire y envía vídeo a su ordenador de a bordo. Un operador escribe qué quiere seguir, como «the red car near the bridge», y el dron debe seguirlo. Entre la orden y el movimiento hay tres tareas distintas:
 
 - **Localizar.** Un VLM recibe una imagen y la frase, y devuelve la caja del objetivo. Es la única pieza que entiende el lenguaje, y también la más lenta. La primera localización, sobre la imagen completa y sin información previa, se llama adquisición. Una localización nueva de un objetivo que ya se sigue se llama reanclaje, y puede usar un recorte alrededor de la última caja.
-- **Mantener.** SAM2 (*Segment Anything Model 2*) [@ravi2024sam2] recibe esa caja y la traslada de una imagen a la siguiente. Esta tarea se llama *carry* en el resto del texto. Las Partes I y III usaron en su lugar ByteTrack [@zhang2022bytetrack], un *tracker* que asocia cajas sin mirar el contenido de la imagen.
+- **Mantener.** SAM2 [@ravi2024sam2] recibe esa caja y la traslada de una imagen a la siguiente. Esta tarea se llama *carry* en el resto del texto. Las Partes I y III usaron en su lugar ByteTrack [@zhang2022bytetrack], un *tracker* que asocia cajas sin mirar el contenido de la imagen.
 - **Controlar.** Un controlador convierte la posición de la caja en una orden de velocidad, y la envía al autopiloto con el protocolo MAVLink.
 
 La [[fig-4-1]] muestra cómo se conectan.
@@ -29,7 +29,7 @@ La [[fig-4-1]] muestra cómo se conectan.
 
 ![](../figuras/arquitectura.png)
 
-Las tres tareas tienen ritmos muy distintos. El VLM tarda 4,3 s de mediana en responder con la imagen completa (Jetson a 15 W, modelo cuantizado a 8 bits; [[tab-5-12]]). SAM2 procesa en la placa unas 2 imágenes por segundo si miden 1.024 píxeles de lado, y unas 7 si miden 640. El controlador envía una orden cada 50 ms.
+Las tres tareas tienen ritmos distintos. El VLM tarda 4,3 s de mediana en responder con la imagen completa (Jetson a 15 W, modelo cuantizado a 8 bits; [[tab-5-12]]). SAM2 procesa en la placa unas 2 imágenes por segundo si miden 1.024 píxeles de lado, y unas 7 si miden 640. El controlador envía una orden cada 50 ms.
 
 El sistema separa las tareas en hilos para que ninguna detenga a otra. El VLM entrega su caja a SAM2, y SAM2 escribe la caja más reciente en una variable compartida. El lazo de control la lee 20 veces por segundo, y entre dos cajas nuevas repite la última. Una localización lenta no detiene así el control. Su caja, en cambio, describe una imagen que ya ha pasado. Ese desfase es el problema central de la tesis.
 
@@ -37,6 +37,8 @@ El dron lleva un rato volando cuando llega la orden, y durante ese rato el VLM n
 
 - **En frío.** El sistema empieza a trabajar al recibir la orden.
 - **En caliente.** El sistema localiza un objetivo antes de la orden, lo mantiene, y da su caja al controlador cuando la orden llega. Ese momento es la entrega.
+
+El arranque en caliente se apoya en un supuesto: la frase que describe el objetivo llega antes que la orden de seguirlo. Ocurre, por ejemplo, si el operador describe el vehículo que vigila y decide más tarde cuándo seguirlo. La tesis no mide con qué frecuencia se cumple.
 
 En la comparación entre las dos, el objetivo que se mantiene es el mismo que después pide la orden. Se mide así cuánto vale tener la caja a tiempo, y no la capacidad de adivinar qué pedirá el operador. La elección entre dos candidatos se estudia aparte, en la sección 5.5.
 
@@ -61,7 +63,7 @@ El sistema se ejecuta en una Jetson Orin Nano de 8 GB, un ordenador de tamaño 
 
 | Elemento | Valor |
 |---|---|
-| Módulo | Jetson Orin Nano 8 GB (p3767-0003), SoC Tegra234 |
+| Módulo | Jetson Orin Nano 8 GB (p3767-0003), procesador Tegra234 |
 | GPU | Arquitectura Ampere, 1.024 núcleos CUDA y 32 núcleos Tensor |
 | Memoria | 8 GB LPDDR5, compartida entre la CPU y la GPU |
 | Sistema | JetPack 6.2.2 (L4T R36.5.0), Ubuntu 22.04, CUDA 12.6 |
@@ -123,11 +125,11 @@ Los vuelos usaron otro tamaño de SAM2, otra máquina y la caja verdadera en lug
 
 ### La pila de *software*
 
-En la Jetson, el VLM se ejecuta con llama.cpp [@llamacpp], un motor de inferencia escrito en C++ que trabaja con modelos cuantizados. Cuantizar un modelo es guardar sus pesos con menos bits, para que ocupe menos memoria y se lea más deprisa. Los experimentos usan sobre todo tres formatos: F16, con 16 bits por peso y sin apenas pérdida; Q8_0, con unos 8, y Q4_K_M, con unos 4. Unos pocos modelos de la primera Parte usan otro de 4 bits, q4_0. El archivo del modelo exportado tiene el formato GGUF.
+En la Jetson, el VLM se ejecuta con llama.cpp [@llamacpp], un motor de inferencia escrito en C++ que trabaja con modelos cuantizados (sección 2.1). Los experimentos usan sobre todo tres formatos: F16, con 16 bits por peso y sin apenas pérdida; Q8_0, con unos 8, y Q4_K_M, con unos 4. Unos pocos modelos de la primera Parte usan otro de 4 bits, q4_0. El archivo del modelo exportado tiene el formato GGUF.
 
 El motor se compiló en la propia placa, siempre desde el mismo *commit* (`57fe1f0`) [@llamacpp57fe1f0]. Un cambio de versión podría alterar la velocidad o el tratamiento de las imágenes, y dos medidas dejarían de ser comparables.
 
-El VLM del sistema final es Qwen2-VL-2B [@wang2024qwen2vl], ajustado con LoRA [@hu2022lora] y exportado a Q8_0. LoRA (*low-rank adaptation*) entrena unas matrices pequeñas que se suman a los pesos originales, en lugar de modificarlos todos. El modelo de lenguaje exportado ocupa 1,65 GB, frente a 3,09 GB en F16. El codificador de imagen va en otro archivo, en F16, y añade 1,33 GB en los dos casos. La elección del modelo es un resultado de la segunda Parte, y se repite con otros candidatos en la cuarta.
+El VLM del sistema final es Qwen2-VL-2B [@wang2024qwen2vl], ajustado con LoRA [@hu2022lora] y exportado a Q8_0. El modelo de lenguaje exportado ocupa 1,65 GB, frente a 3,09 GB en F16. El codificador de imagen va en otro archivo, en F16, y añade 1,33 GB en los dos casos. La elección del modelo es un resultado de la segunda Parte, y se repite con otros candidatos en la cuarta.
 
 SAM2 se ejecuta con PyTorch. Se usa la variante más pequeña, SAM2.1 *tiny*. En parte de los experimentos, su codificador de imagen se convierte a TensorRT [@tensorrt] con precisión de 16 bits. El resto de SAM2, incluida la memoria que relaciona unas imágenes con otras, sigue en PyTorch. La [[tab-4-6]] recoge las versiones principales. PEFT es la biblioteca que aplica LoRA.
 
@@ -175,11 +177,11 @@ La tesis usa datos de cuatro clases: imágenes con frases, vídeos aéreos con u
 
 #### El acierto de una caja
 
-El acierto de una caja se mide con el IoU (*intersection over union*, intersección sobre unión). La [[eq-4-1]] lo define, con $A$ como la caja del modelo y $B$ como la verdadera:
+El acierto de una caja se mide con el IoU, que se presentó en la sección 2.1. La [[eq-4-1]] lo define, con $A$ como la caja del modelo y $B$ como la verdadera:
 
 $$\mathrm{IoU}(A, B) = \frac{|A \cap B|}{|A \cup B|}$$
 
-Vale 1 si las dos cajas coinciden, y 0 si no se tocan. Una caja se da por buena con un IoU de 0,25 o más, y el porcentaje de cajas buenas se escribe IoU@0,25. Es un umbral bajo, porque la caja inicia un seguimiento y no mide el objeto con precisión. En objetos de unos pocos píxeles, además, un error de un píxel cambia mucho el IoU. El valor es una decisión de diseño: no se midió qué IoU inicial necesita SAM2 para funcionar. Lo que ese umbral deja pasar se discute en la sección 5.8.
+Una caja se da por buena con un IoU de 0,25 o más, y el porcentaje de cajas buenas se escribe IoU@0,25. Es un umbral bajo, porque la caja inicia un seguimiento y no mide el objeto con precisión. En objetos de unos pocos píxeles, además, un error de un píxel cambia mucho el IoU. El valor es una decisión de diseño: no se midió qué IoU inicial necesita SAM2 para funcionar. Lo que ese umbral deja pasar se discute en la sección 5.8.
 
 Dos medidas auxiliares vigilan que el acierto signifique algo. La primera es el porcentaje de respuestas legibles. La segunda es la dispersión de los centros de las cajas: la desviación típica de su posición, promediada entre los dos ejes de la imagen. Un modelo que responde siempre con la misma caja puede acertar a veces por azar, y su dispersión cae casi a cero.
 
@@ -198,7 +200,7 @@ Una métrica es vacía cuando no puede dar un mal resultado. La revisión de los
 
 El banco permite medir el sistema entero con un dron que obedece. Une tres programas: ArduPilot, CARLA y el sistema de la tesis.
 
-ArduPilot SITL (*software in the loop*) [@ardupilot] ejecuta el autopiloto real de un multicóptero, con una física simulada en lugar de un aparato. CARLA dibuja lo que vería la cámara desde la posición que calcula ArduPilot.
+ArduPilot SITL [@ardupilot] ejecuta el autopiloto real de un multicóptero, con una física simulada en lugar de un aparato. CARLA dibuja lo que vería la cámara desde la posición que calcula ArduPilot.
 
 El controlador mide cuánto se aparta el centro de la caja del centro de la imagen, y pide una velocidad proporcional a esa distancia. La separación horizontal mueve el dron hacia los lados, y la vertical, hacia delante o hacia atrás. La [[eq-4-2]] da la velocidad en cada eje:
 
@@ -208,7 +210,7 @@ donde $e$ es la separación en píxeles, $k$ la ganancia y $v_{\mathrm{max}}$ la
 
 Cuando no hay caja, el dron se queda inmóvil. Esta regla agranda la diferencia entre las dos condiciones: en frío, el dron no sigue a nadie mientras espera, y el objetivo se aleja.
 
-La primera versión del banco usaba Gazebo, y su cámara apuntó al cielo durante un mes sin que ninguna métrica lo mostrara. El experimento de la primera Parte que dependía de ella se retiró. Desde entonces, los programas comprueban que las imágenes no son de un solo color ni todas idénticas, y la norma del proyecto pide mirarlas. En la versión con CARLA se encontró otro defecto al escribir esta memoria: el tráfico avanzó más deprisa que el reloj. La sección 5.6 estima su efecto, y la 5.8 recoge los demás.
+La primera versión del banco usaba Gazebo, y su cámara apuntó al cielo durante un mes sin que ninguna métrica lo mostrara (sección 5.1). Desde entonces, los programas comprueban que las imágenes no son de un solo color ni todas idénticas, y la norma del proyecto pide mirarlas. En la versión con CARLA se encontró otro defecto al escribir esta memoria: el tráfico avanzó más deprisa que el reloj. La sección 5.6 estima su efecto, y la 5.8 recoge los demás.
 
 ### El método estadístico
 

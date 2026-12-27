@@ -139,7 +139,7 @@ Una *p* mayor de 0,05 no demuestra que dos condiciones sean iguales. Los «míni
 | En frío, 3 de 25 secuencias, y con la caja verdadera, 23 de 25.<br>`E18-cold-acquire-vs-warm-oracle-n25` | las dos | 25 (23) | McNemar | 4,0·10⁻⁵ | **3,6·10⁻⁴** | 0,0015 |
 | En frío, 1 de 6, frente a un mínimo de 4 de 6.<br>`E18-A-vs-gate` | las dos | 12 (6) | binomial | 0,999† | 1 | 1 |
 | El recorte indicado por el operador sube de 1 a 3 de 6.<br>`E20-operator-crop-hint` | las dos | 12 (6) | McNemar | 0,500 | 1 | 1 |
-| Ese recorte baja la adquisición de 4,84 a 1,83 s.<br>`E20-acquire-latency` | las dos | 12 (6) | ninguna | — | — | — |
+| Ese recorte baja la adquisición de 4,84 a 1,83 s (medianas).<br>`E20-acquire-latency` | las dos | 12 (6) | ninguna | — | — | — |
 | Desplazar la caja con el movimiento medido sube de 1 a 2 de 6.<br>`E19-motion-compensated-acquire` | las dos | 12 (6) | McNemar | 1 | 1 | 1 |
 | Buscar primero en una imagen pequeña da 1 de 6, y el recorte indicado, 3.<br>`E21-coarse-to-fine` | las dos | 12 (6) | McNemar | 0,500 | 1 | 1 |
 | La zona propuesta por movimiento y color acierta 2 de 6.<br>`E22-cv-prior-phase0` | RTX 3090 | 6 (6) | binomial | 0,982† | 1 | 1 |
@@ -169,7 +169,7 @@ Una *p* mayor de 0,05 no demuestra que dos condiciones sean iguales. Los «míni
 | Pedir el objetivo con entrega directa en vídeo: 5 de 5.<br>`P5.14-wsel` | las dos | 5 (3) | binomial | 0,512† | 1 | 1 |
 | Pedir el segundo objeto con entrega directa en vídeo: 4 de 5.<br>`P5.14-swap` | las dos | 5 (3) | binomial | 0,896† | 1 | 1 |
 | Volver a preguntar no coincide con la entrega directa en 3 de 10.<br>`P5.14-shadow-rg-disagreement` | las dos | 12 (3) | McNemar | 1† | 1 | 1 |
-| Desde la caja verdadera, SAM2 sin ayuda está sobre el objetivo a los 24 s en 24 de 25.<br>`P5.15-plain-carry-survival` | las dos | 25 (25) | binomial | 0,0029 | 0,055 | 0,099 |
+| Desde la caja verdadera, SAM2 sin ayuda está sobre el objetivo a los 16 s en 24 de 25.<br>`P5.15-plain-carry-survival` | las dos | 25 (25) | binomial | 0,0029 | 0,055 | 0,099 |
 | Con reanclaje, 22 de 25 a los 16 s, y sin él, 24.<br>`P5.15-maint-vs-plain` | las dos | 25 (25) | McNemar | 0,625 | 1 | 1 |
 | Con los dos objetos encontrados por el sistema, pedir el objetivo: 4 de 5.<br>`P5.16-autodisc-wsel` | las dos | 5 (3) | binomial | 0,896† | 1 | 1 |
 | Pedir el objetivo: 22 de 26.<br>`P5.18-n25-wsel` | las dos | 26 (15) | binomial | 0,398 | 1 | 1 |

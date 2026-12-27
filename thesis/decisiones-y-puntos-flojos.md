@@ -32,7 +32,7 @@ Cada una lleva su razón y la alternativa.
 - 5.3: `P3-carry-OP768-accuracy` y `P3-E1-*` van en la 5.4, como dice el índice.
 - 5.3: la imagen de la medida de cadencia es de 1.024×768, como dice el código. El README de `2026-06-18-t0-cadence` dice 640×480.
 - 5.3: la cota de OWLv2 con diez propuestas es 390/439, la del sintagma con adjetivos. El 397/439 del registro junta las propuestas de los tres textos.
-- 5.4: la cifra principal es la caja del VLM: 25 de 25 secuencias en la imagen enviada y 4 de 25 al llegar. Es un cálculo nuevo sobre los `results.json`. La alternativa era apoyarse solo en 3 frente a 23, que depende de dónde empieza SAM2.
+- 5.4: la cifra principal es la caja del VLM: 24 de 25 secuencias en la imagen enviada y 4 de 25 al llegar. La que falta es car17, con un IoU de 0,248. Es un cálculo nuevo sobre los `results.json`. La alternativa era apoyarse solo en 3 frente a 23, que depende de dónde empieza SAM2.
 - 5.4: el desglose de 21 secuencias grabadas y 4 de simulador (sufijo `_s`) es un cálculo nuevo, y va marcado como posterior.
 - 5.4: la prueba `P5.2` da la misma comparación en otro instante del vídeo, y se cuenta en la 5.5.
 - 5.4: el límite de velocidad es 2,5 m/s, y no 3,0 ni 3,5, porque la prueba con la orden tardía no sostiene los dos últimos.
@@ -57,6 +57,9 @@ Cada una lleva su razón y la alternativa.
 - 3.2: una tabla une cada objetivo con su medida y su criterio, para que la 6.1 pueda responder a cada uno.
 - 4.8 y anexos: `2026-07-14-autoresearch-run` queda fuera. Es organización del trabajo, y no da un resultado.
 - 6.1: OE1 se responde con «caben, y los medidos en la placa no localizan», y solo para los modelos de la primera Parte. Qwen2-VL-2B sin ajuste llegó al 30,3 % en la RTX 3090.
+- 5.6: los pares de vuelos no vieron el mismo tráfico, y el texto lo dice y añade la prueba de Fisher sin emparejar. Es un cálculo posterior sobre los `rows.json`. La alternativa era sustituir la prueba de McNemar, que era la fijada en el cuaderno.
+- 5.7: la subsección con lo que el resultado no dice se fue, y sus puntos pasaron a la 5.8, porque el texto los repetía tres veces.
+- 4.1: el supuesto de que la frase llega antes que la orden va escrito junto a la definición del arranque en caliente.
 - 3.2: el criterio de OE1 es el 30 % que el cuaderno de la primera Parte fijó para decidir si el ajuste era imprescindible. El 20 % es el mínimo de los ajustes posteriores.
 - 6.3: el objetivo a 200 km/h entra como una estimación geométrica, marcada como tal.
 - Anexo B: las 77 afirmaciones llevan una descripción corta en español, porque los identificadores no significan nada para un lector.
@@ -97,6 +100,11 @@ Cada una lleva su razón y la alternativa.
 - 5.6: pregunta de defensa: qué queda del 23 frente a 2 contra una condición en frío mejor, con el dron en movimiento o con SAM2 puesto al día sobre las imágenes guardadas. No hay datos.
 - 5.6: el peso del consumo en un dron usa una potencia supuesta de 200 W, sin una referencia. El rango de 150 a 400 W de la campaña no tiene fuente comprobada.
 - 5.6: **el simulador corrió unas 2,3 veces más rápido que el reloj en los 50 vuelos.** `carla_render.py` fija `fixed_delta_seconds` sin sincronizar, y la documentación de CARLA dice que así avanza tan rápido como puede. El objetivo fue a 5,1 m/s y no a 1,9–2,5. El texto lo cuenta, y estima el efecto con las posiciones guardadas: la caja vieja falla igual en 22 de 25, y el objetivo sale de la imagen en unas 18 y no en 22. El README, `claims.json` y los docs no lo saben. Repetir los vuelos con el paso variable lo cerraría.
+- 5.6: **los dos vuelos de una escena no vieron el mismo tráfico.** A los 0,5 s, el objetivo está entre 214 y 549 píxeles más allá en las semillas 8, 13, 21, 22 y 23, con imágenes de 640 píxeles. El README pide trayectorias idénticas y reconoce que el determinismo se pierde, sin medirlo. Las 25 escenas sin emparejar dan la misma dirección. Afecta también a la prueba del acoplamiento, donde no se midió la diferencia.
+- 5.6: los 3 vuelos en frío con el objetivo parado (14, 20 y 24) pasaron la admisión en otro vuelo, con otro tráfico. Los 2 aciertos en frío salen de ellos.
+- 5.5: la regla que vuelve a preguntar al VLM solo salta si SAM2 no da una caja válida, y nadie la validó por separado.
+- 5.2: el 15 % de Qwen2-VL-2B en RefCOCO frente al 87,6 % publicado no tiene explicación medida.
+- 5.6: preguntas de defensa: qué aporta el lenguaje frente a señalar el objetivo; por qué no se comparó con un frío que recorra las imágenes guardadas, que en CARLA deja la caja sobre el objetivo en 17 de 25; qué demuestra que el VLM y SAM2 funcionan a la vez con la configuración final; y por qué se adoptó TensorRT con un IoU de 0,84 frente al 0,99 previsto.
 - 5.6: un fallo en caliente (`warm_seed13`) es del banco, porque el objetivo nunca está en la imagen. El README lo atribuye a una caja verdadera que abarca la calzada, y esa caja es la del sistema.
 - 5.7: preguntas de defensa: cuánto queda del 21 frente a 5 contra un frío que recorra las imágenes guardadas; qué resultado demuestra que la Jetson hace la tarea entera; y qué resultados eran confirmatorios.
 - 5.6: 512 píxeles mantiene las mismas 32 secuencias que 640, y es más rápido. La elección de 640 descansa en el IoU mediano.
@@ -130,5 +138,4 @@ Cada una lleva su razón y la alternativa.
 - 3.2: la banda de 2 puntos de OE3 es estrecha para 439 ejemplos: la muestra no puede distinguir una pérdida de ese tamaño.
 - Anexo A: los GGUF ajustados no están publicados, y sin ellos nadie puede repetir las medidas exactas. Pregunta de defensa: cómo comprueba un tercero el 62,6 %.
 - Anexo A: los resultados de los 50 vuelos (`runs/p62_delivery`, `runs/p62_coupling`) y `bench.json` de TensorRT no están en git, porque `.gitignore` los excluye. La comparación principal de la 5.6 no se puede recalcular desde el repositorio. Añadirlos lo cierra.
-- Declaración de IA y 5.8: la declaración dice que Claude Code participó en el código, el análisis y la memoria, y la 5.8 dice que una sola persona diseñó, ejecutó y juzgó los experimentos. El tribunal puede ver una contradicción. El autor decide cómo se redacta la declaración.
 - 6: preguntas de defensa: qué es la orden si el objetivo ya se conoce; por qué no basta con recorrer las imágenes guardadas durante la espera; qué resultado habría hecho fracasar la tesis; qué relación tiene un umbral del 20 % con un sistema útil; y qué queda demostrado en la Jetson.
