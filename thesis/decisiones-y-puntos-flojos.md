@@ -44,6 +44,9 @@ Cada una lleva su razón y la alternativa.
 - 5.5: el desglose de 21 secuencias grabadas y 4 de simulador es posterior, y el texto lo dice.
 - 5.5: el fallo de la figura de la entrega es del banco sin rescate, y el texto lo dice.
 - 5.6: el texto contradice al README de `2026-07-23-p62-delivery`, a `claims.json` y a `docs/decisions/part6-flight.md`. Dicen que en frío el objetivo no sale de la imagen (`cold_target_exits_frame=0`). El programa solo comprobaba que la caja verdadera existiera, y no que cayera dentro del cuadro. Con las cajas de `rows.json`, el objetivo está fuera en 22 de las 25 entregas. El veredicto (23 frente a 2) no cambia, y su explicación sí.
+- 5.7: la discusión compara tres diseños en una tabla, y dice que las dos primeras filas comparten las 25 secuencias. La alternativa era sumar los casos, que daría una *n* falsa.
+- 5.7: se defiende la dirección de la diferencia entre caliente y frío, y no su tamaño, porque la condición en frío es la más sencilla posible.
+- 5.8: las amenazas van por tipos (estadística, interna, de las medidas y externa), con una tabla que dice a quién favorece cada una.
 - 5.6: «0 pérdidas de pista» y `slave_err=0` no se citan, porque sus comprobaciones no podían fallar.
 - 5.6: las medidas de consumo, resolución y memoria entran como medidas de ingeniería, porque están fuera de `claims.json`.
 - 5.6: la búsqueda de candidatos con el recorte (`EXP-4`, `EXP-5` y `EXP-7`) queda fuera, porque no da un resultado: una no pasó su criterio, otra se detuvo y la última no se ejecutó.
@@ -86,6 +89,12 @@ Cada una lleva su razón y la alternativa.
 - 5.5: la nota de `R-38` en `claims.json` dice que comparte el banco con `R-36`. Coinciden 13 de las 14 escenas, y la otra es la retirada.
 - 5.6: `claims.json` y los docs de la Parte VI siguen con el dato erróneo del objetivo en la imagen. Corregirlos queda fuera del encargo.
 - 5.6: la condición en frío deja al dron inmóvil los 8 s previos. En dos escenas el objetivo ya no se ve al llegar la orden, y en frío solo se supera con el objetivo parado. Falta una condición intermedia: seguir al objetivo antes de la orden y entregar tarde.
+- 5.6: pregunta de defensa: qué queda del 23 frente a 2 contra una condición en frío mejor, con el dron en movimiento o con SAM2 puesto al día sobre las imágenes guardadas. No hay datos.
+- 5.6: el peso del consumo en un dron usa una potencia supuesta de 200 W, sin una referencia. El rango de 150 a 400 W de la campaña no tiene fuente comprobada.
+- 5.6: **el simulador corrió unas 2,3 veces más rápido que el reloj en los 50 vuelos.** `carla_render.py` fija `fixed_delta_seconds` sin sincronizar, y la documentación de CARLA dice que así avanza tan rápido como puede. El objetivo fue a 5,1 m/s y no a 1,9–2,5. El texto lo cuenta, y estima el efecto con las posiciones guardadas: la caja vieja falla igual en 22 de 25, y el objetivo sale de la imagen en unas 18 y no en 22. El README, `claims.json` y los docs no lo saben. Repetir los vuelos con el paso variable lo cerraría.
+- 5.6: un fallo en caliente (`warm_seed13`) es del banco, porque el objetivo nunca está en la imagen. El README lo atribuye a una caja verdadera que abarca la calzada, y esa caja es la del sistema.
+- 5.7: preguntas de defensa: cuánto queda del 21 frente a 5 contra un frío que recorra las imágenes guardadas; qué resultado demuestra que la Jetson hace la tarea entera; y qué resultados eran confirmatorios.
+- 5.6: 512 píxeles mantiene las mismas 32 secuencias que 640, y es más rápido. La elección de 640 descansa en el IoU mediano.
 - 5.6: las 25 escenas son del mismo cruce de una sola ciudad simulada, a una sola altura.
 - 5.6: los vuelos usaron 1.024 píxeles, y la configuración final usa 640 con TensorRT. Nadie voló con la configuración final.
 - 5.6: el consumo se midió con PyTorch, y no con TensorRT, que es la configuración final.
@@ -106,3 +115,4 @@ Cada una lleva su razón y la alternativa.
 - Formato: falta la carátula de la EPSJ, y la fuente y el interlineado son los de `md-to-pdf`, y no Arial 12 a 1,5.
 - Anexos: la herramienta los numera como capítulo 7, y no como A y B.
 - Declaración de IA: dice que el autor revisó y editó todo el texto. Es cierta solo después de la lectura del autor.
+- 4.8: el cuaderno de `2026-07-23-p62-delivery` entró en git a las 04:25 del 24 de julio, después de los vuelos. Su fecha de cierre previa (`2026-07-23T23:05Z`) no la demuestra el control de versiones. El texto lo dice.

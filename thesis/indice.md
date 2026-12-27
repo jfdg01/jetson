@@ -82,11 +82,11 @@ La Parte III, la IV, la V y la VI se escriben por bloques, y cada bloque es una 
   - La selección entre candidatos, como propuesta medida. Fuente: `2026-07-14-multi-candidate-select`, `2026-07-14-crop-select`, `2026-07-14-select-generalization`, `2026-07-17-simbank-select`, `2026-07-19-v2disc-select`, `2026-07-19-realvid-dd-select`, `2026-07-19-autodisc-select`, `2026-07-20-bankv3-select`, `2026-07-20-n25-select`, `2026-07-20-late-entry-rescue`. **borrador del agente**
   - Mantener el objetivo. Fuente: `2026-07-19-carry-horizon`, `2026-07-20-carry-capacity`, `2026-07-23-p521-roi-carry`, `2026-07-23-r36-maintain-vs-select`, `2026-07-23-reg-grounding-isolation`. **borrador del agente**
 - 5.6 El vuelo en lazo cerrado (Parte VI).
-  - El banco de vuelo y el *renderer*. Fuente: `2026-07-20-p60-flight-rig`, `2026-07-20-p61-carla-renderer`, `2026-07-21-carla-gt-bank`, `experiments/PART6-PROPOSAL-closed-loop-flight.md`, `experiments/PART6-SLATE-carla-gt.md`. **vacía**
-  - La entrega en caliente y en frío. Fuente: `2026-07-23-p62-delivery`, `2026-07-23-p62-coupling`, `2026-07-24-p62-showcase`, `2026-07-25-handoff-latency`, `experiments/PART6-PROGRAM-warm-start-significance.md`. **vacía**
-  - El coste de mantener y la resolución. Fuente: `2026-07-24-resolution-decoupled-carry`, `2026-07-24-point-crop-select`, `2026-07-25-maintain-cost`, `2026-07-26-crop-mode`, `2026-07-26-carry-memory-horizon`, `2026-07-26-encoder-runtime-capacity`, `experiments/SYSTEM-AXES-la-palanca-mas-ortogonal.md`. **vacía**
-- 5.7 La discusión de conjunto: mantener y entregar, no seleccionar. Fuente: las secciones 5.1 a 5.6, `2026-07-23-r36-maintain-vs-select`, `2026-07-23-p62-delivery`. **vacía**
-- 5.8 Las amenazas a la validez. Fuente: los `caveats` de `claims.json`, `stats-report.md`, `rerun-backlog.md`, `2026-07-21-machine-disclosure`. **vacía**
+  - El banco de vuelo y el *renderer*. Fuente: `2026-07-20-p60-flight-rig`, `2026-07-20-p61-carla-renderer`, `2026-07-21-carla-gt-bank`, `experiments/PART6-PROPOSAL-closed-loop-flight.md`, `experiments/PART6-SLATE-carla-gt.md`. **borrador del agente**
+  - La entrega en caliente y en frío. Fuente: `2026-07-23-p62-delivery`, `2026-07-23-p62-coupling`, `2026-07-24-p62-showcase`, `2026-07-25-handoff-latency`, `experiments/PART6-PROGRAM-warm-start-significance.md`. **borrador del agente**
+  - El coste de mantener y la resolución. Fuente: `2026-07-24-resolution-decoupled-carry`, `2026-07-24-point-crop-select`, `2026-07-25-maintain-cost`, `2026-07-26-crop-mode`, `2026-07-26-carry-memory-horizon`, `2026-07-26-encoder-runtime-capacity`, `experiments/SYSTEM-AXES-la-palanca-mas-ortogonal.md`. **borrador del agente**
+- 5.7 La discusión de conjunto: mantener y entregar, no seleccionar. Fuente: las secciones 5.1 a 5.6, `2026-07-23-r36-maintain-vs-select`, `2026-07-23-p62-delivery`. **borrador del agente**
+- 5.8 Las amenazas a la validez. Fuente: los `caveats` de `claims.json`, `stats-report.md`, `rerun-backlog.md`, `2026-07-21-machine-disclosure`. **borrador del agente**
 
 ## 6. Conclusiones
 

@@ -639,7 +639,7 @@ La [[tab-5-23]] muestra que ninguna mejoró el resultado. Sus discordantes son l
 
 El reanclaje puede empeorar el resultado. El VLM responde con otro objeto de la misma clase, o recibe un recorte alrededor de una caja que ya se ha desviado, y el sistema acepta la respuesta. En la primera prueba aceptó los 100 reanclajes, porque no había un solapamiento mínimo que los rechazara. Las tres pruebas tienen pocas escenas discordantes: hacen falta al menos seis en la misma dirección para dar significación. No demuestran que las ayudas perjudiquen, y tampoco dan una razón para usarlas.
 
-La última prueba compara mantener con elegir en el mismo vídeo, con una escena de cada uno y sin el rescate. Se buscaban 25 vídeos aptos, y solo se hallaron 14. Pedir el objetivo funciona en 13 de 14, y pedir el segundo objeto, en 8. Las 5 escenas discordantes van en la misma dirección (McNemar exacta, *p* = 0,0625; *p* corregida por Holm en su Parte = 1). Falta una para la significación, y no hay más vídeos adecuados. Un vídeo más la daba (*p* = 0,031), y se retiró porque la caja anotada estaba sobre el suelo vacío.
+La última prueba busca comparar mantener con elegir en el mismo vídeo. Usa la orden que pide el objetivo como sustituto de mantener, y la que pide el segundo objeto como sustituto de elegir, con una escena de cada uno y sin el rescate. Se buscaban 25 vídeos aptos, y solo se hallaron 14. Pedir el objetivo funciona en 13 de 14, y pedir el segundo objeto, en 8. Las 5 escenas discordantes van en la misma dirección (McNemar exacta, *p* = 0,0625; *p* corregida por Holm en su Parte = 1). Falta una para la significación, y no hay más vídeos adecuados. Un vídeo más la daba (*p* = 0,031), y se retiró porque la caja anotada estaba sobre el suelo vacío.
 
 Para saber si el fallo está en el VLM, se le enviaron 14 imágenes con las dos frases, 13 de ellas de los mismos vídeos. La otra es la del vídeo retirado. Acertó el objetivo en 13 y el segundo objeto en 12 (*p* = 1,0), y sin ese vídeo, los dos en 12 de 13. Con la imagen delante, el modelo localiza los dos casi por igual. Los datos apuntan a lo que ocurre antes y después: buscar un objeto que aún no está, y conservarlo hasta la orden.
 
@@ -665,20 +665,24 @@ La primera versión se probó en el ordenador de desarrollo, con Gazebo [@gazebo
 - **La cámara apuntaba al cielo.** Era la causa del fallo contado en la sección 5.1. Todas las imágenes tenían un solo color, y el experimento de la primera Parte que dependía de ellas quedó sin respuesta.
 - **ByteTrack [@zhang2022bytetrack] no recuperaba el objeto tras un hueco.** Le daba una identidad nueva en cada detección. Al corregirlo, el número de identidades bajó de 40 a 7 en el mismo vuelo.
 
-Gazebo dibuja un mundo casi vacío, y el sistema debe distinguir un coche entre otros. Se sustituyó por CARLA [@dosovitskiy2017carla], un simulador de conducción con una ciudad y tráfico. La [[fig-5-10]] muestra su aspecto. CARLA dibuja a 48,1 imágenes por segundo en la RTX 3090 con 40 vehículos, y copia la posición del dron de ArduPilot. No copia su inclinación: la cámara mira siempre hacia abajo, como si llevara un estabilizador perfecto.
+Gazebo dibuja un mundo casi vacío, y el sistema debe distinguir un coche entre otros. Se sustituyó por CARLA [@dosovitskiy2017carla], un simulador de conducción con una ciudad y tráfico. La [[fig-5-10]] muestra su aspecto. Con 40 vehículos y sin el resto del sistema, CARLA dibujó 48,1 imágenes por segundo en la RTX 3090, en su modo síncrono. En los vuelos copia la posición del dron de ArduPilot. No copia su inclinación: la cámara mira siempre hacia abajo, como si llevara un estabilizador perfecto.
 
-CARLA funciona sin esperar al resto del sistema. En el modo síncrono, el mundo se detiene mientras el modelo calcula, y el retraso que se quiere medir desaparece. El precio es que dos vuelos con la misma semilla no son idénticos.
+En los vuelos, CARLA funciona sin esperar al resto del sistema. En el modo síncrono, el mundo se detiene mientras el modelo calcula, y el retraso que se quiere medir desaparece. El precio es que dos vuelos con la misma semilla no son idénticos.
+
+Esa configuración tiene un defecto que se encontró al escribir esta memoria. Se fijó un paso de simulación de 0,05 s, y con un paso fijo y sin sincronizar, CARLA avanza tan rápido como puede [@carla2026synchrony]. El tráfico fue así más deprisa que el dron, que sigue el reloj real. El objetivo se había configurado entre 1,9 y 2,5 m/s, y sus posiciones guardadas dan 5,1 m/s (mediana de las 23 escenas con movimiento), unas 2,3 veces más. El resultado corresponde por eso a un objetivo de unos 5 m/s.
 
 #### La entrega en caliente y en frío
 
-La prueba principal usa 25 escenas de CARLA. El dron empieza siempre sobre el mismo cruce, a 45 m de altura, y cada escena cambia el tráfico y el vehículo que se sigue. La orden llega a los 8 s. Se comparan dos condiciones:
+La prueba principal usa 25 escenas de CARLA. El dron empieza siempre sobre el mismo cruce, a 45 m de altura, y el objetivo es siempre el mismo modelo de coche. Cada escena cambia el tráfico, el tiempo atmosférico y la velocidad. Se admitieron solo las escenas con el objetivo en movimiento y con una trayectoria que el dron puede seguir con la caja verdadera; se descartaron 3 de 28. La orden llega a los 8 s. Se comparan dos condiciones:
 
 - **En caliente.** SAM2 conserva la caja del objetivo desde el principio, y el sistema la entrega en el instante de la orden. El dron sigue al objetivo desde el inicio.
-- **En frío.** El dron espera inmóvil desde el inicio. Con la orden se toma la caja del objetivo en esa imagen, y se entrega 4,85 s después, el tiempo de una localización en la placa.
+- **En frío.** El dron espera inmóvil desde el inicio. Con la orden se toma la caja del objetivo en esa imagen, y se entrega 4,85 s después. SAM2 empieza con ella en la imagen de llegada, sin recorrer las intermedias.
 
-En las dos condiciones, la caja inicial es la verdadera, y no la del VLM. Se había previsto usar el modelo, y una comprobación previa lo impidió. Desde arriba y a esa altura, el VLM solo encontró el objetivo con una frase preparada, «the car in the center» (IoU de 0,33), y falló en los 8 objetivos que no estaban en el centro. El cambio se hizo antes de los 50 vuelos. La prueba mide por eso el momento de la entrega, y no la localización.
+La condición en frío es la más sencilla posible, y no la mejor: el dron no sigue a nadie antes de la orden. Los 4,85 s proceden de la primera prueba con UAV123, en la que el VLM respondía desde la placa.
 
-Los vuelos se ejecutaron en la RTX 3090, sin la placa. SAM2 trabajó a 1.024 píxeles y con el ritmo de la Jetson, 2,69 imágenes por segundo, y los 4,85 s son una espera programada. Un vuelo se supera con tres condiciones: la caja está sobre el objetivo en la entrega (IoU ≥ 0,25), la cobertura en los 12 s posteriores a la orden es de 0,5 como mínimo, y la caja no pasa a otro vehículo. La [[tab-5-24]] da el resultado, y la [[fig-5-10]], un ejemplo.
+En las dos condiciones, la caja inicial es la verdadera, y no la del VLM. Se había previsto usar el modelo, y una comprobación previa lo impidió. Desde arriba y a 60 m de altura, el VLM falló con la frase «the car» y con otras tres. Solo acertó con «the car in the center» (IoU de 0,33), que vale para un objetivo en el centro. A 45 m falló en los 8 objetivos que no lo estaban. El cambio se hizo antes de los 50 vuelos. La prueba mide por eso el momento de la entrega, y no la localización.
+
+Los vuelos se ejecutaron en la RTX 3090, sin la placa. SAM2 trabajó a 1.024 píxeles y limitado a 2,69 imágenes por segundo, la medida más alta de la Jetson con ese tamaño; las otras van de 2,34 a 2,4. Los 4,85 s son una espera programada. Un vuelo se supera con tres condiciones: la caja está sobre el objetivo en la entrega (IoU ≥ 0,25), la cobertura en los 12 s posteriores a la orden es de 0,5 como mínimo, y la caja no pasa a otro vehículo. La [[tab-5-24]] da el resultado, y la [[fig-5-10]], un ejemplo.
 
 <!-- caption: Vuelos superados en 25 escenas de CARLA con ArduPilot SITL. Caja inicial verdadera; SAM2 a 1.024 píxeles en la RTX 3090, limitado a 2,69 imágenes por segundo. -->
 
@@ -687,27 +691,29 @@ Los vuelos se ejecutaron en la RTX 3090, sin la placa. SAM2 trabajó a 1.024 p�
 | En caliente | 23/25 | del 75 % al 98 % | 23/25 |
 | En frío | 2/25 | del 2 % al 25 % | 3/25 |
 
-<!-- caption: Vista del dron en la misma escena con la entrega en caliente y en frío. En amarillo, la caja verdadera del objetivo, dibujada con un margen; en rojo, la caja del sistema. En frío, a los 2 s, el sistema no tiene aún una caja. -->
+<!-- caption: Vista del dron en la misma escena con la entrega en caliente y en frío. En amarillo, la caja verdadera del objetivo, dibujada con un margen; en rojo, la caja del sistema. En frío, a los 2 s, el sistema no tiene aún una caja, y a los 12 s un edificio tapa al objetivo. -->
 
 ![](../figuras/vuelo_caliente_y_frio.png)
 
 En 21 escenas acierta solo la condición en caliente, y en ninguna acierta solo la fría (McNemar exacta, *p* = 9,5·10⁻⁷; *p* corregida por Holm en su Parte = 2,9·10⁻⁶; corregida en toda la tesis, 3,9·10⁻⁵). Las escenas son independientes, y la *n* efectiva es 25. Tres escenas se volaron dos veces en cada condición, y el resultado no cambió.
 
-La condición en frío falla porque el mundo no espera. Mientras se calcula la caja, el dron sigue inmóvil y el objetivo avanza. En 22 de las 25 escenas, el objetivo ya no está en la imagen cuando llega la caja: sale 1,3 s después de la orden (mediana). La caja señala un lugar vacío, y SAM2 empieza a seguir lo que haya en él. Es lo que muestra la última imagen de la figura: el sistema sigue un trozo de calzada. En las otras 3 escenas el objetivo está parado. Dos son los aciertos en frío, y en la tercera la caja acaba más cerca de otro vehículo.
+La condición en frío falla porque el mundo no espera. Mientras se calcula la caja, el dron sigue inmóvil y el objetivo avanza. En 22 de las 25 escenas, el objetivo ya no está en la imagen cuando llega la caja: sale del todo 1,3 s después de la orden (mediana). La caja señala un lugar vacío, y SAM2 empieza a seguir lo que haya en él. Es lo que muestra la última imagen de la figura: el sistema sigue un trozo de calzada. En las otras 3 escenas el objetivo está parado. Dos son los aciertos en frío. En la tercera, la caja sigue sobre el objetivo, y el programa de puntuación la asigna al coche de al lado; se contó como fallo.
 
-La diferencia mide por eso dos efectos juntos: tener la caja a tiempo y haber seguido al objetivo antes de la orden. Un dron que espera inmóvil a 45 m pierde de vista a un coche en marcha en poco tiempo, y en dos escenas el objetivo ya había salido al llegar la orden. Sin esas dos, la dirección es la misma. Los registros de la campaña indican que el objetivo seguía en la imagen en las 25 entregas; el dato es erróneo, porque el programa no comprobaba los bordes de la imagen, y aquí se ha calculado de nuevo con las posiciones guardadas.
+La velocidad del simulador agranda la pérdida de vista, y no explica la caja vieja. Con las posiciones guardadas se puede estimar qué pasaría si el tráfico hubiera ido 2,3 veces más despacio durante la espera. La caja seguiría sobre el objetivo en las mismas 3 escenas de 25, y el objetivo habría salido de la imagen en unas 18, y no en 22 (estimación). En caliente, un tráfico más rápido hace la prueba más difícil.
 
-De los dos fallos en caliente, uno es una deriva de SAM2, que pierde el vehículo al final del vuelo. En el otro, el sistema no llegó a seguir al objetivo, y la caja verdadera de esa escena abarca parte de la calzada. Se contó como fallo.
+La diferencia mide por eso dos efectos juntos: tener la caja a tiempo y haber seguido al objetivo antes de la orden. Un dron que espera inmóvil a 45 m pierde de vista a un coche en marcha en poco tiempo, y en dos escenas el objetivo ya había salido al llegar la orden. Sin esas dos, la dirección es la misma.
 
-El resultado tiene el mismo límite que en la Parte anterior. Con un solo objetivo conocido de antemano, la condición en caliente no anticipa nada: lo mantiene. La conclusión es sobre los tiempos. En esta placa, una caja que existe antes de la orden permite seguir al objetivo, y una caja calculada después llega tarde.
+De los dos fallos en caliente, uno es de SAM2, que pierde el vehículo unos 3 s antes de la orden y solo lo recupera a ratos. El otro es del banco: el objetivo queda fuera de la imagen durante todo el vuelo, SAM2 empieza con una caja también exterior, y acaba siguiendo un trozo de calzada. Los dos se contaron como fallo.
 
-Se hicieron tres comprobaciones más. La primera pregunta si el movimiento del propio dron estropea el *carry*. Se volaron las mismas escenas de dos formas: el dron sigue la caja de SAM2, o sigue la verdadera mientras SAM2 trabaja aparte. La diferencia mediana de error fue de −0,42 píxeles (intervalo al 95 %: de −4,56 a 4,08; Wilcoxon, *p* = 0,60). No se aprecia un efecto, y el intervalo limita su tamaño. No es una prueba de equivalencia.
+El resultado tiene el mismo límite que en la Parte anterior. Con un solo objetivo conocido de antemano, la condición en caliente no anticipa nada: lo mantiene. La conclusión es sobre los tiempos. En simulación, con la caja verdadera y la espera de la placa, una caja que existe antes de la orden permite seguir al objetivo, y con el dron inmóvil una caja calculada después llega tarde.
 
-La segunda llevó SAM2 a la Jetson durante un vuelo de 28 s, con las imágenes enviadas por la red. La placa procesó unas 2,4 imágenes por segundo, a 1.024 píxeles. Sus cajas coincidieron con las que calculó la RTX 3090 sobre las mismas imágenes (IoU mediano de 0,96 en 52 pasos). El seguimiento, en cambio, tuvo una cobertura de 0,495 en ese vuelo. Es un caso único: demuestra que la conexión funciona, y no lo bien que sigue.
+Se hicieron tres comprobaciones más. La primera pregunta si el movimiento del propio dron estropea el *carry*. Se volaron las mismas escenas de dos formas: el dron sigue la caja de SAM2, o sigue la verdadera mientras SAM2 trabaja aparte. El error es la distancia en píxeles entre la caja de SAM2 y la verdadera. La diferencia mediana fue de −0,42 píxeles, a favor de seguir la caja de SAM2 (intervalo al 95 %: de −4,56 a 4,08; Wilcoxon, *p* = 0,60). No se aprecia un efecto, y el intervalo limita su tamaño. No es una prueba de equivalencia.
 
-La tercera midió en la Jetson el tiempo que pasa entre tener una caja y tener a SAM2 siguiéndola sobre la imagen actual. El programa arrancaba SAM2 en cada orden, y tardaba 6,31 s en 25 escenas grabadas de CARLA, con una caja 4,85 s vieja. El 80 % del tiempo medido con una caja recién dada era cargar el programa y el modelo. Con SAM2 ya cargado, tarda 0,52 s (medianas; diferencia mediana de 5,79 s; Wilcoxon, *p* = 1,2·10⁻⁵; *p* corregida por Holm en su Parte = 2,5·10⁻⁵). Mantenerlo cargado sin trabajo no frenó al VLM: 3.791 ms con él y sin él. La prueba usó imágenes de 512 píxeles.
+La segunda llevó SAM2 a la Jetson durante un vuelo de 28 s, con las imágenes enviadas por la red. La placa procesó unas 2,4 imágenes por segundo, a 1.024 píxeles. Sus cajas coincidieron con las que calculó la RTX 3090 sobre las mismas imágenes (IoU mediano de 0,96 en 52 pasos). El seguimiento tuvo una cobertura de 0,495 en ese vuelo, por debajo del 0,5 que se pide en la prueba principal. Es un caso único: demuestra que la conexión funciona, y no lo bien que sigue.
 
-Esa mejora no arregla la entrega en frío. Con la caja 4,85 s vieja, el IoU mediano es 0 con los dos programas. Lo que falta por ganar es el tiempo del VLM.
+La tercera midió en la Jetson el tiempo que pasa entre tener una caja y tener a SAM2 siguiéndola sobre la imagen actual. La primera versión del programa arrancaba SAM2 en cada orden, y tardaba 6,31 s en 25 escenas grabadas de CARLA, con una caja 4,85 s vieja. Con una caja sin retraso tardaba 6,15 s, y el 80 % era cargar el programa y el modelo. Con SAM2 ya cargado, tarda 0,52 s con la caja vieja (medianas; diferencia mediana de 5,79 s; Wilcoxon, *p* = 1,2·10⁻⁵; *p* corregida por Holm en su Parte = 2,5·10⁻⁵). Mantenerlo cargado sin trabajo no frenó al VLM: 3.791 ms con él y sin él. La prueba usó imágenes de 512 píxeles.
+
+Esa mejora no arregla la entrega en frío. Con la caja 4,85 s vieja, el IoU mediano es 0 con los dos programas, que saltan casi todas las imágenes intermedias. Si SAM2 las recorre todas, el IoU mediano sube a 0,60 y la caja queda sobre el objetivo en 17 de 25 escenas, y la entrega tarda 5,3 s en lugar de 0,5. Las dos salidas son un VLM más rápido o un recorrido más rápido de lo guardado.
 
 #### El coste de mantener y la resolución
 
@@ -725,9 +731,9 @@ La [[tab-5-25]] da el consumo de la placa entera durante 300 s. Cada valor es l
 | SAM2 a 512 píxeles | 10,69 | 10,04 | 1,06 |
 | VLM sin pausa | 11,50 | — | — |
 
-Tener el VLM en memoria no cuesta energía, y mantener el objetivo cuesta 5,65 W más que el reposo. Un dron pequeño gasta entre 150 y 400 W al volar parado, según la bibliografía, así que ese coste sería de un 1,4 a un 3,8 % (estimación, porque el proyecto no tiene un dron). Una localización en frío gasta lo mismo que mantener el objetivo unos 10 s. Con esperas más largas, mantener consume más energía a cambio de una caja actual. El ritmo no bajó en los 300 s, y la temperatura se estabilizó en unos 65 °C. Un vuelo más largo no se midió.
+Tener el VLM en memoria no cuesta energía, y mantener el objetivo cuesta 5,65 W más que el reposo. Para un dron que gastara 200 W al volar parado, ese coste sería de un 2,8 % (estimación con una potencia supuesta, porque el proyecto no tiene un dron). Mantener el objetivo durante 10 s gasta 108 J, lo mismo que pasar 10 s en reposo y localizarlo después. A la primera cifra hay que sumarle la localización inicial, así que mantener consume siempre más energía, a cambio de una caja actual. El ritmo no bajó en los 300 s, y la temperatura se estabilizó en unos 65 °C. Un vuelo más largo no se midió.
 
-El segundo ajuste es el tamaño de la imagen. Los vuelos anteriores usaron 1.024 píxeles. La [[fig-5-11]] y la [[tab-5-26]] comparan siete tamaños en 38 secuencias de UAV123, a partir de la caja verdadera.
+El segundo ajuste es el tamaño de la imagen. Los vuelos anteriores usaron 1.024 píxeles. La [[fig-5-11]] y la [[tab-5-26]] comparan siete tamaños en 38 secuencias de UAV123, a partir de la caja verdadera y durante 24 pasos, unos 9 s de vídeo.
 
 <!-- caption: Ritmo de SAM2 y pasos en los que la caja sigue sobre el objetivo (IoU ≥ 0,25) según el tamaño de la imagen, en 38 secuencias de UAV123. Jetson, 15 W, relojes fijados, PyTorch. -->
 
@@ -745,24 +751,139 @@ El segundo ajuste es el tamaño de la imagen. Los vuelos anteriores usaron 1.024
 | 896 | 2,99 | 0,805 | 89,7 % | 35/38 |
 | 1.024 | 2,34 | 0,816 | 92,1 % | 36/38 |
 
-El IoU mediano casi no cambia a partir de 640 píxeles, y el ritmo a 1.024 es 2,5 veces menor. Se eligió 640. La pérdida se concentra en los objetivos pequeños: cuatro de las seis secuencias que fallan a 640 se mantienen a 1.024. Las velocidades de esta tabla y las de la [[tab-5-15]] proceden de programas de medida distintos.
+El IoU mediano casi no cambia a partir de 640 píxeles, y el ritmo a 1.024 es 2,5 veces menor. Se eligió 640 por esas dos razones. La elección tiene un coste y una alternativa. A 1.024 se mantienen cuatro secuencias más, de objetivos pequeños. A 512 se mantienen las mismas 32 con un ritmo un 51 % mayor, y se descartó por su IoU mediano, algo menor. No había un criterio previo, y con estos datos 512 es igual de defendible. Las velocidades de esta tabla y las de la [[tab-5-15]] proceden de programas de medida distintos.
 
 Con 640 como base se probaron cuatro cambios más:
 
-- **El codificador en TensorRT.** El ritmo sube de 5,76 a 6,88 imágenes por segundo, un 19,5 %, con el mismo número de secuencias mantenidas, 32 de 38. Se adoptó. Su comprobación previa de igualdad de las máscaras no se cumplió (0,84 frente al 0,99 pedido tras 24 pasos), y la prueba siguió con esa excepción anotada.
-- **Menos imágenes en memoria.** SAM2 guardaba 100 imágenes y solo usa las últimas. Con 16, la salida es idéntica y se liberan unos 670 MB.
-- **Un recorte de 512 píxeles alrededor de la última caja.** Iguala a la imagen de 1.024 (35 secuencias frente a 36) a 2,7 veces su ritmo. Frente a la imagen completa a 640, la mejora no es significativa en las 26 secuencias reservadas para la prueba (*p* = 0,09). Queda como opción para objetivos pequeños.
-- **Un SAM2 algo mayor.** Mantiene 34 de 38 secuencias, dos más (*p* = 0,50), y es más lento. No se adoptó.
+- **El codificador en TensorRT.** El ritmo sube de 5,76 a 6,88 imágenes por segundo, un 19,5 %, con el mismo número de secuencias mantenidas, 32 de 38. Se adoptó. La comprobación previa pedía un IoU de 0,99 entre las máscaras con TensorRT y sin él tras 24 pasos, y dio 0,84. En el primer paso son iguales, y la diferencia crece en una de las tres secuencias. La prueba siguió con esa excepción anotada, porque el acierto se mide después contra la caja verdadera.
+- **Menos imágenes en memoria.** SAM2 solo usa las últimas imágenes guardadas. Con 16, la salida es idéntica a la de guardar 100, y se liberan unos 670 MB. Los vuelos guardaban 32, así que en ese caso el ahorro es menor.
+- **Un recorte de 512 píxeles alrededor de la última caja.** El recorte se amplía a 640 píxeles. Queda cerca de la imagen de 1.024 (35 secuencias frente a 36, con las 12 que sirvieron para elegirlo) a 2,7 veces su ritmo. Frente a la imagen completa a 640, la mejora no es significativa en las 26 secuencias reservadas para la prueba (*p* = 0,09). Queda como opción para objetivos pequeños.
+- **Un SAM2 algo mayor.** La versión *small* mantiene 34 de 38 secuencias, dos más (*p* = 0,50), y es más lenta. No se adoptó.
 
-La última prueba cambia la forma de pedir el objetivo: el operador lo señala con un punto en la imagen, en lugar de describirlo. El VLM localiza el objeto en un recorte alrededor de ese punto. En las 26 escenas de la Parte anterior, señalar acierta el objetivo en 24 y el segundo objeto en 26, y la frase, en 22 y 24. Las diferencias no son significativas (*p* = 0,63 y *p* = 0,50), y con tan pocas discordantes no podían serlo.
+#### Señalar además de describir
+
+La última prueba, también en la Jetson, cambia la forma de pedir el objetivo: el operador lo señala con un punto en la imagen, además de describirlo. El VLM recibe la misma frase y un recorte alrededor de ese punto. El punto es el centro de la caja verdadera, así que equivale a un operador que no se equivoca. En las 26 escenas de la Parte anterior, señalar acierta el objetivo en 24 y el segundo objeto en 26, y la frase sola, en 22 y 24. Las diferencias no son significativas (*p* = 0,63 y *p* = 0,50), y con tan pocas discordantes no podían serlo. Estos recuentos no se comparan con los de la [[tab-5-22]]: aquí el objeto se localiza en la imagen de la orden, y no se mide el flujo completo con las cajas guardadas.
 
 #### Lo que esta Parte deja decidido
 
 - **Mantener y entregar funciona en lazo cerrado.** Con el dron volando en simulación, 23 de 25 vuelos en caliente frente a 2 de 25 en frío, con la caja inicial dada.
-- **Durante la espera se pierden a la vez la caja y la vista.** En 22 de 25 vuelos en frío, el objetivo ya había salido de la imagen al llegar la caja.
+- **Durante la espera se pierden a la vez la caja y la vista.** En 22 de 25 vuelos en frío, el objetivo ya había salido de la imagen al llegar la caja, con un tráfico unas 2,3 veces más rápido de lo configurado.
 - **La localización del VLM dentro de este lazo queda sin demostrar.** Desde arriba y a 45 m, el modelo no distinguió el objetivo entre otros vehículos.
-- **Mantener cuesta 5,65 W y no se degrada en 300 s.** La configuración final es SAM2 *tiny* a 640 píxeles, con el codificador en TensorRT y 16 imágenes de memoria. Los vuelos se hicieron antes, a 1.024.
+- **Mantener cuesta 5,65 W y no se degrada en 300 s.** Se midió a 640 píxeles con PyTorch.
+- **La configuración final no ha volado.** Es SAM2 *tiny* a 640 píxeles, con el codificador en TensorRT y 16 imágenes de memoria. Los vuelos se hicieron a 1.024 con PyTorch, y el consumo de la configuración final no se midió.
 
 ### La discusión de conjunto
 
+Las seis Partes responden por separado a preguntas distintas. Esta sección las une en una sola conclusión: en esta placa, un modelo de visión y lenguaje sirve para iniciar un seguimiento, y no para reaccionar a tiempo. La arquitectura que los datos apoyan localiza el objetivo al inicio, lo mantiene con SAM2 y entrega esa caja cuando llega la orden. La readquisición tras una pérdida forma parte del diseño, y es lenta y sin validar.
+
+#### La espera limita al sistema incluso cuando el modelo acierta
+
+La primera Parte buscaba un modelo que acertara. La segunda lo encontró: acierta en torno al 60 % de las expresiones de RefDrone con un solo objeto, sin una pérdida apreciable al pasar a la Jetson. Una respuesta con la imagen completa tarda entre 4 y 5 s en la placa, y en ese tiempo el objetivo se mueve.
+
+La cuarta Parte da la prueba más directa. En las 25 secuencias de UAV123, la caja del modelo es buena en la imagen que recibió, y solo en 4 sigue sobre el objetivo cuando llega. Un modelo con más acierto y la misma espera tendría ahí el mismo problema. La espera se puede reducir: si se sabe qué zona mirar, por una caja previa o porque la señala el operador, un recorte centrado en esa zona la baja a 1,9 s. El objetivo se mueve también en ese tiempo.
+
+El acierto sigue siendo un límite en otros casos. El modelo falla en los objetos más pequeños, no distinguió al objetivo del vuelo desde 45 m de altura y puede devolver una caja sobre un objeto que no es el pedido.
+
+#### Una caja previa a la orden supera a una posterior
+
+Tener la caja antes de la orden, en lugar de calcularla después, se midió en dos diseños, resumidos en la [[tab-5-27]]. En los dos, la condición que tiene la caja en el momento de la orden supera a la que la calcula después. En ambos, los pares discordantes van todos en la misma dirección. Los de los vídeos se cuentan tras corregir los que comparten origen.
+
+<!-- caption: Comparaciones entre tener la caja antes de la orden, que llega a los 8 s, y calcularla después. SAM2 en la RTX 3090, con el ritmo limitado. La p de Holm se da dentro de su Parte y en toda la tesis. -->
+
+| Diseño | Caja previa | Caja posterior | Pares discordantes | Holm, Parte | Holm, tesis |
+|---|---|---|---|---|---|
+| Vídeo; caja del VLM en las dos | 21/25 | 5/25 | 15 y 0 | 0,0013 | 0,0023 |
+| Vuelo simulado; caja verdadera en las dos | 23/25 | 2/25 | 21 y 0 | 2,9·10⁻⁶ | 3,9·10⁻⁵ |
+
+La segunda fila cambia las imágenes, el movimiento de la cámara y el origen de la caja. La misma dirección aparece así con una cámara que responde, en un solo escenario simulado y con la caja verdadera. El 23 de 25 de la cuarta Parte no entra en la tabla: su caja verdadera llega sin espera, y es una referencia ideal que ningún sistema alcanza.
+
+La diferencia es grande por dos razones, y solo una es el retraso. La otra es el diseño de la condición en frío. En los vídeos, SAM2 empieza en la imagen de llegada con una caja vieja. En el vuelo, el dron espera inmóvil y pierde de vista al objetivo. Un sistema en frío que iniciara SAM2 en la imagen enviada fallaría menos, y no se midió en las 25 secuencias. Hay un indicio de cuánto en las escenas grabadas de CARLA de la sección 5.6: al recorrer todas las imágenes intermedias, la caja acaba sobre el objetivo en 17 de 25, y ese recorrido tarda 5,3 s. Las dos comparaciones de la tabla miden así la ventaja frente a la condición en frío más sencilla. El tamaño de la diferencia es propio de estos diseños, y lo que se defiende es su dirección.
+
+#### Mantener es posible, y su precio es conocido por partes
+
+Tener la caja antes de la orden exige conservarla. Las medidas de esa capacidad, de su consumo y de su ritmo proceden de configuraciones distintas, y ninguna reúne las tres:
+
+- **La duración.** SAM2 tiene la caja sobre el objetivo a los 24 s en 24 de 25 secuencias, con la caja verdadera al inicio. Trabajó a 1.024 píxeles en la RTX 3090, limitado a 6,15 imágenes por segundo.
+- **El consumo.** En la Jetson, a 640 píxeles y con PyTorch, mantener cuesta 5,65 W más que el reposo. El servidor del VLM estaba parado.
+- **El ritmo.** En la Jetson, a 640 píxeles y con TensorRT, SAM2 procesa 6,88 imágenes por segundo. Con el VLM trabajando a la vez, el ritmo baja: a 1.024 píxeles quedó en menos de la mitad.
+
+Ninguna de las tres ayudas probadas para mantener la caja mostró una mejora, y las pruebas solo podían detectar una grande. El VLM introdujo además errores nuevos al reanclar con otro objeto de la misma clase. Eso no contradice la tercera Parte, en la que un recorte corrige una deriva de media caja: allí el recorte contiene siempre el objetivo.
+
+#### La selección entre candidatos queda como propuesta
+
+La alternativa a mantener un objetivo es mantener varios y elegir al recibir la orden. Es más ambiciosa, porque el objetivo pedido puede ser cualquiera de los guardados. Los datos no bastan para defenderla, por tres razones:
+
+- **La elección no se ha probado.** El sistema conoce de antemano las dos frases y las compara letra por letra.
+- **El criterio se cumple solo con el rescate.** Pedir el segundo objeto funciona en 17 de 26 escenas, por debajo de las 20 que se fijaron antes. Con el rescate llega a 20, en las mismas escenas en las que se diseñó.
+- **Faltan escenas.** UAV123 sigue un objetivo cada vez, y casi nunca muestra dos objetos de la misma clase el tiempo necesario.
+
+Tampoco se ha demostrado que la selección sea peor que mantener un solo objetivo. La comparación usa la orden que pide el objetivo principal como sustituto de mantener, y la que pide el segundo objeto como sustituto de elegir. La primera funciona en 13 de 14 escenas, y la segunda, en 8. Los dos objetos no son igual de difíciles, así que la prueba no aísla el coste de elegir. Los cinco pares discordantes van en la misma dirección, y hacían falta seis para la significación (*p* = 0,0625; corregida por Holm, 1). Con la imagen delante, el VLM localizó los dos objetos en un número parecido de escenas. Los datos apuntan a que el fallo aparece al buscar un objeto que aún no está en la imagen y al conservar su caja, sin una prueba que lo confirme.
+
+#### Lo que el resultado no dice
+
+- **No hay anticipación.** En todas las pruebas en caliente, el experimento conoce el objetivo antes de la orden. Se demuestra el valor de tener la caja, y no la capacidad de adivinar qué pedirá el operador.
+- **No hay un sistema completo probado de extremo a extremo.** Con el lazo de control completo, los dos modelos solo se ejecutaron a la vez en la placa en la simulación de la cuarta Parte, con el coche a 0,25 m/s. Ni la entrega en caliente ni el vuelo principal se probaron así.
+- **El lenguaje se ha usado poco.** Las frases de los vídeos son genéricas, como «the car». Las expresiones complejas solo se midieron en imágenes sueltas de RefDrone.
+
+La regla de diseño que queda es aplicable a otros sistemas con un modelo lento y un mundo que se mueve: el modelo lento trabaja antes de que haga falta su respuesta, y otro rápido la mantiene al día. Este trabajo aporta la medida de la espera en una placa de 8 GB, y la comprobación, en vídeo y en simulación, de que una caja previa a la orden reduce su efecto, con SAM2 en una GPU de escritorio.
+
 ### Las amenazas a la validez
+
+Esta sección reúne los límites que afectan a más de un resultado. Los de cada experimento están en su sección.
+
+#### La validez de las conclusiones estadísticas
+
+El catálogo de afirmaciones de la tesis contiene 77, y 45 tienen una prueba con un valor de *p*. De las otras 32, 12 son descriptivas, 12 no tenían un criterio fijado antes y solo llevan un intervalo, 3 no tuvieron pares discordantes, 3 no tienen datos utilizables y 2 conservan solo agregados. De las 45, 12 son significativas con la corrección de Holm entre las pruebas de su Parte, y 11, con la corrección en toda la tesis. La que solo lo es dentro de su Parte es la prueba de que la exportación de la segunda Parte conserva el acierto.
+
+La corrección por Parte se justifica porque cada una responde a una pregunta distinta, con sus criterios escritos por separado. Se eligió, sin embargo, después de ver los dos recuentos. Por eso la [[tab-5-27]] da las dos *p*.
+
+- **Las muestras son pequeñas.** Los resultados principales de las Partes IV a VI usan 25 casos. Basta para ver diferencias grandes, y no para descartar las pequeñas.
+- **Diez pruebas no podían ser significativas.** Con su tamaño, ningún resultado posible llegaba a 0,05. Sus fallos no se presentan como hallazgos.
+- **La muestra creció después de ver datos.** Las comparaciones con vídeo empezaron con 6 secuencias y se ampliaron a 25, que incluyen las 6 primeras. Las 25 se fijaron antes de ejecutar la segunda prueba.
+- **Los vídeos se reutilizan.** Las Partes IV y V usan UAV123, en parte con las mismas secuencias. La *n* efectiva corrige las repeticiones dentro de una prueba, y no entre pruebas.
+- **Hay medidas que cuentan dos veces.** Dos pares de afirmaciones del catálogo comparten la misma medida. Aumentan el número de pruebas, lo que hace la corrección algo más exigente, y también el recuento de las significativas.
+- **Significativo no quiere decir mejor.** Entre las 11 está la pérdida de acierto de la primera Parte al exportar el modelo. Está también el banco de escenas simuladas, que pasó de 3 a 12 escenas válidas de 12 al cambiar los umbrales y el filtro de las escenas, con el mismo generador.
+- **Tres afirmaciones no tienen datos utilizables.** Dos solo sobreviven en un texto, y otra se midió con la cámara mal orientada. Ninguna se defiende.
+
+#### La validez interna
+
+- **Las máquinas se mezclan.** De las 77 afirmaciones, 7 se midieron enteras en la Jetson, 17 en la RTX 3090 y 51 combinan las dos; 2 no tienen máquina asignada. Lo habitual en las Partes IV y V es el VLM en la placa y SAM2 en la RTX 3090.
+- **SAM2 fue más rápido que en la placa.** A 1.024 píxeles y sin TensorRT, la placa procesa 2,69 imágenes por segundo en la mejor de sus medidas. Las simulaciones de la cuarta Parte lo ejecutaron sin límite, a unas 20, y los vídeos de las Partes IV y V, a 6,15. La velocidad máxima de 2,5 m/s y los resultados de vídeo no se repitieron al ritmo de la placa, salvo el reanclaje en secuencias difíciles. Los vuelos de la sexta Parte sí lo usan, y son otro experimento.
+- **El arranque en caliente tuvo más tiempo del real.** El programa recorre las imágenes anteriores a la orden sin contar el reloj. La placa necesitaría unos 12 s antes de la orden, y no los 8 s de la prueba (estimación).
+- **La condición en frío parte con desventaja.** SAM2 empieza con una caja vieja en los vídeos, y el dron espera inmóvil en los vuelos. Las dos elecciones agrandan la diferencia.
+- **La caja verdadera sustituye al VLM en varias pruebas.** Ocurre en los vuelos, en la duración del seguimiento y en el recorte. Esas pruebas miden la pieza siguiente con una localización perfecta, y el sistema real tendría además los errores del modelo.
+- **El rescate se evaluó donde se diseñó.** No hay escenas nuevas que lo confirmen.
+- **La validación se reutilizó.** Los mismos 439 ejemplos de RefDrone sirvieron para decisiones de diseño, como la resolución, el formato de la respuesta y el margen del recorte, y para dar el acierto final.
+- **Una sola persona diseñó, ejecutó y juzgó los experimentos.** Los criterios se fijaron por escrito antes de medir, y algunas condiciones cambiaron después. En los vuelos cambiaron la altura, los parámetros del controlador y el origen de la caja, y en el banco de escenas, los umbrales. Cada cambio está anotado en su sección o en el cuaderno de la campaña.
+
+#### La validez de las medidas
+
+- **El criterio de acierto es permisivo.** Un IoU de 0,25 acepta una caja que solo coincide en parte. Es suficiente para iniciar un seguimiento, y no equivale a una localización precisa.
+- **Un indicador guardado era erróneo.** El de los vuelos en frío dice que el objetivo sigue en la imagen en las 25 entregas. El programa no comprobaba los bordes de la imagen, y el cálculo con las posiciones guardadas da 3 de 25. El texto usa este último. Otros indicadores pueden tener errores que no se han visto.
+- **El tráfico del vuelo fue más rápido que el reloj.** El simulador avanzó unas 2,3 veces más deprisa que el dron y que la espera. El objetivo se perdió de vista en más escenas de las que habría perdido a la velocidad configurada.
+- **La espera del vuelo es fija.** Se programaron 4,85 s, que es una medida de la placa con otras imágenes, y no la respuesta del modelo en ese vuelo.
+
+#### La validez externa
+
+- **No ha volado ningún dron real.** El viento, la vibración y la radio quedan fuera. La cámara simulada está perfectamente estabilizada, y su imagen es sintética. El consumo del vuelo es una estimación.
+- **Los vuelos son de un solo lugar.** Las 25 escenas comparten cruce, altura, ciudad simulada y modelo de coche.
+- **Los objetivos son lentos.** El límite que se defiende con el VLM en el lazo es de 2,5 m/s, en una simulación a baja altura y con SAM2 en la RTX 3090. Los vuelos siguieron objetivos de unos 5 m/s, con la caja inicial verdadera. No hay vuelos con velocidades de carretera.
+- **La placa y el modelo son uno.** Los tiempos valen para una Jetson Orin Nano de 8 GB a 15 W con los relojes fijados. Un modelo más rápido u otra placa cambian el tamaño de la espera, y con él la ventaja de tener la caja a tiempo.
+- **Las frases están en inglés.** No se midió el español ni ningún otro idioma.
+
+La [[tab-5-28]] resume hacia dónde empuja cada amenaza en los resultados principales.
+
+<!-- caption: Sentido del sesgo de las amenazas principales. -->
+
+| Amenaza | Resultado afectado | Sentido |
+|---|---|---|
+| SAM2 más rápido que en la placa | Velocidad máxima, duración y arranque en caliente | Favorece a la tesis |
+| Más tiempo del real antes de la orden | Arranque en caliente | Favorece a la tesis |
+| Condición en frío con desventaja | Caja previa frente a caja posterior | Favorece a la tesis |
+| Objetivo conocido de antemano | Caja previa frente a caja posterior | Favorece a la tesis |
+| Tráfico más rápido que el reloj | Vuelo en frío | Favorece a la tesis |
+| Tráfico más rápido que el reloj | Vuelo en caliente | Va en contra |
+| Caja verdadera en lugar del VLM | Vuelo y duración | Favorece a la tesis |
+| Validación reutilizada | Acierto del modelo | Favorece a la tesis |
+| Medidas que cuentan dos veces | Corrección de Holm y recuento de significativas | En los dos sentidos |
+| Un solo cruce y sin dron real | Vuelo en lazo cerrado | Desconocido |
