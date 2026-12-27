@@ -50,6 +50,62 @@
 
 % ------------------------------------------------- arms del bake-off de VLM (P2)
 
+@article{marafioti2025smolvlm,
+  title   = {SmolVLM: Redefining small and efficient multimodal models},
+  author  = {Marafioti, Andr{\'e}s and Zohar, Orr and Farr{\'e}, Miquel and Noyan, Merve and Bakouch, Elie and Cuenca, Pedro and Zakka, Cyril and Ben Allal, Loubna and Lozhkov, Anton and others},
+  journal = {arXiv preprint arXiv:2504.05299},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2504.05299}
+}
+
+@article{grattafiori2024llama3,
+  title   = {The Llama 3 Herd of Models},
+  author  = {Grattafiori, Aaron and Dubey, Abhimanyu and Jauhri, Abhinav and others},
+  journal = {arXiv preprint arXiv:2407.21783},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2407.21783}
+}
+
+@article{qwen2024qwen25,
+  title   = {Qwen2.5 Technical Report},
+  author  = {{Qwen Team}},
+  journal = {arXiv preprint arXiv:2412.15115},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2412.15115}
+}
+
+@article{gemma2024gemma2,
+  title   = {Gemma 2: Improving Open Language Models at a Practical Size},
+  author  = {{Gemma Team}},
+  journal = {arXiv preprint arXiv:2408.00118},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2408.00118}
+}
+
+@article{gemma2025gemma3,
+  title   = {Gemma 3 Technical Report},
+  author  = {{Gemma Team}},
+  journal = {arXiv preprint arXiv:2503.19786},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2503.19786}
+}
+
+@article{abdin2024phi3,
+  title   = {Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone},
+  author  = {Abdin, Marah and Aneja, Jyoti and Awadalla, Hany and others},
+  journal = {arXiv preprint arXiv:2404.14219},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2404.14219}
+}
+
+@article{jiang2023mistral,
+  title   = {Mistral 7B},
+  author  = {Jiang, Albert Q. and Sablayrolles, Alexandre and Mensch, Arthur and others},
+  journal = {arXiv preprint arXiv:2310.06825},
+  year    = {2023},
+  url     = {https://arxiv.org/abs/2310.06825}
+}
+
 @misc{opengvlab2025internvl3,
   title        = {InternVL3-2B},
   author       = {{OpenGVLab}},
@@ -92,14 +148,20 @@
 
 % ------------------------------------------------------------------- datasets
 
-% VERIFICAR: autores, ano y venue de RefDrone. Solo se ha confirmado el
-% identificador del dataset en Hugging Face, no la publicacion asociada.
-@misc{refdrone,
-  title        = {RefDrone: A Referring Expression Comprehension Dataset for Drone Scenes},
-  author       = {{Sun et al.}},
-  howpublished = {\url{https://huggingface.co/datasets/sunzc-sunny/RefDrone}},
-  year         = {2025},
-  note         = {VERIFICAR cita primaria. Benchmark de grounding de Partes II y III}
+@article{refdrone,
+  title   = {RefDrone: A Challenging Benchmark for Referring Expression Comprehension in Drone Scenes},
+  author  = {Sun, Zhichao and Liu, Yepeng and Su, Zhiling and Zhu, Huachao and Gu, Yuliang and Zou, Yuda and Liu, Zelong and Xia, Gui-Song and Du, Bo and others},
+  journal = {arXiv preprint arXiv:2502.00392},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2502.00392}
+}
+
+@inproceedings{yu2016refcoco,
+  title     = {Modeling Context in Referring Expressions},
+  author    = {Yu, Licheng and Poirson, Patrick and Yang, Shan and Berg, Alexander C. and Berg, Tamara L.},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2016},
+  url       = {https://arxiv.org/abs/1608.00272}
 }
 
 @inproceedings{mueller2016uav123,
@@ -125,12 +187,10 @@
 % pero el identificador arXiv 2511.21053 corresponde a noviembre de 2025, posterior
 % a esa edicion. Comprobar cual de los dos campos esta mal antes de citarlo.
 @misc{aerialmind,
-  title        = {AerialMind},
-  author       = {Liang and others},
+  title        = {{AerialMind}: Towards Referring Multi-Object Tracking in {UAV} Scenarios},
+  author       = {Chen, Chenglizhao and Liang, Shaofeng and Guan, Runwei and Sun, Xiaolou and Zhao, Haocheng and Jiang, Haiyun and Huang, Tao and Ding, Henghui and Han, Qing-Long},
   howpublished = {\url{https://arxiv.org/abs/2511.21053}},
   year         = {2025},
-  note         = {VERIFICAR venue y ano. 186 pistas usadas para la evaluacion zero-shot
-                  del arrastre (0,849 IoU@0,25 en la RTX 3090 a image\_size 1024)}
 }
 
 % ---------------------------------------------------------- simulacion y vuelo
@@ -195,7 +255,6 @@
   booktitle = {European Conference on Computer Vision (ECCV) Workshops},
   year      = {2022},
   url       = {https://arxiv.org/abs/2209.11345},
-  note      = {Rechazado: pierde frente a LANCZOS gratuito (+1331 ms, peor IoU)}
 }
 
 @inproceedings{subramanian2022reclip,
@@ -290,4 +349,27 @@
   howpublished = {NVIDIA Jetson Linux Developer Guide, r36.5},
   url          = {https://docs.nvidia.com/jetson/archives/r36.5/DeveloperGuide/AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html},
   urldate      = {7 nov. 2026}
+}
+
+@misc{meta2024llama32,
+  title        = {Llama 3.2 (1B y 3B): ficha del modelo},
+  author       = {{Meta}},
+  howpublished = {\url{https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct}},
+  year         = {2024}
+}
+
+@misc{google2026gemma4,
+  title        = {Gemma 4 (E2B y E4B): ficha del modelo},
+  author       = {{Google}},
+  howpublished = {\url{https://huggingface.co/google/gemma-4-E2B-it}},
+  year         = {2026}
+}
+
+@inproceedings{kazemzadeh2014referit,
+  title     = {ReferItGame: Referring to Objects in Photographs of Natural Scenes},
+  author    = {Kazemzadeh, Sahar and Ordonez, Vicente and Matten, Mark and Berg, Tamara},
+  booktitle = {Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {787--798},
+  year      = {2014},
+  url       = {https://aclanthology.org/D14-1086/}
 }
