@@ -19,7 +19,7 @@ El trabajo se divide en seis Partes consecutivas. Cada una parte de lo que la an
 
 El sistema parte de una situación concreta. Un dron ya está en el aire y envía vídeo a su ordenador de a bordo. Un operador escribe qué quiere seguir, como «the red car near the bridge», y el dron debe seguirlo. Entre la orden y el movimiento hay tres tareas distintas:
 
-- **Localizar.** Un VLM recibe una imagen y la frase, y devuelve la caja del objetivo. Es la única pieza que entiende el lenguaje, y también la más lenta. La primera localización, sobre la imagen completa y sin información previa, se llama adquisición.
+- **Localizar.** Un VLM recibe una imagen y la frase, y devuelve la caja del objetivo. Es la única pieza que entiende el lenguaje, y también la más lenta. La primera localización, sobre la imagen completa y sin información previa, se llama adquisición. Una localización nueva de un objetivo que ya se sigue se llama reanclaje, y puede usar un recorte alrededor de la última caja.
 - **Mantener.** SAM2 (*Segment Anything Model 2*) [@ravi2024sam2] recibe esa caja y la traslada de una imagen a la siguiente. Esta tarea se llama *carry* en el resto del texto. Las Partes I y III usaron en su lugar ByteTrack [@zhang2022bytetrack], un *tracker* que asocia cajas sin mirar el contenido de la imagen.
 - **Controlar.** Un controlador convierte la posición de la caja en una orden de velocidad, y la envía al autopiloto con el protocolo MAVLink.
 
@@ -29,20 +29,20 @@ La [[fig-4-1]] muestra cómo se conectan.
 
 ![](../figuras/arquitectura.png)
 
-Las tres tareas tienen ritmos muy distintos. El VLM tarda 4,3 s de mediana en responder con la imagen completa (Jetson, Q8_0, 15 W, relojes fijados; [[tab-5-12]]). SAM2 procesa entre 2 y 7 imágenes por segundo en la placa, según el tamaño de la imagen. El controlador envía una orden cada 50 ms.
+Las tres tareas tienen ritmos muy distintos. El VLM tarda 4,3 s de mediana en responder con la imagen completa (Jetson a 15 W, modelo cuantizado a 8 bits; [[tab-5-12]]). SAM2 procesa en la placa unas 2 imágenes por segundo si miden 1.024 píxeles de lado, y unas 7 si miden 640. El controlador envía una orden cada 50 ms.
 
 El sistema separa las tareas en hilos para que ninguna detenga a otra. El VLM entrega su caja a SAM2, y SAM2 escribe la caja más reciente en una variable compartida. El lazo de control la lee 20 veces por segundo, y entre dos cajas nuevas repite la última. Una localización lenta no detiene así el control. Su caja, en cambio, describe una imagen que ya ha pasado. Ese desfase es el problema central de la tesis.
 
 El dron lleva un rato volando cuando llega la orden, y durante ese rato el VLM no tiene ninguna petición que atender. La tesis compara dos formas de usar el sistema:
 
 - **En frío.** El sistema empieza a trabajar al recibir la orden.
-- **En caliente.** El sistema localiza un objetivo antes de la orden, lo mantiene, y lo entrega cuando la orden llega.
+- **En caliente.** El sistema localiza un objetivo antes de la orden, lo mantiene, y da su caja al controlador cuando la orden llega. Ese momento es la entrega.
 
 En la comparación entre las dos, el objetivo que se mantiene es el mismo que después pide la orden. Se mide así cuánto vale tener la caja a tiempo, y no la capacidad de adivinar qué pedirá el operador. La elección entre dos candidatos se estudia aparte, en la sección 5.5.
 
 #### El formato de la pregunta y de la respuesta
 
-El sistema y el programa de evaluación comparten un mismo archivo, que fija la pregunta, la forma de leer la respuesta y la métrica. En la primera Parte, cada programa llevaba su propia copia, y las copias acabaron siendo distintas. La pregunta es la del [[code-4-1]], con la frase del operador en lugar de `{target}`.
+El sistema y el programa de evaluación comparten un mismo archivo, que fija la pregunta, la forma de leer la respuesta y la métrica. Hay dos excepciones: la prueba de detección directa en la placa lleva una copia de la pregunta, y Florence-2 usaría su propio formato, pero no se llegó a ejecutar. En la primera Parte, cada programa llevaba su propia copia, y las copias acabaron siendo distintas. La pregunta es la del [[code-4-1]], con la frase del operador en lugar de `{target}`.
 
 <!-- caption: Pregunta que recibe el VLM en el sistema final. -->
 
@@ -70,7 +70,7 @@ El sistema se ejecuta en una Jetson Orin Nano de 8 GB, un ordenador de tamaño 
 
 Dos características condicionan el trabajo. La primera es la memoria: la CPU y la GPU comparten los mismos 8 GB, y en ellos deben caber el sistema operativo, el VLM y SAM2. La segunda es la potencia. La configuración instalada ofrece solo los modos de 7 y 15 W. NVIDIA describe un modo de 25 W para esta placa [@nvidia2026orinpower]. En la instalación usada, activarlo exigía actualizar el *firmware*. No se actualizó, así que ningún resultado de la tesis corresponde a ese modo.
 
-La frecuencia de los relojes varía por defecto con la carga. Los experimentos la fijan al máximo del modo de 15 W con la orden `jetson_clocks`, para que dos medidas sean comparables. Las excepciones se indican junto a su resultado. La potencia y la temperatura se leen con `tegrastats` [@nvidia2026tegrastats]. La potencia es la de la entrada de la placa entera, y no solo la de la GPU.
+La frecuencia de los relojes varía por defecto con la carga. Los experimentos la fijan al máximo del modo de 15 W con la orden `jetson_clocks`, para que dos medidas sean comparables. El texto llama a ese estado «relojes fijados». Las excepciones se indican junto a su resultado. La potencia y la temperatura se leen con `tegrastats` [@nvidia2026tegrastats]. La potencia es la de la entrada de la placa entera, y no solo la de la GPU.
 
 El entrenamiento y las simulaciones usan un segundo ordenador, con una GPU NVIDIA RTX 3090. Algunos experimentos ejecutan también en él piezas que en el sistema final irían en la Jetson. La [[tab-4-3]] indica el reparto habitual, y cada resultado del capítulo 5 nombra su máquina.
 
@@ -87,7 +87,7 @@ El entrenamiento y las simulaciones usan un segundo ordenador, con una GPU NVIDI
 
 La velocidad de SAM2 es muy distinta en las dos máquinas. Sus cajas se compararon en un solo vuelo de 28 s, y coincidieron casi por completo: el IoU, la medida de coincidencia que define la sección 4.5, tuvo una mediana de 0,96 en 52 pasos.
 
-El tamaño de la imagen que recibe SAM2 y el límite de su ritmo cambian según el experimento, como muestra la [[tab-4-4]].
+El tamaño de la imagen que recibe SAM2 y el límite de su ritmo cambian según el experimento, como muestra la [[tab-4-4]]. TensorRT es un compilador de NVIDIA que acelera un modelo en sus GPU, y la sección 4.3 dice qué parte de SAM2 lo usa.
 
 <!-- caption: Tamaño de la imagen de SAM2 y ritmo en cada experimento. -->
 
@@ -101,7 +101,25 @@ El tamaño de la imagen que recibe SAM2 y el límite de su ritmo cambian según 
 | Reanclaje en secuencias difíciles (Parte V) | RTX 3090 | 1.024 | Limitado a 2,69 |
 | Vuelos de la sexta Parte | RTX 3090 | 1.024 | Limitado a 2,69 |
 
-El límite de 6,15 no iguala las dos máquinas. Es el ritmo de la placa a 768 píxeles, y los vídeos se procesaron a 1.024, donde la placa alcanza 2,69. Los resultados de vídeo que dependen del *carry* son por eso optimistas. Los vuelos sí usan el ritmo que corresponde a su tamaño. El tamaño que se recomienda al final, de 640 píxeles, no se probó en vuelo.
+El 2,69 es la medida más alta que se obtuvo a 1.024 píxeles. Otras dos campañas, con otros programas de medida, dieron 2,34 y 2,37.
+
+El límite de 6,15 no iguala las dos máquinas. Es el ritmo de la placa a 768 píxeles, y los vídeos se procesaron a 1.024, donde la placa alcanza 2,69. Los resultados de vídeo que dependen del *carry* son por eso optimistas. Los vuelos sí usan el ritmo que corresponde a su tamaño. 
+
+La [[tab-4-5]] describe la configuración a la que llega el trabajo. Es la suma de las decisiones de cada Parte, y no un sistema que se haya probado entero.
+
+<!-- caption: Configuración final del sistema y prueba más completa de cada elemento. -->
+
+| Elemento | Valor elegido | Dónde se probó |
+|---|---|---|
+| VLM | Qwen2-VL-2B ajustado, Q8_0 | Jetson, imágenes sueltas y vídeos |
+| Adquisición | Imagen completa, 1.024 píxeles | Jetson, imágenes sueltas y vídeos |
+| Reanclaje | Recorte de margen 2, ampliado a 512 píxeles | Jetson, imágenes sueltas y escenas simuladas |
+| Cuándo se vuelve a preguntar | Tras una pérdida; sin regla validada para detectarla | Simulación |
+| SAM2 | *Tiny*, 640 píxeles, codificador en TensorRT | Jetson, 38 vídeos, sin el VLM a la vez |
+| Memoria de SAM2 | 16 imágenes | Jetson, 38 vídeos |
+| Control | Velocidad proporcional a la separación | Vuelo simulado, con SAM2 a 1.024 píxeles |
+
+Los vuelos usaron otro tamaño de SAM2, otra máquina y la caja verdadera en lugar de la del VLM. La sección 5.8 discute lo que eso impide concluir.
 
 ### La pila de *software*
 
@@ -111,7 +129,7 @@ El motor se compiló en la propia placa, siempre desde el mismo *commit* (`57fe1
 
 El VLM del sistema final es Qwen2-VL-2B [@wang2024qwen2vl], ajustado con LoRA [@hu2022lora] y exportado a Q8_0. LoRA (*low-rank adaptation*) entrena unas matrices pequeñas que se suman a los pesos originales, en lugar de modificarlos todos. El modelo de lenguaje exportado ocupa 1,65 GB, frente a 3,09 GB en F16. El codificador de imagen va en otro archivo, en F16, y añade 1,33 GB en los dos casos. La elección del modelo es un resultado de la segunda Parte, y se repite con otros candidatos en la cuarta.
 
-SAM2 se ejecuta con PyTorch. Se usa la variante más pequeña, SAM2.1 *tiny*. En parte de los experimentos, su codificador de imagen se convierte a TensorRT [@tensorrt], el compilador de NVIDIA para sus GPU, con precisión de 16 bits. El resto de SAM2, incluida la memoria que relaciona unas imágenes con otras, sigue en PyTorch. La [[tab-4-5]] recoge las versiones principales.
+SAM2 se ejecuta con PyTorch. Se usa la variante más pequeña, SAM2.1 *tiny*. En parte de los experimentos, su codificador de imagen se convierte a TensorRT [@tensorrt] con precisión de 16 bits. El resto de SAM2, incluida la memoria que relaciona unas imágenes con otras, sigue en PyTorch. La [[tab-4-6]] recoge las versiones principales. PEFT es la biblioteca que aplica LoRA.
 
 <!-- caption: Versiones de los programas principales. -->
 
@@ -121,7 +139,7 @@ SAM2 se ejecuta con PyTorch. Se usa la variante más pequeña, SAM2.1 *tiny*. En
 | PyTorch | Jetson | 2.8.0 |
 | PyTorch | RTX 3090 | 2.6.0 |
 | Transformers | RTX 3090 | 4.57.6 |
-| PEFT (LoRA) | RTX 3090 | 0.19.1 |
+| PEFT | RTX 3090 | 0.19.1 |
 | SAM2 | Las dos | 1.1.0 |
 | CARLA | RTX 3090 | 0.9.16 |
 | ArduCopter | RTX 3090 | 4.6.3 |
@@ -131,7 +149,7 @@ Un mismo modelo puede dar respuestas distintas en cada motor, porque cada uno pr
 
 ### Los datos
 
-La tesis usa datos de cuatro clases: imágenes con frases, vídeos aéreos con un objeto, vídeos aéreos con varios y escenas simuladas. La [[tab-4-6]] los resume.
+La tesis usa datos de cuatro clases: imágenes con frases, vídeos aéreos con un objeto, vídeos aéreos con varios y escenas simuladas. La [[tab-4-7]] los resume.
 
 <!-- caption: Conjuntos de datos y su uso en la tesis. -->
 
@@ -147,7 +165,7 @@ La tesis usa datos de cuatro clases: imágenes con frases, vídeos aéreos con u
 
 **RefDrone.** Reúne 17.900 expresiones en inglés sobre 8.536 imágenes de VisDrone [@zhu2021visdrone], tomadas desde drones. Una expresión puede señalar varios objetos a la vez, y la tesis necesita uno solo. Se conservaron las expresiones con una única caja: 4.101 para entrenar y 439 para evaluar. El filtro hace la tarea más sencilla que la original. Los autores de RefDrone evalúan todos los objetos de cada expresión, con un IoU de 0,5 y la medida F1, que combina los objetos encontrados y las cajas correctas. Sus resultados no se comparan con los de esta tesis, que usa una caja y un IoU de 0,25. Los 439 ejemplos sirvieron además para tomar decisiones de diseño, como la resolución, y para dar el resultado final. El acierto publicado aquí puede ser por eso algo optimista.
 
-**UAV123.** Contiene vídeos aéreos en los que se sigue un objeto, con su caja en cada imagen. No tiene frases, y se escribieron para este trabajo unas sencillas, como «the car». La primera prueba usó 6 secuencias. Las siguientes la ampliaron a 25, que incluyen esas 6. El vídeo se reproduce a 30 imágenes por segundo contra el reloj: mientras un modelo calcula, las imágenes siguen pasando, como en un vuelo real. Hay una excepción. En caliente, SAM2 recorre las imágenes anteriores a la orden sin contar el reloj, y la sección 5.5 estima cuánto lo favorece.
+**UAV123.** Contiene vídeos aéreos en los que se sigue un objeto, con su caja en cada imagen. No tiene frases, y se escribieron para este trabajo unas sencillas, como «the car». La primera prueba usó 6 secuencias. Las siguientes la ampliaron a 25, que incluyen esas 6. El anexo A da la lista y la frase de cada una. El vídeo se reproduce a 30 imágenes por segundo contra el reloj: mientras un modelo calcula, las imágenes siguen pasando, como en un vuelo real. Hay una excepción. En caliente, SAM2 recorre las imágenes anteriores a la orden sin contar el reloj, y la sección 5.5 estima cuánto lo favorece.
 
 **CARLA.** Es un simulador de conducción con una ciudad y vehículos autónomos. La cámara simulada mira hacia abajo, con 640×480 píxeles y un campo de visión de 90°. La caja verdadera se calcula a partir de la posición exacta de cada vehículo, sin anotarla a mano.
 
@@ -170,7 +188,7 @@ Dos medidas auxiliares vigilan que el acierto signifique algo. La primera es el 
 La latencia de la adquisición es el tiempo entre el envío de la imagen al VLM y la recepción de la caja. En un vídeo se juzga también lo que ocurre después:
 
 - **La entrega.** El IoU entre la primera caja que recibe el operador y la verdadera, en la imagen en la que llega, y no en la que se envió al modelo.
-- **La cobertura.** La fracción de las imágenes posteriores en las que la caja mantiene un IoU de 0,25 o más. El periodo dura 10 s en los vídeos de UAV123 y 12 s en los vuelos.
+- **La cobertura.** La fracción de las imágenes posteriores en las que la caja mantiene un IoU de 0,25 o más. El periodo depende del experimento. En la cuarta Parte va desde que el sistema fija la caja hasta el final del vídeo; en la quinta, dura 10 s desde la entrega, y en los vuelos, 12 s desde la orden.
 
 Una secuencia se supera con un IoU de 0,25 en la entrega y una cobertura de 0,5. Los vuelos añaden una tercera condición: la caja no pasa a otro vehículo.
 
@@ -194,13 +212,13 @@ La primera versión del banco usaba Gazebo, y su cámara apuntó al cielo durant
 
 ### El método estadístico
 
-Los experimentos tienen muestras pequeñas, y una diferencia entre dos porcentajes puede ser fruto del azar. Las afirmaciones con las que se defienden los resultados están en un catálogo, con su diseño, sus recuentos, su prueba estadística y sus límites. Son 77, y 45 tienen una prueba con un valor de *p*. Las medidas de ingeniería, como el consumo o la memoria, quedan fuera.
+Los experimentos tienen muestras pequeñas, y una diferencia entre dos porcentajes puede ser fruto del azar. Las afirmaciones con las que se defienden los resultados están en un catálogo, con su diseño, sus recuentos, su prueba estadística y sus límites. Son 77, y 45 tienen una prueba con un valor de *p*. El anexo B las da todas. Las medidas de ingeniería, como el consumo o la memoria, quedan fuera.
 
 El catálogo se hizo cuando buena parte de los experimentos ya había acabado. Donde había un criterio de éxito escrito, el análisis no lo cambia: añade la incertidumbre que le faltaba. Doce afirmaciones no tenían ningún criterio previo, y llevan solo un intervalo.
 
 #### La prueba según el diseño
 
-La [[tab-4-7]] indica qué prueba corresponde a cada diseño.
+La [[tab-4-8]] indica qué prueba corresponde a cada diseño.
 
 <!-- caption: Prueba estadística según el diseño del experimento. -->
 
@@ -226,7 +244,9 @@ El análisis reduce por eso el tamaño de la muestra a una *n* efectiva. En la m
 
 $$n_{\mathrm{ef}} = \frac{n}{1 + (m - 1)\,\rho}$$
 
-donde $m$ es el tamaño medio del grupo y $\rho$ la correlación. Se toma el límite superior del intervalo de $\rho$, que es la opción más exigente. La primera versión del catálogo no aplicaba la regla del vídeo en cuatro afirmaciones, y las cuatro salían favorecidas. Se corrigieron, y ninguna perdió un resultado significativo, porque ninguna lo tenía.
+donde $m$ es el tamaño medio del grupo y $\rho$ la correlación. Se toma el límite superior del intervalo de $\rho$, que es la opción más exigente.
+
+Los recuentos se reducen en la misma proporción, y se redondean antes de calcular la prueba. En una comparación pareada se reducen así los pares discordantes de cada sentido. Con 8 pares de 50 casos y una *n* efectiva de 25, la prueba se calcula con 4. La reducción solo puede debilitar el resultado, salvo por el redondeo. Si deja un par en cero, no queda nada que probar. La primera versión del catálogo no aplicaba la regla del vídeo en cuatro afirmaciones, y las cuatro salían favorecidas. Se corrigieron, y ninguna perdió un resultado significativo, porque ninguna lo tenía.
 
 #### La corrección por el número de pruebas
 
@@ -237,7 +257,7 @@ Con muchas pruebas, alguna sale significativa por azar. La corrección de Holm [
 
 La primera se eligió después de ver los dos recuentos: 12 afirmaciones significativas con la primera y 11 con la segunda. La que cambia es la prueba de que la exportación de la segunda Parte conserva el acierto.
 
-### El preregistro de los experimentos
+### Los criterios previos de los experimentos
 
 Cada experimento tiene una carpeta con un cuaderno. La norma del proyecto pide escribir en él, antes de ejecutar nada, la pregunta, las condiciones que se comparan, la métrica y el criterio de éxito. Después se añade el resultado, sin borrar lo anterior. Un criterio fijado de antemano evita elegir, a la vista de los datos, el que da la razón.
 

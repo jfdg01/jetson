@@ -2,9 +2,9 @@
 
 ### El objetivo general
 
-El objetivo general es medir hasta dónde puede una placa de 8 GB, con un modelo de visión y lenguaje ejecutado a bordo, iniciar y mantener el seguimiento de un objetivo descrito con una frase, y diseñar una forma de uso que reduzca el efecto de su latencia.
+El objetivo general es medir hasta dónde puede una placa de 8 GB, con un modelo de visión y lenguaje ejecutado a bordo, iniciar y mantener el seguimiento de un objetivo descrito con una frase, y diseñar una forma de uso que reduzca el efecto de su latencia.
 
-El trabajo se limita a tres condiciones. Los modelos se ejecutan en una Jetson Orin Nano de 8 GB a 15 W, sin conexión con un servidor externo. El operador describe el objetivo con texto, y el sistema trabaja con las imágenes de una sola cámara. La validación se hace con imágenes, con vídeos grabados y en simulación, y no con un dron real.
+El trabajo se limita a tres condiciones. Los modelos se ejecutan en una Jetson Orin Nano de 8 GB a 15 W, sin conexión con un servidor externo. El operador describe el objetivo con texto, y el sistema trabaja con las imágenes de una sola cámara. La validación se hace con imágenes, con vídeos grabados y en simulación, y no con un dron real.
 
 ### Los objetivos específicos
 

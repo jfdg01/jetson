@@ -58,7 +58,7 @@ Cada sección lleva su fuente en el repo y uno de estos estados. Una fuente que 
 - 4.5 Las métricas: IoU@0,25, la latencia de la adquisición y la entrega. Fuente: `grounding/eval/`, `2026-07-23-p62-delivery`, y la auditoría de la métrica vacua (R-10, R-21) de `docs/results/part6-flight.md`. **vacía**
 - 4.6 El banco de vuelo en lazo cerrado: `runners/run_phase_c.py`. Fuente: `2026-06-14-stage1-baseline`, `2026-07-20-p60-flight-rig`, `runners/run_p62_flight.py`. **vacía**
 - 4.7 El método estadístico: la unidad de independencia, las familias de Holm y el registro de *claims*. Semilla: `01-metodo-estadistico.md`. **semilla**
-- 4.8 El preregistro de los experimentos. Fuente: `docs/questions/` y el README de `2026-07-23-p62-delivery`, como ejemplo. **vacía**
+- 4.8 Los criterios previos de los experimentos. Fuente: `docs/questions/` y el README de `2026-07-23-p62-delivery`, como ejemplo. **vacía**
 
 ## 5. Resultados y discusión
 

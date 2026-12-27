@@ -19,13 +19,19 @@ Los modelos más capaces ocupan cientos de gigabytes, y se usan a través de un 
 
 Un modelo local no depende de la red, y no envía las imágenes a un tercero. A cambio, tiene menos memoria y menos cálculo disponibles, y suele acertar menos que uno grande de su misma familia.
 
+La ejecución de un VLM en una placa como la de esta tesis ya se ha medido. Liao y otros [@liao2026seeing] estudian la energía y la latencia de Qwen2-VL-2B, cuantizado a 4 bits y ejecutado con llama.cpp en una Jetson Orin Nano de 8 GB. Con imágenes de 672 píxeles, generan 25,58 *tokens* por segundo en el modo de máxima potencia de la placa. Evalúan el acierto con 25 preguntas, y no miden la localización ni objetos en movimiento.
+
+Esta tesis usa también Qwen2-VL-2B, elegido en junio de 2026 entre cuatro candidatos. Era uno de los dos que la versión fijada de llama.cpp podía ejecutar, y el único de esos dos que localizó algún objeto sin ajuste. La sección 5.2 da los datos de la elección, y la 5.4, la comparación posterior con otros cuatro modelos.
+
 #### El ajuste fino y la cuantización
 
 Un modelo general se adapta a una tarea con un ajuste fino, que continúa su entrenamiento con ejemplos de ella. LoRA (*low-rank adaptation*, adaptación de rango bajo) [@hu2022lora] lo abarata: deja fijos los pesos originales, y entrena solo unas matrices pequeñas que se suman a ellos.
 
 La cuantización guarda los pesos con menos bits. Un peso ocupa normalmente 16 bits. Con 8, el archivo mide cerca de la mitad, y con 4, cerca de una cuarta parte. El ahorro reduce también la lectura de memoria, y con ella el tiempo de cada *token*. El coste es un error de redondeo en cada peso.
 
-El efecto de ese error sobre una caja está poco estudiado. PTQ4RIS [@jiang2025ptq4ris] lo mide en una tarea cercana, que consiste en segmentar el objeto que describe una frase. Con pesos y activaciones de 8 bits, el método que proponen sus autores pierde menos de un punto de IoU media. Con 4 bits en ambos, los otros métodos que comparan pierden de 11 a 71 puntos, según el método y el conjunto. Las activaciones son la parte más sensible. El formato GGUF de llama.cpp, que se usa en esta tesis, cuantiza solo los pesos. El resultado de ese trabajo no se traslada por eso directamente, y el coste de exportar el modelo se midió en las secciones 5.1 y 5.2.
+El acierto de una caja se mide con la IoU (*intersection over union*, intersección sobre unión). Divide el área que comparten la caja propuesta y la verdadera entre el área que cubren las dos juntas. Vale 1 si coinciden, y 0 si no se tocan.
+
+En la revisión se encontró un solo trabajo que mide el efecto de la cuantización en una tarea cercana. PTQ4RIS [@jiang2025ptq4ris] trata la segmentación del objeto que describe una frase. Con pesos y activaciones de 8 bits, el método que proponen sus autores pierde menos de un punto de IoU media. Con 4 bits en ambos pierde de 4,2 a 5,7 puntos, y los otros métodos que comparan, de 11 a 71, según el método y el conjunto. Las activaciones son la parte más sensible. Esta tesis usa llama.cpp [@llamacpp], que lee los modelos en su propio formato de archivo, GGUF [@gguf2026spec], y cuantiza solo los pesos. El resultado de ese trabajo no se traslada por eso directamente, y el coste de exportar el modelo se midió en las secciones 5.1 y 5.2.
 
 ### El *grounding* visual y los conjuntos de datos aéreos
 
@@ -37,7 +43,7 @@ ReferItGame [@kazemzadeh2014referit] y RefCOCO [@yu2016refcoco] reúnen frases s
 
 #### Los conjuntos aéreos
 
-La mayor parte de los conjuntos aéreos con frases usan imágenes de satélite, como RSVG [@zhan2022rsvg]. Su punto de vista y su escala son distintos de los de un dron que vuela bajo.
+Varios conjuntos con frases usan imágenes de satélite, como RSVG [@zhan2022rsvg]. Su punto de vista y su escala son distintos de los de un dron que vuela bajo.
 
 RefDrone [@refdrone] cubre ese hueco. Añade frases a las imágenes de VisDrone [@zhu2021visdrone], grabadas desde drones. Tiene 17.900 expresiones, y una puede señalar varios objetos o ninguno. Sus autores evaluaron muchos modelos sin ajuste con la medida F1, que combina los objetos encontrados y las cajas correctas. La [[tab-2-1]] recoge algunos.
 
@@ -51,7 +57,11 @@ RefDrone [@refdrone] cubre ese hueco. Añade frases a las imágenes de VisDrone 
 | Rex-Omni | 3 mil millones | 54,06 |
 | Qwen3-VL | 235 mil millones | 58,79 |
 
-Los datos muestran dos cosas. Grounding DINO [@liu2023groundingdino], un detector que admite texto, apenas acierta con estas frases. Los VLM pequeños recientes se acercan al mayor de la tabla. Qwen2-VL-2B no aparece en la comparación, y los modelos más recientes, como Qwen3-VL, no se probaron en esta tesis. El capítulo 6 vuelve sobre ello.
+Los datos muestran dos cosas. Grounding DINO [@liu2023groundingdino], un detector que admite texto, apenas acierta con estas frases. Entre los VLM, el tamaño no lo decide todo. Rex-Omni [@jiang2025rexomni], con 3 mil millones de parámetros, queda a 4,7 puntos del mayor, y Qwen2.5-VL [@qwen2025qwen25vl], con los mismos parámetros, a 18,8.
+
+Qwen2-VL-2B no aparece en esa comparación. Qwen3-VL [@bai2025qwen3vl] y Rex-Omni no se probaron en esta tesis, y sus cifras no se pueden comparar con las del capítulo 5, que usa solo las expresiones de un objeto y otra medida. La sección 6.3 vuelve sobre ellos.
+
+Los detectores que admiten texto son más rápidos que un VLM. YOLO-World [@cheng2024yoloworld] llega a 52 imágenes por segundo en una GPU de servidor. Reciben los nombres de las clases que deben buscar, y una frase con relaciones entre objetos pide más que un nombre. La sección 5.3 compara en la placa el VLM con un detector de este tipo, OWLv2 [@minderer2023owlv2].
 
 Para el vídeo aéreo existen UAV123 [@mueller2016uav123], con un objeto anotado por secuencia y sin frases, y AerialMind [@aerialmind], con varios objetos y frases.
 
@@ -65,18 +75,18 @@ Un *tracker* mantiene la posición y la identidad de un objeto a lo largo de un 
 
 **Los que asocian cajas.** Un detector da las cajas de cada imagen, y el *tracker* decide cuáles pertenecen al mismo objeto. ByteTrack [@zhang2022bytetrack] predice la posición de cada objeto con un filtro de Kalman, un estimador que combina la trayectoria anterior con la nueva medida. Asigna después las cajas por su solapamiento, incluidas las de baja confianza. Cuesta muy poco cálculo. No mira el aspecto del objeto, así que depende de recibir cajas con frecuencia.
 
-**Los que recuerdan el aspecto.** SAM2 (*Segment Anything Model 2*) [@ravi2024sam2] recibe una caja o un punto en una imagen, y segmenta ese objeto en las siguientes. Guarda en una memoria la imagen inicial y las más recientes, y las compara con cada imagen nueva. No necesita un detector ni un entrenamiento propio para cada clase de objeto. Cuesta mucho más que ByteTrack, y un error que entra en la memoria puede arrastrarse. SAMURAI [@yang2024samurai] y DAM4SAM [@videnovic2024dam4sam] modifican esa memoria para resistir mejor a los objetos parecidos. Ninguno de los dos se probó aquí.
+**Los que recuerdan el aspecto.** SAM2 (*Segment Anything Model 2*) [@ravi2024sam2] recibe una caja o un punto en una imagen, y segmenta ese objeto en las siguientes. Guarda en una memoria la imagen inicial y las más recientes, y las compara con cada imagen nueva. No necesita un detector ni un entrenamiento propio para cada clase de objeto. Cuesta mucho más que ByteTrack, y un error que entra en la memoria puede arrastrarse. SAMURAI [@yang2024samurai] y DAM4SAM [@videnovic2024dam4sam] modifican esa memoria para resistir mejor a los objetos parecidos. EdgeTAM [@zhou2025edgetam] y EfficientTAM [@xiong2025efficienttam] lo aligeran para equipos pequeños: el primero funciona a 16 imágenes por segundo en un teléfono. Ninguno de los cuatro se probó aquí. Los dos últimos podrían reducir el coste que mide la sección 5.4.
 
 #### El seguimiento por una frase
 
-Li y otros [@li2017language] propusieron en 2017 iniciar un *tracker* con una frase en lugar de una caja. Es la tarea de esta tesis. La diferencia está en dónde se ejecuta y en qué ocurre mientras se calcula la primera caja.
+Li y otros [@li2017language] propusieron en 2017 iniciar un *tracker* con una frase en lugar de una caja. Es la tarea de esta tesis. Trabajos posteriores la convirtieron en un campo propio. TNL2K [@wang2021tnl2k] publicó 2.000 vídeos con una frase cada uno, y JointNLT [@zhou2023jointnlt] unió en una sola red la localización inicial y el seguimiento. Esos trabajos se evalúan sobre vídeos grabados. La diferencia con esta tesis está en dónde se ejecuta el sistema y en qué ocurre mientras se calcula la primera caja.
 
 Varios sistemas la han llevado a un robot:
 
 - **Follow Anything** [@maalouf2023fan] detecta, sigue y persigue con un dron pequeño un objeto indicado con texto, una imagen o un clic. Funciona en un portátil con GPU, a entre 6 y 20 imágenes por segundo.
 - **CloudTrack** [@blei2025cloudtrack] reparte el trabajo. Un servidor ejecuta el detector y el VLM, y el ordenador de a bordo, un *tracker* ligero que el servidor inicia.
 - **AirHunt** [@chen2026airhunt] busca objetos desde el aire. Separa el VLM y la planificación del vuelo en dos caminos asíncronos, porque sus frecuencias difieren en órdenes de magnitud.
-- **VLN on the Fly** [@tayar2026vlnfly] ejecuta a bordo un VLM cuantizado que traduce una instrucción en un destino. El dron vuela hacia él. No sigue un objeto en movimiento.
+- **VLN on the Fly** [@tayar2026vlnfly] trata la navegación guiada por lenguaje (VLN, *vision-and-language navigation*). Ejecuta a bordo un VLM cuantizado que traduce una instrucción en un destino. El dron vuela hacia él. No sigue un objeto en movimiento.
 
 #### La latencia como parte del acierto
 
@@ -84,7 +94,7 @@ Li, Wang y Ramanan [@li2020streaming] señalan que, cuando un algoritmo termina 
 
 #### Lo que falta
 
-De los trabajos citados, ninguno mide qué ocurre con el objetivo mientras un VLM lo localiza por primera vez en una placa de 8 GB. Tampoco comparan la búsqueda después de la orden con una caja mantenida desde antes. Esa es la pregunta de esta tesis. La revisión no fue sistemática, y puede haber otros trabajos que la traten.
+De los trabajos citados, ninguno mide qué ocurre con el objetivo mientras un VLM lo localiza por primera vez en una placa de 8 GB. Tampoco comparan dos formas de empezar: buscar el objetivo cuando llega la orden, o tenerlo ya localizado y seguido antes de que llegue. Esas dos preguntas son el centro de esta tesis. La revisión no fue sistemática, y puede haber otros trabajos que la traten.
 
 ### La simulación de vuelo
 
@@ -94,9 +104,9 @@ Una simulación con cámara necesita tres piezas:
 
 - **El autopiloto.** ArduPilot [@ardupilot] es un proyecto abierto que controla multicópteros, aviones y vehículos terrestres. Su versión para multicópteros se llama ArduCopter. Su modo SITL ejecuta el mismo código sin ningún componente físico [@ardupilot2026sitl].
 - **El protocolo.** MAVLink [@mavlink2026guide] define los mensajes entre el dron, sus componentes y la estación de tierra. Un programa externo puede pedir con él una velocidad.
-- **La imagen.** Un simulador gráfico dibuja lo que vería la cámara. Gazebo [@gazebo2024harmonic] es habitual en robótica. CARLA [@dosovitskiy2017carla] nació para la conducción autónoma, y ofrece una ciudad con tráfico y con la posición exacta de cada vehículo.
+- **La imagen.** Un simulador gráfico dibuja lo que vería la cámara. Gazebo [@gazebo2024harmonic] es habitual en robótica. CARLA [@dosovitskiy2017carla] nació para la conducción autónoma, y ofrece una ciudad con tráfico y con la posición exacta de cada vehículo. Esta tesis usa Gazebo en las primeras pruebas y CARLA en los vuelos de la sección 5.6.
 
-CARLA se ha usado también para evaluar el seguimiento aéreo. UAV-VLA Track [@zhang2026uavvla] publica allí 1.099 trayectorias con 166 instrucciones. Compara modelos que unen la visión, el lenguaje y las órdenes de vuelo en una sola red. Esta tesis mantiene las piezas separadas, y puede medir así el tiempo y el error de cada una.
+CARLA se ha usado también para evaluar el seguimiento aéreo. UAV-VLA Track [@zhang2026uavvla] publica allí 1.099 trayectorias con 166 instrucciones. Compara modelos que unen la visión, el lenguaje y las órdenes de vuelo en una sola red con sistemas modulares, que unen un detector o un *tracker* con un controlador. En su prueba de seguimiento más larga, dos sistemas modulares completan el 33,7 % y el 23,7 % de los casos, y la mejor red única, el 8,0 %. Esta tesis usa también piezas separadas, y mide el tiempo y el error de cada una.
 
 #### Lo que falta
 

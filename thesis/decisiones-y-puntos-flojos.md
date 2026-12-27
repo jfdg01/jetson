@@ -116,36 +116,6 @@ Cada una lleva su razón y la alternativa.
 - Anexos: la herramienta los numera como capítulo 7, y no como A y B.
 - Declaración de IA: dice que el autor revisó y editó todo el texto. Es cierta solo después de la lectura del autor.
 - 4.8: el cuaderno de `2026-07-23-p62-delivery` entró en git a las 04:25 del 24 de julio, después de los vuelos. Su fecha de cierre previa (`2026-07-23T23:05Z`) no la demuestra el control de versiones. El texto lo dice.
-
-## Correcciones pendientes de los capítulos 2 y 4
-
-El capítulo 4 lleva aplicadas las correcciones de su primera vuelta. La segunda vuelta del tribunal pide:
-
-- Una tabla con la configuración final: la resolución del VLM, el recorte, cuándo se vuelve a preguntar, el tamaño y la memoria de SAM2, y qué partes no se probaron juntas.
-- La cobertura con su periodo. En la cuarta Parte va desde que se fija la caja hasta el final del vídeo; en la quinta, 10 s desde la entrega, y en los vuelos, 12 s desde la orden. Lo confirma la segunda vuelta de los datos.
-- Los datos para repetir: las 25 secuencias y sus frases, las 38 de la prueba de resolución, y los parámetros de llama.cpp (`-ngl 99 -c 4096 -np 1 --cache-ram 0`, temperatura 0). Van en el anexo A.
-- El catálogo de las 77 afirmaciones, en el anexo B, y cómo la *n* efectiva reduce los pares de McNemar.
-- El título «El preregistro de los experimentos», que promete más de lo que el control de versiones prueba.
-- El ritmo de SAM2: «entre 2 y 7» vale de 640 a 1.024 píxeles, y a 512 llega a 12,13. El 2,69 de los vuelos es la medida más alta a 1.024; las otras van de 2,34 a 2,4.
-- El archivo compartido de la pregunta tiene dos excepciones: `ground_probe.py` la copia en la placa, y `florence_loc.py` usa el formato de Florence-2.
-- Términos usados antes de definirse: reanclaje, entrega, TensorRT, relojes fijados y PEFT.
-
-La primera vuelta del tribunal en el capítulo 2 pide:
-
-- Los VLM en placas embebidas. Fuente comprobada: arXiv 2610.20136, que mide Qwen2-VL-2B en una Jetson Orin Nano Super.
-- El seguimiento por lenguaje posterior a 2017 (TNL2K, arXiv 2103.16746, y JointNLT, 2303.12027), los detectores de vocabulario abierto rápidos (YOLO-World, 2401.17270) y las variantes ligeras de SAM2 (EdgeTAM, 2501.07256, y EfficientTAM, 2411.18933).
-- La razón y la fecha de la elección de Qwen2-VL-2B.
-- La cuantización: el texto da el método propio a 8 bits y los ajenos a 4, y no se pueden comparar.
-- «Se acercan al mayor de la tabla» exagera: los VLM de 3 a 4 mil millones quedan de 5 a 19 puntos por debajo.
-- Citas de GGUF, de Qwen2.5-VL, de Qwen3-VL y de Rex-Omni. Siglas: IoU, GGUF y VLN.
-- La «caja mantenida» del último «Lo que falta» no está presentada, y falta decir qué simulador se usa.
-
-El capítulo 3 está escrito, sin sus dos revisiones.
-
-La primera vuelta de los datos en el capítulo 2 pide:
-
-- **UAV-VLA Track** compara también sistemas modulares (un detector o un *tracker* con un controlador), y en SR@500 superan a las redes únicas: 33,7 % y 23,7 % frente a 8,0 % como máximo. El contraste que hace el texto con esta tesis es falso. Fuente: arXiv 2604.02241, sección 5.
-- Solo algunos VLM pequeños se acercan al mayor en RefDrone: InternVL3.5-8B da 8,17, Ovis2.5-9B, 4,24, y MiMo-VL-7B, 19,75. Fuente: arXiv 2502.00392, tabla 2.
-- El método propio de PTQ4RIS pierde de 4,2 a 5,7 puntos a 4 bits. Es la cifra comparable que pide el tribunal. Fuente: arXiv 2409.17020, tabla I.
-- «La mayor parte de los conjuntos aéreos con frases» pasa a «varios conjuntos», porque ninguna fuente da la proporción.
-- `refs.bib`: Florence-2 (CVPR 2024), DAM4SAM (CVPR 2025), Follow Anything (RA-L, vol. 9, 2024) y RSVG (TGRS, vol. 61, 2023) citan el preprint. VisDrone es TPAMI 44(11), 7380-7399, de 2022. El título de `ardupilot` no corresponde a su URL. Falta comprobar si SAM2, Grounding DINO y SmolVLM tienen publicación.
+- 2.1 y 2.3: SmolVLM y SAM2 se citan como arXiv, porque no se pudo confirmar en su fuente si tienen una publicación posterior.
+- 4.2: la tabla de la configuración final une decisiones de Partes distintas. Ninguna prueba la ejecutó entera.
+- 4.7: `01-metodo-estadistico.md` dice que 14 afirmaciones usan la correlación dentro del grupo, y `claims.json` tiene 15. El texto usa 15.
