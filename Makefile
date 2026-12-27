@@ -8,8 +8,9 @@
 
 UV := $(HOME)/.local/bin/uv
 PY := .venv-ft/bin/python
+CAPS := thesis/capitulos
 
-.PHONY: help test tesis lock sync dev env-ft
+.PHONY: help test tesis tesis-watch lock sync dev env-ft
 
 help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -18,8 +19,16 @@ help:  ## Show this help
 test:  ## Run the contract + manifest test suite
 	$(PY) -m pytest
 
-tesis:  ## Join the thesis chapters into thesis/capitulos/tesis.pdf
-	cd thesis/capitulos && awk 'FNR==1 && NR>1 {print ""} {print}' 0*.md > tesis.md && md-to-pdf tesis.md
+tesis: $(CAPS)/tesis.pdf  ## Join the thesis chapters into thesis/capitulos/tesis.pdf
+
+tesis-watch:  ## Rebuild the thesis PDF on every save (Ctrl-C to stop)
+	@while sleep 1; do $(MAKE) -s --no-print-directory tesis; done
+
+$(CAPS)/tesis.md: $(wildcard $(CAPS)/0*.md thesis/figuras/*.png) thesis/refs.bib
+	awk 'FNR==1 && NR>1 {print ""} {print}' $(CAPS)/0*.md > $@
+
+$(CAPS)/tesis.pdf: $(CAPS)/tesis.md
+	cd $(CAPS) && md-to-pdf tesis.md
 
 env-ft:  ## Create .venv-ft if missing (does not install)
 	test -d .venv-ft || python -m venv .venv-ft
