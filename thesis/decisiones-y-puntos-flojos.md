@@ -116,3 +116,27 @@ Cada una lleva su razón y la alternativa.
 - Anexos: la herramienta los numera como capítulo 7, y no como A y B.
 - Declaración de IA: dice que el autor revisó y editó todo el texto. Es cierta solo después de la lectura del autor.
 - 4.8: el cuaderno de `2026-07-23-p62-delivery` entró en git a las 04:25 del 24 de julio, después de los vuelos. Su fecha de cierre previa (`2026-07-23T23:05Z`) no la demuestra el control de versiones. El texto lo dice.
+
+## Correcciones pendientes de los capítulos 2 y 4
+
+El capítulo 2 no ha pasado ninguna revisión. El capítulo 4 no superó la primera del tribunal, y le falta aplicar esto, tras contrastarlo:
+
+- **El ritmo de SAM2.** 6,15 imágenes por segundo es el de la placa a 768 píxeles con TensorRT. Los vídeos de las Partes IV y V usaron 1.024 sin TensorRT, donde la placa da 2,69: el resultado es optimista. Faltan los tamaños de entrada por Parte, y decir que la configuración final no se probó en vuelo.
+- **Los criterios previos.** La frase «Los criterios de éxito estaban escritos desde antes» vale para la mayoría, y no para las 12 afirmaciones sin criterio.
+- **Los simuladores.** Falta el programa propio de la Parte IV y Gazebo (8.14.0) en la V. La cámara al cielo fue un fallo del banco con Gazebo, y no del actual con CARLA.
+- **El objetivo se conoce antes de la orden.** La sección 4.1 debe decir que se mide el valor de tener la caja, y no el de adivinar la petición.
+- **Las seis Partes.** Falta una tabla al inicio: pregunta, sección, máquina y seguidor.
+- **El tamaño del modelo.** Falta sumar el codificador de imagen, 1,33 GB en F16.
+- **Los 439 ejemplos.** Sirvieron para diseñar y para el resultado final.
+- **La caja compartida.** La escribe SAM2, al ritmo de SAM2, y no el VLM. El control la lee a 20 Hz.
+- **La latencia.** Falta la mediana de 4,3 s con su condición, y la remisión a su tabla.
+- **SAM2 en las dos máquinas.** «Cajas casi iguales» sale de un solo vuelo: IoU mediano de 0,96 en 52 pasos.
+- **El controlador.** Faltan la ganancia y el máximo: 0,02 y 3 m/s, y 0,05 y 4 m/s en P6.2.
+- **Las pruebas.** McNemar es bilateral, y la binomial es unilateral (`binomial_gate_test`, `greater`). Faltan las citas de McNemar, Wilson, Wilcoxon y Holm, ya en `refs.bib`, y la cuenta: 77 afirmaciones, 45 con *p*.
+- **Las dos familias de Holm.** 12 significativas por Parte y 11 en la tesis entera; cambia `P2-RQ4.1-deploy-fidelity`.
+- **El umbral de 0,25.** Es una decisión de diseño: no se midió qué IoU inicial necesita SAM2.
+- **Las definiciones.** Faltan «adquisición», LoRA, SAM2, F1, la dispersión de centros y las ventanas de cobertura (10 s en UAV123, 12 s en los vuelos). *Carry* y «mantener» necesitan un solo nombre.
+- **El recorte.** «Las métricas que no se usan» cabe en una frase.
+- **El ejemplo del preregistro.** Falta aclarar el orden: cuaderno del 23 de julio, vuelos de 02:37 a 04:02 y primer commit a las 04:25 del 24.
+- **La figura 4.1.** El texto de «Controlador», «MAVLink» y «mantiene la caja» toca su caja: hay que ensancharlas.
+- **Los datos del capítulo 4.** Su revisión no ha terminado.
