@@ -536,9 +536,9 @@ La prueba usa las secuencias de UAV123 y reproduce el vídeo a 30 imágenes por 
 
 - **En caliente.** El VLM recibe la primera imagen del vídeo y la frase del objetivo, que el experimento conoce de antemano, 8 s antes de la orden. SAM2 conserva esa caja, y el sistema la entrega en cuanto llega la orden.
 - **En frío.** El VLM recibe la misma frase con la imagen del instante de la orden, y la caja se entrega cuando termina, unos 4,5 s después.
-- **Caja verdadera.** SAM2 parte de la caja verdadera de la primera imagen, y el VLM no interviene. En las otras dos condiciones, el sistema vuelve a preguntar al VLM si SAM2 pierde el objeto. Indica lo que se alcanzaría con una localización perfecta.
+- **Caja verdadera.** SAM2 parte de la caja verdadera de la primera imagen, y el VLM no interviene. Indica lo que se alcanzaría con una localización perfecta.
 
-Una secuencia se supera con las mismas dos condiciones de la Parte anterior: IoU ≥ 0,25 en la imagen de la entrega y una cobertura de 0,5 como mínimo. Se empezó con 6 secuencias de coches y se amplió a 25, de cinco categorías, elegidas y fijadas antes de ejecutar la segunda prueba. Las 6 primeras están también entre las 25, así que las dos pruebas no son confirmaciones independientes. La [[tab-5-20]] da los resultados, y la [[fig-5-8]], la cobertura de cada secuencia; donde solo se ve un marcador, los dos coinciden.
+En caliente y en frío, el sistema vuelve a preguntar al VLM si SAM2 pierde el objeto. Una secuencia se supera con las mismas dos condiciones de la Parte anterior: IoU ≥ 0,25 en la imagen de la entrega y una cobertura de 0,5 como mínimo. Se empezó con 6 secuencias de coches y se amplió a 25, de cinco categorías, elegidas y fijadas antes de ejecutar la segunda prueba. Las 6 primeras están también entre las 25, así que las dos pruebas no son confirmaciones independientes. La [[tab-5-20]] da los resultados, y la [[fig-5-8]], la cobertura de cada secuencia; donde solo se ve un marcador, los dos coinciden.
 
 <!-- caption: Secuencias de UAV123 superadas según el momento en el que se localiza el objetivo. VLM en la Jetson (Q8_0, 15 W, relojes fijados); SAM2 a 1.024 píxeles en la RTX 3090, limitado a 6,15 imágenes por segundo. -->
 
@@ -607,41 +607,41 @@ El banco ampliado tiene 26 escenas de 13 vídeos. Pedir el objetivo funciona en 
 
 En el fallo de la figura, el coche negro no estaba aún en la imagen cuando el sistema lo buscó. El VLM no puede responder que no lo ve, y devolvió la caja del coche rojo. SAM2 la conservó, y el sistema entregó después el objeto equivocado con la etiqueta correcta.
 
-El último intento, el rescate, añade dos cambios. El primero rechaza la caja de un candidato nuevo si coincide con la de otro ya guardado, y lo vuelve a buscar. El segundo actúa cuando la orden llega con una búsqueda en curso: el sistema espera a que termine y entrega su caja, y antes la descartaba. El primero recupera una escena y el segundo, dos, entre ellas la del fallo de la figura, que es anterior al rescate. No pierde ninguna de las 26, y llega justo a las 20 que pedía el criterio. La mejora no es significativa: agrupadas por vídeo, quedan 2 frente a 0 (*p* = 0,50). El segundo cambio tiene además un riesgo. Actuó en cuatro escenas, una de ellas de control y fuera de las 26, y entregó la caja entre 0,37 y 0,60 s después de la orden. Dos de las cuatro cajas estaban en el objeto equivocado, y la escena de control pasó así de acierto a fallo. Ese error no se nota: la caja es ajustada y el sistema no avisa.
+El último intento, el rescate, añade dos cambios. El primero rechaza la caja de un candidato nuevo si coincide con la de otro ya guardado, y lo vuelve a buscar. El segundo actúa cuando la orden llega con una búsqueda en curso: el sistema espera a que termine y entrega su caja, y antes la descartaba. Los dos juntos recuperan dos escenas, entre ellas la del fallo de la figura, que es anterior al rescate. Una tercera pasa a acierto sin que actúe ninguno, por una respuesta más rápida del VLM. No se pierde ninguna de las 26, y el recuento llega justo a las 20 que pedía el criterio. La mejora no es significativa: agrupadas por vídeo, quedan 2 frente a 0 (*p* = 0,50). El segundo cambio tiene además un riesgo. Actuó en cuatro escenas. Una de ellas es de control: su objetivo mide 16×40 píxeles, muy poco para el VLM, y no cuenta entre las 26. El sistema esperó en las cuatro y entregó la caja entre 0,37 y 0,60 s después de la orden. Dos de las cuatro cajas estaban en el objeto equivocado, y la escena de control pasó así de acierto a fallo. Ese error no se nota: la caja es ajustada y el sistema no avisa.
 
-En el simulador se compararon las dos formas de resolver la orden con las mismas escenas. Las dos aciertan en 24 de 24 ejecuciones sin ocultaciones, y con ellas acierta la entrega directa en 24 de 24 y volver a preguntar en 23. Con 28 escenas nuevas, la entrega directa acierta en 56 de 56 y volver a preguntar, en 55 de 56. Dos coches de color distinto sobre un fondo limpio son un caso demasiado fácil: el banco no separa los dos métodos, y no demuestra que sean equivalentes.
+En el simulador se compararon las dos formas de resolver la orden con las mismas escenas. Sin ocultaciones, las dos aciertan en 24 de 24 ejecuciones. Con ocultaciones, la entrega directa acierta en 24 de 24, y volver a preguntar, en 23. Con 28 escenas nuevas, la entrega directa acierta en 56 de 56 y volver a preguntar, en 55 de 56. Dos coches de color distinto sobre un fondo limpio son un caso demasiado fácil: el banco no separa los dos métodos, y no demuestra que sean equivalentes.
 
 La selección se queda en propuesta por tres razones:
 
 - **La entrega directa no entiende la orden.** Compara la frase de la orden con las guardadas letra por letra. El sistema conoce las dos frases de antemano, y acierta la elección por construcción. Lo que se mide es si la caja sigue sobre el objeto.
-- **Pedir un objeto cualquiera no llega al criterio.** Con el rescate llega justo a las 20 escenas pedidas, un 77 %, y en las mismas escenas en las que se diseñó: no hay una prueba con escenas nuevas.
+- **Pedir el segundo objeto solo llega al criterio con el rescate.** Llega justo a las 20 escenas pedidas, un 77 %, y en las mismas en las que se diseñó: no hay una prueba con escenas nuevas.
 - **Hay pocas escenas.** De diez vídeos nuevos de UAV123 que se revisaron, ocho tenían un único objeto que seguir.
 
 #### Mantener el objetivo
 
-Si el sistema conserva la caja antes de la orden, importa saber cuánto dura. La primera medida parte de la caja verdadera en las 25 secuencias y deja a SAM2 solo. La caja está sobre el objetivo en 25 de 25 a los 8 s, en 24 a los 16 s y en 24 a los 24 s (intervalo de Wilson al 95 % en los dos últimos: del 80 % al 99 %). La comprobación se hace en esos tres instantes. Entre ellos, otras cuatro secuencias pierden el objetivo y lo recuperan. El criterio previo pedía 18 de 25. El resultado lo supera (binomial exacta a los 16 s frente a una proporción de 0,72, *p* = 0,0029), pero la significación se pierde al corregir por las pruebas de su Parte (Holm, *p* = 0,055), y se da como descriptivo.
+Si el sistema conserva la caja antes de la orden, importa saber cuánto dura. La primera medida parte de la caja verdadera en las 25 secuencias y deja a SAM2 solo. La caja está sobre el objetivo en 25 de 25 a los 8 s, en 24 a los 16 s y en 24 a los 24 s (intervalo de Wilson al 95 % en los dos últimos: del 80 % al 99 %). La comprobación se hace en esos tres instantes. En otros momentos, otras cuatro secuencias pierden el objetivo y lo recuperan. El criterio previo pedía 18 de 25. El resultado lo supera (binomial exacta a los 16 s frente a una proporción de 0,72, *p* = 0,0029), pero la significación se pierde al corregir por las pruebas de su Parte (Holm, *p* = 0,055), y se da como descriptivo.
 
 La segunda medida comprueba si ayudarlo sirve. Se probaron tres formas, cada una con su conjunto:
 
-- **Reanclaje con la imagen completa.** El VLM vuelve a localizar el objeto cada 5,5 s, en las mismas 25 secuencias.
-- **Reanclaje sobre un recorte.** El VLM recibe un recorte alrededor de la última caja. Se usan 34 secuencias de UAV123 elegidas por ser difíciles para SAM2, y se limita su velocidad a la de la placa a 1.024 píxeles.
-- **Un SAM2 algo mayor.** La versión *small* sustituye a la *tiny* en las 26 escenas con dos objetos, con las dos órdenes: 52 ejecuciones.
+- **Reanclaje cada 5,5 s.** El VLM vuelve a localizar el objeto en un recorte alrededor de la última caja, en las mismas 25 secuencias.
+- **Reanclaje en secuencias difíciles.** Es la misma ayuda, cada 3 s, en 34 secuencias de UAV123 elegidas por ser difíciles para SAM2 y con la velocidad de la placa a 1.024 píxeles.
+- **Un SAM2 algo mayor.** La versión *small* sustituye a la *tiny* en el sistema completo de la entrega directa, que ya incluye el reanclaje. Son las 26 escenas con las dos órdenes: 52 ejecuciones.
 
-La [[tab-5-23]] muestra que ninguna mejoró el *carry* sin ayuda. Sus discordantes son las escenas que solo acierta la ayuda y las que solo acierta SAM2 solo, en ese orden.
+La [[tab-5-23]] muestra que ninguna mejoró el resultado. Sus discordantes son los casos que solo acierta la ayuda y los que solo acierta el sistema sin ella, en ese orden.
 
-<!-- caption: Escenas en las que la caja sigue sobre el objeto, con SAM2 solo y con cada ayuda. VLM en la Jetson (Q8_0, 15 W, relojes fijados) y SAM2 en la RTX 3090, limitado a las imágenes por segundo que se indican. -->
+<!-- caption: Casos superados sin cada ayuda y con ella. En las dos primeras filas, la caja sigue sobre el objeto; en la tercera, la entrega cumple el criterio. VLM en la Jetson (Q8_0, 15 W, relojes fijados) y SAM2 en la RTX 3090, limitado a las imágenes por segundo que se indican. -->
 
-| Ayuda | Imágenes por segundo | SAM2 solo | Con la ayuda | Discordantes | *p* |
+| Ayuda | Imágenes por segundo | Sin la ayuda | Con la ayuda | Discordantes | *p* |
 |---|---|---|---|---|---|
-| Reanclaje con la imagen completa | 6,15 | 24/25 | 22/25 | 1 y 3 | 0,63 |
-| Reanclaje sobre un recorte | 2,69 | 28/34 | 26/34 | 1 y 3 | 0,63 |
-| Un SAM2 mayor | 6,15 | 42/52 | 41/52 | 0 y 1 | 1,00 |
+| Reanclaje cada 5,5 s | 6,15 | 24/25 | 22/25 | 1 y 3 | 0,63 |
+| Reanclaje en secuencias difíciles | 2,69 | 28/34 | 26/34 | 1 y 3 | 0,63 |
+| Un SAM2 algo mayor | 6,15 | 42/52 | 41/52 | 0 y 1 | 1,00 |
 
-El reanclaje puede empeorar el resultado. El VLM responde con otro objeto de la misma clase, o recorta alrededor de una caja que ya se ha movido, y el sistema acepta la respuesta. En la primera prueba aceptó los 100 reanclajes, porque no había un solapamiento mínimo que los rechazara. Las tres pruebas tienen pocas escenas discordantes: hacen falta al menos seis en la misma dirección para dar significación. No demuestran que las ayudas perjudiquen, y tampoco dan una razón para usarlas.
+El reanclaje puede empeorar el resultado. El VLM responde con otro objeto de la misma clase, o recibe un recorte alrededor de una caja que ya se ha desviado, y el sistema acepta la respuesta. En la primera prueba aceptó los 100 reanclajes, porque no había un solapamiento mínimo que los rechazara. Las tres pruebas tienen pocas escenas discordantes: hacen falta al menos seis en la misma dirección para dar significación. No demuestran que las ayudas perjudiquen, y tampoco dan una razón para usarlas.
 
 La última prueba compara mantener con elegir en el mismo vídeo, con una escena de cada uno y sin el rescate. Se buscaban 25 vídeos aptos, y solo se hallaron 14. Pedir el objetivo funciona en 13 de 14, y pedir el segundo objeto, en 8. Las 5 escenas discordantes van en la misma dirección (McNemar exacta, *p* = 0,0625; *p* corregida por Holm en su Parte = 1). Falta una para la significación, y no hay más vídeos adecuados. Un vídeo más la daba (*p* = 0,031), y se retiró porque la caja anotada estaba sobre el suelo vacío.
 
-Para saber si el fallo está en el VLM, se le enviaron las mismas 14 imágenes con las dos frases. Acertó el objetivo en 13 y el segundo objeto en 12 (*p* = 1,0). Con la imagen delante, el modelo localiza los dos casi por igual. Los datos apuntan a lo que ocurre antes y después: buscar un objeto que aún no está, y conservarlo hasta la orden.
+Para saber si el fallo está en el VLM, se le enviaron 14 imágenes con las dos frases, 13 de ellas de los mismos vídeos. La otra es la del vídeo retirado. Acertó el objetivo en 13 y el segundo objeto en 12 (*p* = 1,0), y sin ese vídeo, los dos en 12 de 13. Con la imagen delante, el modelo localiza los dos casi por igual. Los datos apuntan a lo que ocurre antes y después: buscar un objeto que aún no está, y conservarlo hasta la orden.
 
 #### Lo que esta Parte deja decidido
 
@@ -653,6 +653,115 @@ Para saber si el fallo está en el VLM, se le enviaron las mismas 14 imágenes c
 Estas pruebas usan vídeos grabados, en los que la cámara no responde al sistema. La Parte siguiente cierra el lazo: el dron se mueve según la caja que recibe.
 
 ### El vuelo en lazo cerrado
+
+En las Partes anteriores con vídeo grabado, la cámara no responde al sistema. En un vuelo sí lo hace: el dron se mueve según la caja que recibe, y ese movimiento cambia la imagen siguiente. Esta Parte repite la comparación entre la entrega en caliente y en frío con un dron simulado que vuela con las órdenes de su propio controlador. Después mide en la placa lo que cuesta mantener un objetivo.
+
+#### El banco de vuelo y el *renderer*
+
+El banco une tres programas. ArduPilot SITL [@ardupilot] simula la física del dron y su autopiloto. Un segundo programa, el *renderer*, dibuja lo que ve la cámara desde la posición que da el primero. El tercero es el sistema de la tesis: recibe la imagen, sigue el objetivo y envía órdenes de velocidad.
+
+La primera versión se probó en el ordenador de desarrollo, con Gazebo [@gazebo2024harmonic] como *renderer* y con cajas calculadas a partir de la geometría de la escena, sin VLM. En un vuelo de prueba, el controlador envió unas 20 órdenes por segundo y el lazo se cerró. La prueba descubrió además dos defectos anteriores:
+
+- **La cámara apuntaba al cielo.** Era la causa del fallo contado en la sección 5.1. Todas las imágenes tenían un solo color, y el experimento de la primera Parte que dependía de ellas quedó sin respuesta.
+- **ByteTrack [@zhang2022bytetrack] no recuperaba el objeto tras un hueco.** Le daba una identidad nueva en cada detección. Al corregirlo, el número de identidades bajó de 40 a 7 en el mismo vuelo.
+
+Gazebo dibuja un mundo casi vacío, y el sistema debe distinguir un coche entre otros. Se sustituyó por CARLA [@dosovitskiy2017carla], un simulador de conducción con una ciudad y tráfico. La [[fig-5-10]] muestra su aspecto. CARLA dibuja a 48,1 imágenes por segundo en la RTX 3090 con 40 vehículos, y copia la posición del dron de ArduPilot. No copia su inclinación: la cámara mira siempre hacia abajo, como si llevara un estabilizador perfecto.
+
+CARLA funciona sin esperar al resto del sistema. En el modo síncrono, el mundo se detiene mientras el modelo calcula, y el retraso que se quiere medir desaparece. El precio es que dos vuelos con la misma semilla no son idénticos.
+
+#### La entrega en caliente y en frío
+
+La prueba principal usa 25 escenas de CARLA. El dron empieza siempre sobre el mismo cruce, a 45 m de altura, y cada escena cambia el tráfico y el vehículo que se sigue. La orden llega a los 8 s. Se comparan dos condiciones:
+
+- **En caliente.** SAM2 conserva la caja del objetivo desde el principio, y el sistema la entrega en el instante de la orden. El dron sigue al objetivo desde el inicio.
+- **En frío.** El dron espera inmóvil desde el inicio. Con la orden se toma la caja del objetivo en esa imagen, y se entrega 4,85 s después, el tiempo de una localización en la placa.
+
+En las dos condiciones, la caja inicial es la verdadera, y no la del VLM. Se había previsto usar el modelo, y una comprobación previa lo impidió. Desde arriba y a esa altura, el VLM solo encontró el objetivo con una frase preparada, «the car in the center» (IoU de 0,33), y falló en los 8 objetivos que no estaban en el centro. El cambio se hizo antes de los 50 vuelos. La prueba mide por eso el momento de la entrega, y no la localización.
+
+Los vuelos se ejecutaron en la RTX 3090, sin la placa. SAM2 trabajó a 1.024 píxeles y con el ritmo de la Jetson, 2,69 imágenes por segundo, y los 4,85 s son una espera programada. Un vuelo se supera con tres condiciones: la caja está sobre el objetivo en la entrega (IoU ≥ 0,25), la cobertura en los 12 s posteriores a la orden es de 0,5 como mínimo, y la caja no pasa a otro vehículo. La [[tab-5-24]] da el resultado, y la [[fig-5-10]], un ejemplo.
+
+<!-- caption: Vuelos superados en 25 escenas de CARLA con ArduPilot SITL. Caja inicial verdadera; SAM2 a 1.024 píxeles en la RTX 3090, limitado a 2,69 imágenes por segundo. -->
+
+| Condición | Superados | Intervalo de Wilson al 95 % | Caja sobre el objetivo en la entrega |
+|---|---|---|---|
+| En caliente | 23/25 | del 75 % al 98 % | 23/25 |
+| En frío | 2/25 | del 2 % al 25 % | 3/25 |
+
+<!-- caption: Vista del dron en la misma escena con la entrega en caliente y en frío. En amarillo, la caja verdadera del objetivo, dibujada con un margen; en rojo, la caja del sistema. En frío, a los 2 s, el sistema no tiene aún una caja. -->
+
+![](../figuras/vuelo_caliente_y_frio.png)
+
+En 21 escenas acierta solo la condición en caliente, y en ninguna acierta solo la fría (McNemar exacta, *p* = 9,5·10⁻⁷; *p* corregida por Holm en su Parte = 2,9·10⁻⁶; corregida en toda la tesis, 3,9·10⁻⁵). Las escenas son independientes, y la *n* efectiva es 25. Tres escenas se volaron dos veces en cada condición, y el resultado no cambió.
+
+La condición en frío falla porque el mundo no espera. Mientras se calcula la caja, el dron sigue inmóvil y el objetivo avanza. En 22 de las 25 escenas, el objetivo ya no está en la imagen cuando llega la caja: sale 1,3 s después de la orden (mediana). La caja señala un lugar vacío, y SAM2 empieza a seguir lo que haya en él. Es lo que muestra la última imagen de la figura: el sistema sigue un trozo de calzada. En las otras 3 escenas el objetivo está parado. Dos son los aciertos en frío, y en la tercera la caja acaba más cerca de otro vehículo.
+
+La diferencia mide por eso dos efectos juntos: tener la caja a tiempo y haber seguido al objetivo antes de la orden. Un dron que espera inmóvil a 45 m pierde de vista a un coche en marcha en poco tiempo, y en dos escenas el objetivo ya había salido al llegar la orden. Sin esas dos, la dirección es la misma. Los registros de la campaña indican que el objetivo seguía en la imagen en las 25 entregas; el dato es erróneo, porque el programa no comprobaba los bordes de la imagen, y aquí se ha calculado de nuevo con las posiciones guardadas.
+
+De los dos fallos en caliente, uno es una deriva de SAM2, que pierde el vehículo al final del vuelo. En el otro, el sistema no llegó a seguir al objetivo, y la caja verdadera de esa escena abarca parte de la calzada. Se contó como fallo.
+
+El resultado tiene el mismo límite que en la Parte anterior. Con un solo objetivo conocido de antemano, la condición en caliente no anticipa nada: lo mantiene. La conclusión es sobre los tiempos. En esta placa, una caja que existe antes de la orden permite seguir al objetivo, y una caja calculada después llega tarde.
+
+Se hicieron tres comprobaciones más. La primera pregunta si el movimiento del propio dron estropea el *carry*. Se volaron las mismas escenas de dos formas: el dron sigue la caja de SAM2, o sigue la verdadera mientras SAM2 trabaja aparte. La diferencia mediana de error fue de −0,42 píxeles (intervalo al 95 %: de −4,56 a 4,08; Wilcoxon, *p* = 0,60). No se aprecia un efecto, y el intervalo limita su tamaño. No es una prueba de equivalencia.
+
+La segunda llevó SAM2 a la Jetson durante un vuelo de 28 s, con las imágenes enviadas por la red. La placa procesó unas 2,4 imágenes por segundo, a 1.024 píxeles. Sus cajas coincidieron con las que calculó la RTX 3090 sobre las mismas imágenes (IoU mediano de 0,96 en 52 pasos). El seguimiento, en cambio, tuvo una cobertura de 0,495 en ese vuelo. Es un caso único: demuestra que la conexión funciona, y no lo bien que sigue.
+
+La tercera midió en la Jetson el tiempo que pasa entre tener una caja y tener a SAM2 siguiéndola sobre la imagen actual. El programa arrancaba SAM2 en cada orden, y tardaba 6,31 s en 25 escenas grabadas de CARLA, con una caja 4,85 s vieja. El 80 % del tiempo medido con una caja recién dada era cargar el programa y el modelo. Con SAM2 ya cargado, tarda 0,52 s (medianas; diferencia mediana de 5,79 s; Wilcoxon, *p* = 1,2·10⁻⁵; *p* corregida por Holm en su Parte = 2,5·10⁻⁵). Mantenerlo cargado sin trabajo no frenó al VLM: 3.791 ms con él y sin él. La prueba usó imágenes de 512 píxeles.
+
+Esa mejora no arregla la entrega en frío. Con la caja 4,85 s vieja, el IoU mediano es 0 con los dos programas. Lo que falta por ganar es el tiempo del VLM.
+
+#### El coste de mantener y la resolución
+
+Mantener un objetivo obliga a SAM2 a trabajar mientras el operador no pide nada. Este bloque mide ese precio en la Jetson (15 W, relojes fijados). Son medidas de la placa, fuera del registro de hipótesis de la tesis, y sus *p* no llevan la corrección global.
+
+La [[tab-5-25]] da el consumo de la placa entera durante 300 s. Cada valor es la mediana de tres repeticiones.
+
+<!-- caption: Consumo de la Jetson (15 W, relojes fijados) durante 300 s según la carga. SAM2 en PyTorch, con el servidor del VLM parado. -->
+
+| Carga | Potencia (W) | Imágenes por segundo | Energía por imagen (J) |
+|---|---|---|---|
+| Placa en reposo | 5,20 | — | — |
+| VLM cargado, sin trabajo | 5,19 | — | — |
+| SAM2 a 640 píxeles | 10,84 | 6,27 | 1,73 |
+| SAM2 a 512 píxeles | 10,69 | 10,04 | 1,06 |
+| VLM sin pausa | 11,50 | — | — |
+
+Tener el VLM en memoria no cuesta energía, y mantener el objetivo cuesta 5,65 W más que el reposo. Un dron pequeño gasta entre 150 y 400 W al volar parado, según la bibliografía, así que ese coste sería de un 1,4 a un 3,8 % (estimación, porque el proyecto no tiene un dron). Una localización en frío gasta lo mismo que mantener el objetivo unos 10 s. Con esperas más largas, mantener consume más energía a cambio de una caja actual. El ritmo no bajó en los 300 s, y la temperatura se estabilizó en unos 65 °C. Un vuelo más largo no se midió.
+
+El segundo ajuste es el tamaño de la imagen. Los vuelos anteriores usaron 1.024 píxeles. La [[fig-5-11]] y la [[tab-5-26]] comparan siete tamaños en 38 secuencias de UAV123, a partir de la caja verdadera.
+
+<!-- caption: Ritmo de SAM2 y pasos en los que la caja sigue sobre el objetivo (IoU ≥ 0,25) según el tamaño de la imagen, en 38 secuencias de UAV123. Jetson, 15 W, relojes fijados, PyTorch. -->
+
+![](../figuras/resolucion_y_ritmo.png)
+
+<!-- caption: SAM2 según el tamaño de la imagen en 38 secuencias de UAV123. Jetson, 15 W, relojes fijados, PyTorch. Mantenidas son las secuencias con un IoU mediano de 0,25 o más. -->
+
+| Tamaño (píxeles) | Imágenes por segundo | IoU mediano | Pasos con el objetivo | Mantenidas |
+|---|---|---|---|---|
+| 256 | 10,20 | 0,675 | 72,1 % | 28/38 |
+| 384 | 9,64 | 0,760 | 76,8 % | 29/38 |
+| 512 | 8,71 | 0,780 | 83,7 % | 32/38 |
+| 640 | 5,76 | 0,811 | 85,9 % | 32/38 |
+| 768 | 4,08 | 0,803 | 88,2 % | 33/38 |
+| 896 | 2,99 | 0,805 | 89,7 % | 35/38 |
+| 1.024 | 2,34 | 0,816 | 92,1 % | 36/38 |
+
+El IoU mediano casi no cambia a partir de 640 píxeles, y el ritmo a 1.024 es 2,5 veces menor. Se eligió 640. La pérdida se concentra en los objetivos pequeños: cuatro de las seis secuencias que fallan a 640 se mantienen a 1.024. Las velocidades de esta tabla y las de la [[tab-5-15]] proceden de programas de medida distintos.
+
+Con 640 como base se probaron cuatro cambios más:
+
+- **El codificador en TensorRT.** El ritmo sube de 5,76 a 6,88 imágenes por segundo, un 19,5 %, con el mismo número de secuencias mantenidas, 32 de 38. Se adoptó. Su comprobación previa de igualdad de las máscaras no se cumplió (0,84 frente al 0,99 pedido tras 24 pasos), y la prueba siguió con esa excepción anotada.
+- **Menos imágenes en memoria.** SAM2 guardaba 100 imágenes y solo usa las últimas. Con 16, la salida es idéntica y se liberan unos 670 MB.
+- **Un recorte de 512 píxeles alrededor de la última caja.** Iguala a la imagen de 1.024 (35 secuencias frente a 36) a 2,7 veces su ritmo. Frente a la imagen completa a 640, la mejora no es significativa en las 26 secuencias reservadas para la prueba (*p* = 0,09). Queda como opción para objetivos pequeños.
+- **Un SAM2 algo mayor.** Mantiene 34 de 38 secuencias, dos más (*p* = 0,50), y es más lento. No se adoptó.
+
+La última prueba cambia la forma de pedir el objetivo: el operador lo señala con un punto en la imagen, en lugar de describirlo. El VLM localiza el objeto en un recorte alrededor de ese punto. En las 26 escenas de la Parte anterior, señalar acierta el objetivo en 24 y el segundo objeto en 26, y la frase, en 22 y 24. Las diferencias no son significativas (*p* = 0,63 y *p* = 0,50), y con tan pocas discordantes no podían serlo.
+
+#### Lo que esta Parte deja decidido
+
+- **Mantener y entregar funciona en lazo cerrado.** Con el dron volando en simulación, 23 de 25 vuelos en caliente frente a 2 de 25 en frío, con la caja inicial dada.
+- **Durante la espera se pierden a la vez la caja y la vista.** En 22 de 25 vuelos en frío, el objetivo ya había salido de la imagen al llegar la caja.
+- **La localización del VLM dentro de este lazo queda sin demostrar.** Desde arriba y a 45 m, el modelo no distinguió el objetivo entre otros vehículos.
+- **Mantener cuesta 5,65 W y no se degrada en 300 s.** La configuración final es SAM2 *tiny* a 640 píxeles, con el codificador en TensorRT y 16 imágenes de memoria. Los vuelos se hicieron antes, a 1.024.
 
 ### La discusión de conjunto
 

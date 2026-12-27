@@ -43,6 +43,10 @@ Cada una lleva su razón y la alternativa.
 - 5.5: el 5 de 5 de `P5.14` no se da como un resultado, porque con 5 escenas nada llega a la significación.
 - 5.5: el desglose de 21 secuencias grabadas y 4 de simulador es posterior, y el texto lo dice.
 - 5.5: el fallo de la figura de la entrega es del banco sin rescate, y el texto lo dice.
+- 5.6: el texto contradice al README de `2026-07-23-p62-delivery`, a `claims.json` y a `docs/decisions/part6-flight.md`. Dicen que en frío el objetivo no sale de la imagen (`cold_target_exits_frame=0`). El programa solo comprobaba que la caja verdadera existiera, y no que cayera dentro del cuadro. Con las cajas de `rows.json`, el objetivo está fuera en 22 de las 25 entregas. El veredicto (23 frente a 2) no cambia, y su explicación sí.
+- 5.6: «0 pérdidas de pista» y `slave_err=0` no se citan, porque sus comprobaciones no podían fallar.
+- 5.6: las medidas de consumo, resolución y memoria entran como medidas de ingeniería, porque están fuera de `claims.json`.
+- 5.6: la búsqueda de candidatos con el recorte (`EXP-4`, `EXP-5` y `EXP-7`) queda fuera, porque no da un resultado: una no pasó su criterio, otra se detuvo y la última no se ejecutó.
 
 ## Decisiones por tomar
 
@@ -78,6 +82,14 @@ Cada una lleva su razón y la alternativa.
 - 5.5: las dos condiciones no puntúan las mismas imágenes, porque los 10 s de la fría empiezan en su propia entrega.
 - 5.5: el rescate se evalúa con las escenas en las que se diseñó, y las 26 escenas salen de 13 vídeos. Agrupado por vídeo, pasa de 8 a 10 de 13.
 - 5.5: la entrega directa compara frases letra por letra, y no hay una prueba con otra redacción de la orden.
+- 5.5: la tercera escena que recupera el rescate cambió por el tiempo de respuesta, y no por el rescate, como dice `2026-07-20-carry-capacity`. Sin ella serían 19 de 26, por debajo del criterio. El README de `2026-07-20-late-entry-rescue` se la atribuye al rescate.
+- 5.5: la nota de `R-38` en `claims.json` dice que comparte el banco con `R-36`. Coinciden 13 de las 14 escenas, y la otra es la retirada.
+- 5.6: `claims.json` y los docs de la Parte VI siguen con el dato erróneo del objetivo en la imagen. Corregirlos queda fuera del encargo.
+- 5.6: la condición en frío deja al dron inmóvil los 8 s previos. En dos escenas el objetivo ya no se ve al llegar la orden, y en frío solo se supera con el objetivo parado. Falta una condición intermedia: seguir al objetivo antes de la orden y entregar tarde.
+- 5.6: las 25 escenas son del mismo cruce de una sola ciudad simulada, a una sola altura.
+- 5.6: los vuelos usaron 1.024 píxeles, y la configuración final usa 640 con TensorRT. Nadie voló con la configuración final.
+- 5.6: el consumo se midió con PyTorch, y no con TensorRT, que es la configuración final.
+- 5.6: el único vuelo con SAM2 en la Jetson tuvo una cobertura de 0,495, por debajo del mínimo de 0,5.
 - 5.5: pregunta de defensa sin respuesta: de dónde sale la frase del objetivo antes de que el operador la diga.
 - 5.1: la calidad de los cinco VLM es una inspección de tres imágenes.
 - 5.1: el ancho de banda real de la memoria está sin medir, y la hipótesis de los bytes leídos en Gemma 4 también.
