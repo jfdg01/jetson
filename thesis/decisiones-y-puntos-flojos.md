@@ -141,3 +141,11 @@ La primera vuelta del tribunal en el capítulo 2 pide:
 - La «caja mantenida» del último «Lo que falta» no está presentada, y falta decir qué simulador se usa.
 
 El capítulo 3 está escrito, sin sus dos revisiones.
+
+La primera vuelta de los datos en el capítulo 2 pide:
+
+- **UAV-VLA Track** compara también sistemas modulares (un detector o un *tracker* con un controlador), y en SR@500 superan a las redes únicas: 33,7 % y 23,7 % frente a 8,0 % como máximo. El contraste que hace el texto con esta tesis es falso. Fuente: arXiv 2604.02241, sección 5.
+- Solo algunos VLM pequeños se acercan al mayor en RefDrone: InternVL3.5-8B da 8,17, Ovis2.5-9B, 4,24, y MiMo-VL-7B, 19,75. Fuente: arXiv 2502.00392, tabla 2.
+- El método propio de PTQ4RIS pierde de 4,2 a 5,7 puntos a 4 bits. Es la cifra comparable que pide el tribunal. Fuente: arXiv 2409.17020, tabla I.
+- «La mayor parte de los conjuntos aéreos con frases» pasa a «varios conjuntos», porque ninguna fuente da la proporción.
+- `refs.bib`: Florence-2 (CVPR 2024), DAM4SAM (CVPR 2025), Follow Anything (RA-L, vol. 9, 2024) y RSVG (TGRS, vol. 61, 2023) citan el preprint. VisDrone es TPAMI 44(11), 7380-7399, de 2022. El título de `ardupilot` no corresponde a su URL. Falta comprobar si SAM2, Grounding DINO y SmolVLM tienen publicación.
