@@ -10,7 +10,7 @@ from matplotlib.patches import Rectangle
 EXPERIMENTOS = Path(__file__).resolve().parents[2] / "experiments"
 UAV123 = EXPERIMENTOS / "2026-07-03-real-video-replay/data/UAV123"
 RUNS = EXPERIMENTOS / "2026-07-23-e18-n25-replication/runs"
-CLIPS = {"car9": "«the white car»", "bike1": "«the cyclist»"}
+CLIPS = {"car9": "«the car»", "bike1": "«the cyclist»"}
 
 for fuente in Path.home().glob(".local/share/fonts/Source_Serif_4/**/*.ttf"):
     matplotlib.font_manager.fontManager.addfont(str(fuente))

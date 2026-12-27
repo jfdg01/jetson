@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 
 ORIGEN = Path(__file__).resolve().parents[2] / "experiments/2026-07-21-detector-baseline/proof/qualitative-grid.png"
-PANELES = ((22, 210, 658, 702), (1447, 751, 2008, 1242))
+PANELES = ((22, 210, 658, 702), (1447, 751, 2030, 1242))
 ALTO = 700
 HUECO = 24
 
