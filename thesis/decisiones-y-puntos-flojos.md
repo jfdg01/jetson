@@ -119,41 +119,24 @@ Cada una lleva su razón y la alternativa.
 
 ## Correcciones pendientes de los capítulos 2 y 4
 
-El capítulo 2 no ha pasado ninguna revisión. El capítulo 4 no superó la primera del tribunal, y le falta aplicar esto, tras contrastarlo:
+El capítulo 4 lleva aplicadas las correcciones de su primera vuelta. La segunda vuelta del tribunal pide:
 
-- **El ritmo de SAM2.** 6,15 imágenes por segundo es el de la placa a 768 píxeles con TensorRT. Los vídeos de las Partes IV y V usaron 1.024 sin TensorRT, donde la placa da 2,69: el resultado es optimista. Faltan los tamaños de entrada por Parte, y decir que la configuración final no se probó en vuelo.
-- **Los criterios previos.** La frase «Los criterios de éxito estaban escritos desde antes» vale para la mayoría, y no para las 12 afirmaciones sin criterio.
-- **Los simuladores.** Falta el programa propio de la Parte IV y Gazebo (8.14.0) en la V. La cámara al cielo fue un fallo del banco con Gazebo, y no del actual con CARLA.
-- **El objetivo se conoce antes de la orden.** La sección 4.1 debe decir que se mide el valor de tener la caja, y no el de adivinar la petición.
-- **Las seis Partes.** Falta una tabla al inicio: pregunta, sección, máquina y seguidor.
-- **El tamaño del modelo.** Falta sumar el codificador de imagen, 1,33 GB en F16.
-- **Los 439 ejemplos.** Sirvieron para diseñar y para el resultado final.
-- **La caja compartida.** La escribe SAM2, al ritmo de SAM2, y no el VLM. El control la lee a 20 Hz.
-- **La latencia.** Falta la mediana de 4,3 s con su condición, y la remisión a su tabla.
-- **SAM2 en las dos máquinas.** «Cajas casi iguales» sale de un solo vuelo: IoU mediano de 0,96 en 52 pasos.
-- **El controlador.** Faltan la ganancia y el máximo: 0,02 y 3 m/s, y 0,05 y 4 m/s en P6.2.
-- **Las pruebas.** McNemar es bilateral, y la binomial es unilateral (`binomial_gate_test`, `greater`). Faltan las citas de McNemar, Wilson, Wilcoxon y Holm, ya en `refs.bib`, y la cuenta: 77 afirmaciones, 45 con *p*.
-- **Las dos familias de Holm.** 12 significativas por Parte y 11 en la tesis entera; cambia `P2-RQ4.1-deploy-fidelity`.
-- **El umbral de 0,25.** Es una decisión de diseño: no se midió qué IoU inicial necesita SAM2.
-- **Las definiciones.** Faltan «adquisición», LoRA, SAM2, F1, la dispersión de centros y las ventanas de cobertura (10 s en UAV123, 12 s en los vuelos). *Carry* y «mantener» necesitan un solo nombre.
-- **El recorte.** «Las métricas que no se usan» cabe en una frase.
-- **El ejemplo del preregistro.** Falta aclarar el orden: cuaderno del 23 de julio, vuelos de 02:37 a 04:02 y primer commit a las 04:25 del 24.
-- **La figura 4.1.** El texto de «Controlador», «MAVLink» y «mantiene la caja» toca su caja: hay que ensancharlas.
+- Una tabla con la configuración final: la resolución del VLM, el recorte, cuándo se vuelve a preguntar, el tamaño y la memoria de SAM2, y qué partes no se probaron juntas.
+- La cobertura con su inicio: 10 s desde la entrega en vídeo, y 12 s desde la orden en vuelo. La cuarta Parte usa otro criterio en su simulación.
+- Los datos para repetir: las 25 secuencias y sus frases, las 38 de la prueba de resolución, y los parámetros de llama.cpp (`-ngl 99 -c 4096 -np 1 --cache-ram 0`, temperatura 0). Van en el anexo A.
+- El catálogo de las 77 afirmaciones, en el anexo B, y cómo la *n* efectiva reduce los pares de McNemar.
+- El título «El preregistro de los experimentos», que promete más de lo que el control de versiones prueba.
+- El ritmo de SAM2 llega a 12,13 imágenes por segundo, y el texto dice «entre 2 y 7». El 2,69 es la mejor medida a 1.024.
+- Términos usados antes de definirse: reanclaje, entrega, TensorRT, relojes fijados y PEFT.
 
-La revisión de los datos del capítulo 4 tampoco se superó. Además de lo anterior, encontró esto:
+La primera vuelta del tribunal en el capítulo 2 pide:
 
-- **El límite de 6,15.** El reanclaje en secuencias difíciles usa 2,69: falta la excepción.
-- **El ajuste fino.** La tabla 4.2 dice «Todas las Partes», y son las Partes I a IV. A la tabla le falta la Parte VI en las filas del VLM exportado y de SAM2 con vídeo.
-- **Los defectos del banco.** Son más de dos: también el indicador de objetivo en la imagen, la carretera corta y la velocidad máxima baja. El indicador es la cuarta métrica vacía.
-- **El vídeo contra el reloj.** SAM2 recorre sin reloj las imágenes anteriores a la orden (5.5).
-- **La exportación.** La comparación de la Parte I mezcla el muestreo aleatorio con el motor.
-- **El reloj del simulador.** La 5.6 estima su efecto, y no lo mide.
-- **El formato JSON.** Se usó en las dos primeras Partes y al inicio de la tercera.
-- **La correlación.** `claims.json` tiene 15 afirmaciones con `icc`, y el texto y `01-metodo-estadistico.md` dicen 14.
-- **El catálogo.** Las medidas de consumo, resolución y memoria quedan fuera de él.
-- **La tabla 4.4.** Falta Gazebo, y RefCOCO sirvió también para medir la exportación.
-- **Los formatos.** Los modelos Gemma de la Parte I usan además `q4_0`.
-- **ByteTrack.** Se usó en las Partes I y III: la II no tiene seguimiento.
-- **El modo de 25 W.** El requisito de *firmware* sale del README de `2026-06-13-llamacpp-upper-bound`, y no de la página de NVIDIA.
-- **El archivo compartido de la pregunta.** `florence_loc.py` y `ground_probe.py` llevan su propia versión.
-- **La unidad independiente.** En las simulaciones es la escena.
+- Los VLM en placas embebidas. Fuente comprobada: arXiv 2610.20136, que mide Qwen2-VL-2B en una Jetson Orin Nano Super.
+- El seguimiento por lenguaje posterior a 2017 (TNL2K, arXiv 2103.16746, y JointNLT, 2303.12027), los detectores de vocabulario abierto rápidos (YOLO-World, 2401.17270) y las variantes ligeras de SAM2 (EdgeTAM, 2501.07256, y EfficientTAM, 2411.18933).
+- La razón y la fecha de la elección de Qwen2-VL-2B.
+- La cuantización: el texto da el método propio a 8 bits y los ajenos a 4, y no se pueden comparar.
+- «Se acercan al mayor de la tabla» exagera: los VLM de 3 a 4 mil millones quedan de 5 a 19 puntos por debajo.
+- Citas de GGUF, de Qwen2.5-VL, de Qwen3-VL y de Rex-Omni. Siglas: IoU, GGUF y VLN.
+- La «caja mantenida» del último «Lo que falta» no está presentada, y falta decir qué simulador se usa.
+
+El capítulo 3 está escrito, sin sus dos revisiones.
