@@ -122,11 +122,12 @@ Cada una lleva su razón y la alternativa.
 El capítulo 4 lleva aplicadas las correcciones de su primera vuelta. La segunda vuelta del tribunal pide:
 
 - Una tabla con la configuración final: la resolución del VLM, el recorte, cuándo se vuelve a preguntar, el tamaño y la memoria de SAM2, y qué partes no se probaron juntas.
-- La cobertura con su inicio: 10 s desde la entrega en vídeo, y 12 s desde la orden en vuelo. La cuarta Parte usa otro criterio en su simulación.
+- La cobertura con su periodo. En la cuarta Parte va desde que se fija la caja hasta el final del vídeo; en la quinta, 10 s desde la entrega, y en los vuelos, 12 s desde la orden. Lo confirma la segunda vuelta de los datos.
 - Los datos para repetir: las 25 secuencias y sus frases, las 38 de la prueba de resolución, y los parámetros de llama.cpp (`-ngl 99 -c 4096 -np 1 --cache-ram 0`, temperatura 0). Van en el anexo A.
 - El catálogo de las 77 afirmaciones, en el anexo B, y cómo la *n* efectiva reduce los pares de McNemar.
 - El título «El preregistro de los experimentos», que promete más de lo que el control de versiones prueba.
-- El ritmo de SAM2 llega a 12,13 imágenes por segundo, y el texto dice «entre 2 y 7». El 2,69 es la mejor medida a 1.024.
+- El ritmo de SAM2: «entre 2 y 7» vale de 640 a 1.024 píxeles, y a 512 llega a 12,13. El 2,69 de los vuelos es la medida más alta a 1.024; las otras van de 2,34 a 2,4.
+- El archivo compartido de la pregunta tiene dos excepciones: `ground_probe.py` la copia en la placa, y `florence_loc.py` usa el formato de Florence-2.
 - Términos usados antes de definirse: reanclaje, entrega, TensorRT, relojes fijados y PEFT.
 
 La primera vuelta del tribunal en el capítulo 2 pide:
