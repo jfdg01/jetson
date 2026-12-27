@@ -9,7 +9,7 @@
 UV := $(HOME)/.local/bin/uv
 PY := .venv-ft/bin/python
 
-.PHONY: help test lock sync dev env-ft
+.PHONY: help test tesis lock sync dev env-ft
 
 help:  ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
@@ -17,6 +17,9 @@ help:  ## Show this help
 
 test:  ## Run the contract + manifest test suite
 	$(PY) -m pytest
+
+tesis:  ## Join the thesis chapters into thesis/capitulos/tesis.pdf
+	cd thesis/capitulos && awk 'FNR==1 && NR>1 {print ""} {print}' 0*.md > tesis.md && md-to-pdf tesis.md
 
 env-ft:  ## Create .venv-ft if missing (does not install)
 	test -d .venv-ft || python -m venv .venv-ft
