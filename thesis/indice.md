@@ -26,39 +26,39 @@ Cada sección lleva su fuente en el repo y uno de estos estados. Una fuente que 
 
 - Carátula de máster de la EPSJ. **vacía**
 - Primera página: los datos de la carátula, la firma del autor y el visto bueno del tutor. **vacía**
-- Resumen y *summary*, de 150 palabras como máximo cada uno. **vacía**
+- Resumen y *summary*, de 150 palabras como máximo cada uno. **borrador del agente**
 - Declaración de uso de herramientas de IA. Fuente: `declaracion-ia.md`. **preliminar**
 - Índice general, índice de figuras, índice de tablas e índice de bloques de código. Se generan.
 
 ## 1. Introducción
 
-- 1.1 La motivación: un dron que sigue un objetivo descrito en lenguaje natural, con todo el cómputo a bordo. Fuente: `README.md`, `SCOPE-2026-07-27-supervisor-steer.md`. **vacía**
-- 1.2 El problema: un VLM en una placa *edge* tarda segundos, y el objetivo se mueve mientras tanto. Fuente: `experiments/HANDOFF-acquire-arc.md` y las secciones 5.4 y 5.5. **vacía**
-- 1.3 Las contribuciones. Fuente: el capítulo 5 y `decisiones-y-puntos-flojos.md`. **vacía**
-- 1.4 La estructura del documento. Se escribe al final. **vacía**
+- 1.1 La motivación: un dron que sigue un objetivo descrito en lenguaje natural, con todo el cómputo a bordo. Fuente: `README.md`, `SCOPE-2026-07-27-supervisor-steer.md`. **borrador del agente**
+- 1.2 El problema: un VLM en una placa *edge* tarda segundos, y el objetivo se mueve mientras tanto. Fuente: `experiments/HANDOFF-acquire-arc.md` y las secciones 5.4 y 5.5. **borrador del agente**
+- 1.3 Las contribuciones. Fuente: el capítulo 5 y `decisiones-y-puntos-flojos.md`. **borrador del agente**
+- 1.4 La estructura del documento. Se escribe al final. **borrador del agente**
 
 ## 2. Antecedentes
 
-- 2.1 Los LLM y los VLM locales, y la cuantización. Fuente: `refs.bib`, `notas/deep-research/`. **vacía**
-- 2.2 El *grounding* visual de una expresión, y los conjuntos de datos aéreos: RefDrone y UAV123. Fuente: `refs.bib`, `notas/dataset-survey-refdrone.md`, `notas/deep-research/`. **vacía**
-- 2.3 El seguimiento de objetos: ByteTrack y SAM2. Fuente: `refs.bib`, `notas/deep-research/`, `2026-07-28-tracker-capacity-sweep` (solo su revisión de literatura). **vacía**
-- 2.4 La simulación de vuelo: ArduCopter SITL, MAVLink, Gazebo y CARLA. Fuente: `refs.bib`, `experiments/PART6-PROPOSAL-closed-loop-flight.md`. **vacía**
+- 2.1 Los LLM y los VLM locales, y la cuantización. Fuente: `refs.bib`, `notas/deep-research/`. **borrador del agente**
+- 2.2 El *grounding* visual de una expresión, y los conjuntos de datos aéreos: RefDrone y UAV123. Fuente: `refs.bib`, `notas/dataset-survey-refdrone.md`, `notas/deep-research/`. **borrador del agente**
+- 2.3 El seguimiento de objetos: ByteTrack y SAM2. Fuente: `refs.bib`, `notas/deep-research/`, `2026-07-28-tracker-capacity-sweep` (solo su revisión de literatura). **borrador del agente**
+- 2.4 La simulación de vuelo: ArduCopter SITL, MAVLink, Gazebo y CARLA. Fuente: `refs.bib`, `experiments/PART6-PROPOSAL-closed-loop-flight.md`. **borrador del agente**
 
 ## 3. Objetivos
 
-- 3.1 El objetivo general. Fuente: `README.md`, `SCOPE-2026-07-27-supervisor-steer.md`. **vacía**
-- 3.2 Los objetivos específicos, uno por pregunta de investigación. Fuente: `docs/questions/`. **vacía**
+- 3.1 El objetivo general. Fuente: `README.md`, `SCOPE-2026-07-27-supervisor-steer.md`. **borrador del agente**
+- 3.2 Los objetivos específicos, uno por pregunta de investigación. Fuente: `docs/questions/`. **borrador del agente**
 
 ## 4. Material y métodos
 
-- 4.1 La arquitectura y los casos de uso: el VLM que adquiere, el *tracker* que mantiene, el PID y MAVLink, y el operador que nombra un objetivo. Fuente: el diagrama de `README.md`, `runners/run_phase_c.py`, `runners/run_p62_flight.py`, `grounding/contract.py`, y la premisa de `experiments/PART5-PROPOSAL-anticipatory-grounding.md`. **vacía**
-- 4.2 La plataforma: la Jetson, JetPack, el modo de 15 W y `jetson_clocks`. Semilla: `notas/parte1-01-puesta-en-marcha.md`, sección «Configuración de la Jetson». Fuente: `2026-07-21-machine-disclosure`, que dice qué máquina produjo cada número. **semilla**
-- 4.3 La pila de *software*: llama.cpp, los modelos y sus cuantizaciones, SAM2. Fuente: `2026-06-13-llamacpp-upper-bound`, `2026-06-17-phase0-backend-fidelity`, `2026-07-02-carry-trt-export`, `requirements-ft.lock.txt`. **vacía**
-- 4.4 Los datos: RefDrone, UAV123 y las escenas de CARLA. Fuente: `2026-06-17-phase1-dataset-audit`, `2026-07-03-real-video-replay`, `2026-07-20-p61-carla-renderer`, `2026-07-21-carla-gt-bank`, `notas/dataset-survey-refdrone.md`. **vacía**
-- 4.5 Las métricas: IoU@0,25, la latencia de la adquisición y la entrega. Fuente: `grounding/eval/`, `2026-07-23-p62-delivery`, y la auditoría de la métrica vacua (R-10, R-21) de `docs/results/part6-flight.md`. **vacía**
-- 4.6 El banco de vuelo en lazo cerrado: `runners/run_phase_c.py`. Fuente: `2026-06-14-stage1-baseline`, `2026-07-20-p60-flight-rig`, `runners/run_p62_flight.py`. **vacía**
-- 4.7 El método estadístico: la unidad de independencia, las familias de Holm y el registro de *claims*. Semilla: `01-metodo-estadistico.md`. **semilla**
-- 4.8 Los criterios previos de los experimentos. Fuente: `docs/questions/` y el README de `2026-07-23-p62-delivery`, como ejemplo. **vacía**
+- 4.1 La arquitectura y los casos de uso: el VLM que adquiere, el *tracker* que mantiene, el PID y MAVLink, y el operador que nombra un objetivo. Fuente: el diagrama de `README.md`, `runners/run_phase_c.py`, `runners/run_p62_flight.py`, `grounding/contract.py`, y la premisa de `experiments/PART5-PROPOSAL-anticipatory-grounding.md`. **borrador del agente**
+- 4.2 La plataforma: la Jetson, JetPack, el modo de 15 W y `jetson_clocks`. Semilla: `notas/parte1-01-puesta-en-marcha.md`, sección «Configuración de la Jetson». Fuente: `2026-07-21-machine-disclosure`, que dice qué máquina produjo cada número. **borrador del agente**
+- 4.3 La pila de *software*: llama.cpp, los modelos y sus cuantizaciones, SAM2. Fuente: `2026-06-13-llamacpp-upper-bound`, `2026-06-17-phase0-backend-fidelity`, `2026-07-02-carry-trt-export`, `requirements-ft.lock.txt`. **borrador del agente**
+- 4.4 Los datos: RefDrone, UAV123 y las escenas de CARLA. Fuente: `2026-06-17-phase1-dataset-audit`, `2026-07-03-real-video-replay`, `2026-07-20-p61-carla-renderer`, `2026-07-21-carla-gt-bank`, `notas/dataset-survey-refdrone.md`. **borrador del agente**
+- 4.5 Las métricas: IoU@0,25, la latencia de la adquisición y la entrega. Fuente: `grounding/eval/`, `2026-07-23-p62-delivery`, y la auditoría de la métrica vacua (R-10, R-21) de `docs/results/part6-flight.md`. **borrador del agente**
+- 4.6 El banco de vuelo en lazo cerrado: `runners/run_phase_c.py`. Fuente: `2026-06-14-stage1-baseline`, `2026-07-20-p60-flight-rig`, `runners/run_p62_flight.py`. **borrador del agente**
+- 4.7 El método estadístico: la unidad de independencia, las familias de Holm y el registro de *claims*. Semilla: `01-metodo-estadistico.md`. **borrador del agente**
+- 4.8 Los criterios previos de los experimentos. Fuente: `docs/questions/` y el README de `2026-07-23-p62-delivery`, como ejemplo. **borrador del agente**
 
 ## 5. Resultados y discusión
 
@@ -90,14 +90,14 @@ La Parte III, la IV, la V y la VI se escriben por bloques, y cada bloque es una 
 
 ## 6. Conclusiones
 
-- 6.1 La respuesta a cada objetivo específico. Fuente: las secciones 3.2 y 5.7. **vacía**
-- 6.2 Las limitaciones. Fuente: la sección 5.8, y `speed_envelope.py`, que es una estimación. **vacía**
-- 6.3 El trabajo futuro: la selección como propuesta medida y la prueba en un dron real. Fuente: `SCOPE-2026-07-27-supervisor-steer.md`, `speed_envelope.py`, `rerun-backlog.md`. **vacía**
+- 6.1 La respuesta a cada objetivo específico. Fuente: las secciones 3.2 y 5.7. **borrador del agente**
+- 6.2 Las limitaciones. Fuente: la sección 5.8, y `speed_envelope.py`, que es una estimación. **borrador del agente**
+- 6.3 El trabajo futuro: la selección como propuesta medida y la prueba en un dron real. Fuente: `SCOPE-2026-07-27-supervisor-steer.md`, `speed_envelope.py`, `rerun-backlog.md`. **borrador del agente**
 
 ## Anexos
 
-- A. La reproducibilidad: los comandos, las versiones y el entorno. Fuente: `Makefile`, `requirements-ft.lock.txt`, `CLAUDE.md`. **vacía**
-- B. El registro estadístico completo. Fuente: `claims.json` y `stats-report.md`. **vacía**
+- A. La reproducibilidad: los comandos, las versiones y el entorno. Fuente: `Makefile`, `requirements-ft.lock.txt`, `CLAUDE.md`. **borrador del agente**
+- B. El registro estadístico completo. Fuente: `claims.json` y `stats-report.md`. **borrador del agente**
 
 ## Bibliografía
 

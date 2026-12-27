@@ -175,7 +175,7 @@ La tesis usa datos de cuatro clases: imágenes con frases, vídeos aéreos con u
 
 #### El acierto de una caja
 
-El acierto de una caja se mide con el IoU (*intersection over union*, intersección sobre unión). Si $A$ es la caja del modelo y $B$ la verdadera:
+El acierto de una caja se mide con el IoU (*intersection over union*, intersección sobre unión). La [[eq-4-1]] lo define, con $A$ como la caja del modelo y $B$ como la verdadera:
 
 $$\mathrm{IoU}(A, B) = \frac{|A \cap B|}{|A \cup B|}$$
 
@@ -200,7 +200,7 @@ El banco permite medir el sistema entero con un dron que obedece. Une tres progr
 
 ArduPilot SITL (*software in the loop*) [@ardupilot] ejecuta el autopiloto real de un multicóptero, con una física simulada en lugar de un aparato. CARLA dibuja lo que vería la cámara desde la posición que calcula ArduPilot.
 
-El controlador mide cuánto se aparta el centro de la caja del centro de la imagen, y pide una velocidad proporcional a esa distancia. La separación horizontal mueve el dron hacia los lados, y la vertical, hacia delante o hacia atrás:
+El controlador mide cuánto se aparta el centro de la caja del centro de la imagen, y pide una velocidad proporcional a esa distancia. La separación horizontal mueve el dron hacia los lados, y la vertical, hacia delante o hacia atrás. La [[eq-4-2]] da la velocidad en cada eje:
 
 $$v = \min(k\,|e|,\ v_{\mathrm{max}})$$
 
@@ -240,7 +240,7 @@ El umbral de significación es de 0,05. Con pocos pares discordantes, la prueba 
 
 Dos escenas recortadas del mismo vídeo se parecen: comparten la cámara, la luz y los objetos. Contarlas como dos pruebas exagera la evidencia. La unidad independiente es el vídeo de origen; en RefDrone, la imagen, y en las simulaciones, la escena.
 
-El análisis reduce por eso el tamaño de la muestra a una *n* efectiva. En la mayoría de los casos es el número de unidades independientes. En 15 afirmaciones se calcula con la correlación entre los casos del mismo grupo:
+El análisis reduce por eso el tamaño de la muestra a una *n* efectiva. En la mayoría de los casos es el número de unidades independientes. En 15 afirmaciones se calcula con la [[eq-4-3]], a partir de la correlación entre los casos del mismo grupo:
 
 $$n_{\mathrm{ef}} = \frac{n}{1 + (m - 1)\,\rho}$$
 

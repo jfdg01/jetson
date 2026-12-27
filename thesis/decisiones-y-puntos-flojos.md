@@ -50,12 +50,17 @@ Cada una lleva su razón y la alternativa.
 - 5.6: «0 pérdidas de pista» y `slave_err=0` no se citan, porque sus comprobaciones no podían fallar.
 - 5.6: las medidas de consumo, resolución y memoria entran como medidas de ingeniería, porque están fuera de `claims.json`.
 - 5.6: la búsqueda de candidatos con el recorte (`EXP-4`, `EXP-5` y `EXP-7`) queda fuera, porque no da un resultado: una no pasó su criterio, otra se detuvo y la última no se ejecutó.
-
-## Decisiones por tomar
-
-- 1.3 y 5.7: la frase que resume la tesis central, dentro de *maintain-and-deliver*.
-- 2.3 y 5.4: si `2026-07-28-tracker-capacity-sweep` entra en los resultados. Las notas 29 en adelante están en la rama `experiment/cheap-family-span`, y ninguna está en `claims.json`.
-- 4.8 o anexos: si `2026-07-14-autoresearch-run`, la carta de una ejecución desatendida, entra como método de trabajo.
+- 1.3 y 5.7: la tesis central es «un modelo lento a bordo puede iniciar un seguimiento si su respuesta se prepara antes de la orden y otro modelo más rápido la mantiene». La alternativa era defender un sistema completo, que no se ha probado.
+- 1.3: hay cuatro resultados y un método. La selección entre dos objetos se nombra aparte, como una propuesta medida.
+- 2: la búsqueda de antecedentes se presenta como no sistemática, porque no hay un registro de los trabajos descartados.
+- 2.3 y 5.4: `2026-07-28-tracker-capacity-sweep` queda fuera de los resultados. No tiene criterio previo ni entrada en `claims.json`.
+- 3.2: una tabla une cada objetivo con su medida y su criterio, para que la 6.1 pueda responder a cada uno.
+- 4.8 y anexos: `2026-07-14-autoresearch-run` queda fuera. Es organización del trabajo, y no da un resultado.
+- 6.1: OE1 se responde con «caben, y los medidos en la placa no localizan», y solo para los modelos de la primera Parte. Qwen2-VL-2B sin ajuste llegó al 30,3 % en la RTX 3090.
+- 3.2: el criterio de OE1 es el 30 % que el cuaderno de la primera Parte fijó para decidir si el ajuste era imprescindible. El 20 % es el mínimo de los ajustes posteriores.
+- 6.3: el objetivo a 200 km/h entra como una estimación geométrica, marcada como tal.
+- Anexo B: las 77 afirmaciones llevan una descripción corta en español, porque los identificadores no significan nada para un lector.
+- Anexo B: las tablas usan una letra menor que el resto y se parten entre páginas. La alternativa era ocupar unas 30 páginas.
 
 ## Datos que faltan
 
@@ -119,3 +124,11 @@ Cada una lleva su razón y la alternativa.
 - 2.1 y 2.3: SmolVLM y SAM2 se citan como arXiv, porque no se pudo confirmar en su fuente si tienen una publicación posterior.
 - 4.2: la tabla de la configuración final une decisiones de Partes distintas. Ninguna prueba la ejecutó entera.
 - 4.7: `01-metodo-estadistico.md` dice que 14 afirmaciones usan la correlación dentro del grupo, y `claims.json` tiene 15. El texto usa 15.
+- 2: puede haber trabajos cercanos sin encontrar, porque la revisión no fue sistemática. No hay antecedentes sobre elegir entre candidatos ya mantenidos.
+- 2: pregunta de defensa: cuál es el trabajo más cercano, y qué añade esta tesis.
+- 3.2: los criterios de OE4 y OE6 piden una diferencia significativa, y no fijan un tamaño mínimo.
+- 3.2: la banda de 2 puntos de OE3 es estrecha para 439 ejemplos: la muestra no puede distinguir una pérdida de ese tamaño.
+- Anexo A: los GGUF ajustados no están publicados, y sin ellos nadie puede repetir las medidas exactas. Pregunta de defensa: cómo comprueba un tercero el 62,6 %.
+- Anexo A: los resultados de los 50 vuelos (`runs/p62_delivery`, `runs/p62_coupling`) y `bench.json` de TensorRT no están en git, porque `.gitignore` los excluye. La comparación principal de la 5.6 no se puede recalcular desde el repositorio. Añadirlos lo cierra.
+- Declaración de IA y 5.8: la declaración dice que Claude Code participó en el código, el análisis y la memoria, y la 5.8 dice que una sola persona diseñó, ejecutó y juzgó los experimentos. El tribunal puede ver una contradicción. El autor decide cómo se redacta la declaración.
+- 6: preguntas de defensa: qué es la orden si el objetivo ya se conoce; por qué no basta con recorrer las imágenes guardadas durante la espera; qué resultado habría hecho fracasar la tesis; qué relación tiene un umbral del 20 % con un sistema útil; y qué queda demostrado en la Jetson.
