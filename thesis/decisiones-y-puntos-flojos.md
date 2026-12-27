@@ -139,4 +139,21 @@ El capítulo 2 no ha pasado ninguna revisión. El capítulo 4 no superó la prim
 - **El recorte.** «Las métricas que no se usan» cabe en una frase.
 - **El ejemplo del preregistro.** Falta aclarar el orden: cuaderno del 23 de julio, vuelos de 02:37 a 04:02 y primer commit a las 04:25 del 24.
 - **La figura 4.1.** El texto de «Controlador», «MAVLink» y «mantiene la caja» toca su caja: hay que ensancharlas.
-- **Los datos del capítulo 4.** Su revisión no ha terminado.
+
+La revisión de los datos del capítulo 4 tampoco se superó. Además de lo anterior, encontró esto:
+
+- **El límite de 6,15.** El reanclaje en secuencias difíciles usa 2,69: falta la excepción.
+- **El ajuste fino.** La tabla 4.2 dice «Todas las Partes», y son las Partes I a IV. A la tabla le falta la Parte VI en las filas del VLM exportado y de SAM2 con vídeo.
+- **Los defectos del banco.** Son más de dos: también el indicador de objetivo en la imagen, la carretera corta y la velocidad máxima baja. El indicador es la cuarta métrica vacía.
+- **El vídeo contra el reloj.** SAM2 recorre sin reloj las imágenes anteriores a la orden (5.5).
+- **La exportación.** La comparación de la Parte I mezcla el muestreo aleatorio con el motor.
+- **El reloj del simulador.** La 5.6 estima su efecto, y no lo mide.
+- **El formato JSON.** Se usó en las dos primeras Partes y al inicio de la tercera.
+- **La correlación.** `claims.json` tiene 15 afirmaciones con `icc`, y el texto y `01-metodo-estadistico.md` dicen 14.
+- **El catálogo.** Las medidas de consumo, resolución y memoria quedan fuera de él.
+- **La tabla 4.4.** Falta Gazebo, y RefCOCO sirvió también para medir la exportación.
+- **Los formatos.** Los modelos Gemma de la Parte I usan además `q4_0`.
+- **ByteTrack.** Se usó en las Partes I y III: la II no tiene seguimiento.
+- **El modo de 25 W.** El requisito de *firmware* sale del README de `2026-06-13-llamacpp-upper-bound`, y no de la página de NVIDIA.
+- **El archivo compartido de la pregunta.** `florence_loc.py` y `ground_probe.py` llevan su propia versión.
+- **La unidad independiente.** En las simulaciones es la escena.
