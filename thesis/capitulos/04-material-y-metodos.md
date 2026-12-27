@@ -29,7 +29,7 @@ La [[fig-4-1]] muestra cómo se conectan.
 
 ![](../figuras/arquitectura.png)
 
-Las tres tareas tienen ritmos distintos. El VLM tarda 4,3 s de mediana en responder con la imagen completa (Jetson a 15 W, modelo cuantizado a 8 bits; [[tab-5-12]]). SAM2 procesa en la placa unas 2 imágenes por segundo si miden 1.024 píxeles de lado, y unas 7 si miden 640. El controlador envía una orden cada 50 ms.
+Las tres tareas tienen ritmos distintos. El VLM tarda 4,3 s de mediana en responder con la imagen completa (Jetson a 15 W, modelo cuantizado a 8 bits; [[tab-5-12]]). SAM2 procesa en la placa entre 2,3 y 2,7 imágenes por segundo si miden 1.024 píxeles de lado, y unas 7 si miden 640. El controlador envía una orden cada 50 ms.
 
 El sistema separa las tareas en hilos para que ninguna detenga a otra. El VLM entrega su caja a SAM2, y SAM2 escribe la caja más reciente en una variable compartida. El lazo de control la lee 20 veces por segundo, y entre dos cajas nuevas repite la última. Una localización lenta no detiene así el control. Su caja, en cambio, describe una imagen que ya ha pasado. Ese desfase es el problema central de la tesis.
 
@@ -103,7 +103,7 @@ El tamaño de la imagen que recibe SAM2 y el límite de su ritmo cambian según 
 | Reanclaje en secuencias difíciles (Parte V) | RTX 3090 | 1.024 | Limitado a 2,69 |
 | Vuelos de la sexta Parte | RTX 3090 | 1.024 | Limitado a 2,69 |
 
-El 2,69 es la medida más alta que se obtuvo a 1.024 píxeles. Otras dos campañas, con otros programas de medida, dieron 2,34 y 2,37.
+El 2,69 es la medida más alta que se obtuvo a 1.024 píxeles. Otras campañas, con otros programas de medida, dieron entre 2,34 y 2,68.
 
 El límite de 6,15 no iguala las dos máquinas. Es el ritmo de la placa a 768 píxeles, y los vídeos se procesaron a 1.024, donde la placa alcanza 2,69. Los resultados de vídeo que dependen del *carry* son por eso optimistas. Los vuelos sí usan el ritmo que corresponde a su tamaño. 
 
@@ -198,7 +198,7 @@ Una métrica es vacía cuando no puede dar un mal resultado. La revisión de los
 
 ### El banco de vuelo en lazo cerrado
 
-El banco permite medir el sistema entero con un dron que obedece. Une tres programas: ArduPilot, CARLA y el sistema de la tesis.
+El banco permite medir el seguimiento con un dron que obedece. Es el de la sexta Parte; el de la cuarta, más sencillo, se describe en la sección 5.4. Une tres programas: ArduPilot, CARLA y el sistema de la tesis.
 
 ArduPilot SITL [@ardupilot] ejecuta el autopiloto real de un multicóptero, con una física simulada en lugar de un aparato. CARLA dibuja lo que vería la cámara desde la posición que calcula ArduPilot.
 

@@ -76,7 +76,7 @@ La Parte III, la IV, la V y la VI se escriben por bloques, y cada bloque es una 
   - El seguimiento y su límite de velocidad. Fuente: `2026-07-02-follow-speed-ceiling`, `2026-07-02-follow-hardening`, `2026-07-02-pursuit-chase`, `2026-07-03-fast-follow-ceiling`. **borrador del agente**
   - La identidad y la readquisición. Fuente: `2026-07-02-twin-distractor`, `2026-07-03-reground-gate`, `2026-07-03-reground-selfcorrect`, `2026-07-03-retarget-switch`, `2026-07-03-identity-gate`, `2026-07-03-mask-identity`, `2026-07-03-mask-hardening`, `2026-07-03-relock-rate`, `2026-07-03-reground-chase`. **borrador del agente**
   - La latencia de la adquisición. Fuente: `2026-07-03-first-acquire`, `2026-07-03-chase-acquire`, `2026-07-03-late-command`, `2026-07-03-real-video-replay`, `2026-07-04-motion-comp-acquire`, `2026-07-04-prompt-scoped-acquire`, `2026-07-04-coarse-to-fine-acquire`, `2026-07-04-cv-proposal-acquire`, `2026-07-04-tolerant-cells`, `2026-07-23-e18-n25-replication`, `experiments/HANDOFF-acquire-arc.md`. **borrador del agente**
-- 5.5 El *grounding* anticipatorio y el arranque en caliente (Parte V).
+- 5.5 El arranque en caliente (Parte V).
   - El arranque en caliente. Fuente: `2026-07-04-warm-start-acquire`, `2026-07-04-warm-start-generalization`, `experiments/PART5-PROPOSAL-anticipatory-grounding.md`. **borrador del agente**
   - El banco de escenas simuladas. Fuente: `2026-07-17-sim-scenegen`, `2026-07-17-scenegen-transport`, `2026-07-17-kerbsafe-scenebank`, `2026-07-17-bankv2-crossing`, `2026-07-17-bankv21-recal`. **borrador del agente**
   - La selección entre candidatos, como propuesta medida. Fuente: `2026-07-14-multi-candidate-select`, `2026-07-14-crop-select`, `2026-07-14-select-generalization`, `2026-07-17-simbank-select`, `2026-07-19-v2disc-select`, `2026-07-19-realvid-dd-select`, `2026-07-19-autodisc-select`, `2026-07-20-bankv3-select`, `2026-07-20-n25-select`, `2026-07-20-late-entry-rescue`. **borrador del agente**
@@ -97,7 +97,7 @@ La Parte III, la IV, la V y la VI se escriben por bloques, y cada bloque es una 
 ## Anexos
 
 - A. La reproducibilidad: los comandos, las versiones y el entorno. Fuente: `Makefile`, `requirements-ft.lock.txt`, `CLAUDE.md`. **borrador del agente**
-- B. El registro estadístico completo. Fuente: `claims.json` y `stats-report.md`. **borrador del agente**
+- B. El catálogo estadístico completo. Fuente: `claims.json` y `stats-report.md`. **borrador del agente**
 
 ## Bibliografía
 

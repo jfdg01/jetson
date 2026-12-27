@@ -77,7 +77,7 @@ table:has(.registro) code { font-size: 7pt; padding: 0; background: none; }
 table:has(.registro) td:first-child, table:has(.registro) td:first-child code { white-space: normal; }
 </style>
 
-### Anexo B. El registro estadístico completo
+### Anexo B. El catálogo estadístico completo
 
 Las 77 afirmaciones del catálogo, también las retiradas, están en seis tablas, una por Parte: [[tab-7-3]], [[tab-7-4]], [[tab-7-5]], [[tab-7-6]], [[tab-7-7]] y [[tab-7-8]]. La sección 4.7 explica las pruebas y la corrección de Holm. Se leen así:
 

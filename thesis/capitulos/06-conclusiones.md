@@ -1,6 +1,6 @@
 ## Conclusiones
 
-La conclusión de la tesis es que, en una placa de 8 GB, un modelo de visión y lenguaje sirve para iniciar un seguimiento, y no para reaccionar a tiempo. El modelo ajustado acierta el 62,6 % de las expresiones de un solo objeto, y su respuesta llega cuando el objetivo ya se ha movido. Desde arriba y a 45 m no distinguió el objetivo. En las pruebas con vídeo y en simulación, localizarlo antes de la orden y mantener su caja reduce ese efecto.
+La conclusión de la tesis es que, en una placa de 8 GB, un modelo de visión y lenguaje sirve para iniciar un seguimiento, y no para reaccionar a tiempo. El modelo ajustado acierta el 62,6 % de las expresiones de un solo objeto, y su respuesta llega cuando el objetivo ya se ha movido. Desde arriba y a 45 m no distinguió el objetivo. Tener su caja antes de la orden y mantenerla reduce ese efecto, en vídeo con la caja del modelo y en simulación con la verdadera.
 
 ### La respuesta a cada objetivo específico
 
