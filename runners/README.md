@@ -95,7 +95,7 @@ Overridable env vars, as designed: `CLAUDE_MODEL` (default `sonnet`), `CLAUDE_PE
 Hands-off execution means the spawned session runs `ssh`, `llama-bench`, and file writes
 without a human approving each call, so the launcher defaults to
 `--permission-mode bypassPermissions`. This is acceptable **only** because this is the
-operator's own dedicated testbed device with a scoped sudo allowlist (see `DECISIONS.md`).
+operator's own dedicated testbed device with a scoped sudo allowlist.
 For a tighter setup, set `CLAUDE_PERM=acceptEdits` and pass an explicit `--allowedTools`
 allowlist instead. Never point this at an untrusted repo or device.
 

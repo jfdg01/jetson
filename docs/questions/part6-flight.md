@@ -4,7 +4,7 @@
 > warm-start select survive when the pixels are a consequence of the system's own control output —
 > self-induced ego-motion, real wall-clock latency, and a controller actually consuming the box?
 > Index: [`../../QUESTIONS.md`](../../QUESTIONS.md).
-> Companion docs: `RESULTS.md` (numbers) · `DECISIONS.md` (choices) · `thesis/refs.bib` (citations).
+> Companion docs: `RESULTS.md` (numbers) · `thesis/refs.bib` (citations).
 > RQ ids preserved from each experiment's pre-registration; `Q-*` ids formulated here for runs with no explicit RQ.
 
 ---
@@ -140,7 +140,7 @@ tonight: the cheaper stand-in is a semantic-segmentation camera at the same pose
 120 m were opened with the Read tool; the reference box sits on the car at every altitude, all 8
 vertices project, and the measured pixel area matches the analytic nadir prediction to within
 1.02-1.11x while decreasing monotonically. The gate was deliberately strengthened past the slate's
-own rule first — see DECISIONS, monotonic shrink alone passes a misplaced box.
+own rule first — monotonic shrink alone passes a misplaced box.
 
 **G-B — do static parked meshes exist outside `get_actors()`?** **Yes, 29 of them, CLOSED before
 the run.** `world.get_environment_objects(carla.CityObjectLabel.Car)` returns 29 `Car` meshes that

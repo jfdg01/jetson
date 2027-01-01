@@ -81,9 +81,7 @@ Ejecutar una ablación en una estación de trabajo es práctica corriente y a me
 opción correcta — la referencia de fidelidad HF bf16 **tiene** que correr en la 3090,
 porque es contra ella como se mide la ruta cuantizada. Lo que no es corriente es no
 decirlo. La auditoría completa, campaña por campaña, con la cadena de evidencia citada,
-está en [`experiments/2026-07-21-machine-disclosure/`](experiments/2026-07-21-machine-disclosure/README.md);
-la decisión de **no** volver a medir la Parte V en la placa, y por qué, está en
-`docs/decisions/part6-flight.md` (D-MACH.1).
+está en [`experiments/2026-07-21-machine-disclosure/`](experiments/2026-07-21-machine-disclosure/README.md).
 
 ---
 
@@ -94,11 +92,10 @@ El repositorio es un cuaderno de laboratorio, y su base son dos partes:
 - **Parte I — Exploratoria** (`experiments/`, `runners/`, `runners/_legacy/`): campañas de benchmark del dispositivo y el arco inicial de fine-tune del VLM (Stages 1–4).
 - **Parte II — Rebuild principled** (paquete `grounding/`): reconstrucción deliberada organizada en torno a **un único contrato compartido** (`grounding/contract.py`: prompt, parser y métricas, importados por todos los módulos para que no vuelvan a divergir) y un flujo *fidelidad-antes-que-GPU* con fases con puerta. Ver [`grounding/README.md`](grounding/README.md).
 
-El trabajo posterior extiende esta base: seguimiento persistente y permanencia de objeto (Parte III), refinamiento end-to-end del bucle de vuelo (Parte IV) y grounding anticipatorio / warm-start (Parte V) y vuelo en bucle cerrado (Parte VI). Los libros de resultados y decisiones están divididos por parte:
+El trabajo posterior extiende esta base: seguimiento persistente y permanencia de objeto (Parte III), refinamiento end-to-end del bucle de vuelo (Parte IV) y grounding anticipatorio / warm-start (Parte V) y vuelo en bucle cerrado (Parte VI). Los libros de resultados están divididos por parte:
 
 - **[`RESULTS.md`](RESULTS.md)** — índice de resultados por parte (`docs/results/`).
 - **[`QUESTIONS.md`](QUESTIONS.md)** — pregunta de investigación y veredicto por ejecución (`docs/questions/`).
-- **[`DECISIONS.md`](DECISIONS.md)** — registro de decisiones por parte (`docs/decisions/`).
 - **[`thesis/stats-report.md`](thesis/stats-report.md)** — las 77 afirmaciones del registro, con su prueba exacta, su máquina y sus salvedades. **Doce** sobreviven a la corrección de Holm por Parte —la familia adoptada en R-30— y **once** en familia global; 24 nunca tuvieron nada que contrastar y 10 llevaban una puerta que ningún resultado posible habría superado. El reparto completo, en ocho categorías disjuntas, está en la sección «Qué sobrevive» del informe.
 
 ---

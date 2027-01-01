@@ -3,7 +3,7 @@
 *Split out of `CARLA_DEBUG_UI.md` on 2026-07-26: that file is the usage/reference doc
 (switches, layout, authority modes, design constraints), this one is what went wrong and
 what it taught. **The finding numbers are unchanged and must never be renumbered** — they
-are cited from `runners/sitl_fly_leg.py` and `docs/decisions/part6-flight.md`.*
+are cited from `runners/sitl_fly_leg.py`.*
 
 ## Findings (what we learned)
 

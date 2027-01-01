@@ -578,7 +578,7 @@ while the widgets are still alive, not in `request_close`.
 wait for the model. The renderer is async and paced by wall time, so an 8.5 s VLM acquire
 costs 8.5 real seconds of vehicle motion and the delivery lag Parts IV and V exist to
 measure still exists. Synchronous mode would make the client the clock master and quietly
-delete that lag. See `docs/decisions/part6-flight.md`.
+delete that lag.
 
 **One camera, two rates.** The operator sees every frame (up to 30 Hz); the Jetson gets
 every 6th (5 Hz), always resampled to a fixed 960x960 — plus a reference to that same

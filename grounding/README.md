@@ -2,7 +2,7 @@
 
 This package is the deliberate rebuild that replaces Part I's per-stage script
 sprawl. It is organised around **one shared contract** and a **fidelity-before-GPU**
-workflow. See the project `DECISIONS.md` (Part II) for *why*; this file is the
+workflow. This file is the
 *what / where*.
 
 ## The one rule: everything imports `contract.py`
@@ -53,7 +53,7 @@ module docstring + typed signatures that `raise NotImplementedError("filled in a
 up front. The skeletons exist so the structure, imports, and the contract boundary
 are fixed and reviewable today.
 
-Fill order follows the gated phases (see the APPENDIX in `DECISIONS.md` / the plan):
+Fill order follows the gated phases:
 
 | Phase | Fills | Gate |
 |---|---|---|
@@ -64,13 +64,13 @@ Fill order follows the gated phases (see the APPENDIX in `DECISIONS.md` / the pl
 | **4** Export & deploy | `export/`, `deploy/` | deployed IoU within Phase-0 fidelity budget of HF |
 
 Each phase is a lab-notebook unit: do not start the next until the prior gate is
-green **and documented** in `experiments/` + `RESULTS.md` + `DECISIONS.md` in the same
+green **and documented** in `experiments/` + `RESULTS.md` in the same
 turn.
 
 ## Toolchain & reproducibility
 
 Everything in Part II runs through the repo `Makefile` (`make help`) so commands are
-identical across sessions. See `DECISIONS.md` (Part II) for the rationale.
+identical across sessions.
 
 - **Env** — `.venv-ft` (torch 2.6.0+cu124), reproduced from a **fully-pinned**
   lockfile via `make sync` (`uv pip sync requirements-ft.lock.txt`). The lock is

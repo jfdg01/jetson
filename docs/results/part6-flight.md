@@ -911,7 +911,7 @@ actual: I pre-registered ~4.9 MB/frame from the retained float32 3×640×640 inp
 Accuracy and rate are **flat across every P tested** (median IoU 0.908–0.910, ~173 ms/step),
 including P = 8 where only 12.5% of steps are bit-identical. The ring is not a speed or accuracy
 knob in either direction — it is pure RAM. This refutes the *rationale* of `D-R16.2`
-(`docs/decisions/part4-end-to-end.md:682`, "the ring is a memory *horizon*") above 15 frames:
+("the ring is a memory *horizon*") above 15 frames:
 SAM2's horizon is `max_obj_ptrs_in_encoder` and the ring cannot extend it. Adopted as
 `read_window()` in `stream_carry.py` (derived from the model's config, not hard-coded).
 

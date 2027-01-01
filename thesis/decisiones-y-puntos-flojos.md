@@ -9,68 +9,13 @@ Fuente: grilling, 2026-12-27.
 - El borrador sigue el índice de la EPSJ, sin esperar al tutor, con una sección de arquitectura y casos de uso.
 - El borrador va en Markdown con `md-to-pdf`.
 
-## Decisiones del agente
-
-Cada una lleva su razón y la alternativa.
-
-- 5.1: la energía por *token* es la de la placa entera, porque el dron alimenta la placa entera. La alternativa era restar el reposo.
-- 5.1: el 1/50 aéreo se compara con el 55/100 del mismo GGUF, y no con el 82,5 % del modelo sin exportar, para no mezclar el dominio con la exportación.
-- 5.1: el 19,5 % se cuenta como no superado, con su intervalo, que contiene el umbral. La alternativa era llamarlo un empate.
-- 5.1: las cifras del lazo con la cámara al cielo no se citan, porque no miden al modelo. El fallo sí se cuenta.
-- 5.1: `2026-06-15-toy-demo` queda fuera, porque no aporta un resultado.
-- 5.1: la preparación de la imagen entra como hipótesis de la pérdida de exportación, porque ninguna prueba la aísla.
-- 5.1 y 5.2: los intervalos de Wilson están recalculados. `claims.json` da otro extremo en 1/50 y en 39/200.
-- 5.2: la pérdida de exportación no cuenta como criterio para elegir Qwen2-VL-2B, aunque el registro la da como motivo: son 1 o 2 ejemplos de 100.
-- 5.2: los intervalos usan la *n* efectiva de 316 imágenes, y no los 439 ejemplos.
-- 5.2: el paso de 19,5 % a 59,5 % no se atribuye a una causa. La alternativa era atribuirlo a la resolución.
-- 5.2: la referencia de la caja fija (13/439) y el acierto sin los 27 ejemplos de secuencia compartida (258/412) son cálculos nuevos sobre datos del repo. Se añadieron porque el tribunal los pediría.
-- 5.2: la exportación a la Jetson se cuenta como «no se aprecia una pérdida», y no como mejora ni como equivalencia.
-- 5.3: el 85,2 % del recorte va junto a la respuesta trivial de la caja central (430/439), que lo supera. Es un cálculo nuevo sobre datos del repo. Sin él, la cifra parece un mérito del modelo. La alternativa era citarla solo como cota superior.
-- 5.3: la utilidad del reanclaje se apoya en la prueba de deriva, comparada con la caja previa sin modelo, y no en el 85,2 %.
-- 5.3: los dos experimentos retirados se nombran sin cifras, con su razón (R-31).
-- 5.3: la demo del sistema y la de la interfaz quedan fuera, porque son cualitativas.
-- 5.3: `P3-carry-OP768-accuracy` y `P3-E1-*` van en la 5.4, como dice el índice.
-- 5.3: la imagen de la medida de cadencia es de 1.024×768, como dice el código. El README de `2026-06-18-t0-cadence` dice 640×480.
-- 5.3: la cota de OWLv2 con diez propuestas es 390/439, la del sintagma con adjetivos. El 397/439 del registro junta las propuestas de los tres textos.
-- 5.4: la cifra principal es la caja del VLM: 24 de 25 secuencias en la imagen enviada y 4 de 25 al llegar. La que falta es car17, con un IoU de 0,248. Es un cálculo nuevo sobre los `results.json`. La alternativa era apoyarse solo en 3 frente a 23, que depende de dónde empieza SAM2.
-- 5.4: el desglose de 21 secuencias grabadas y 4 de simulador (sufijo `_s`) es un cálculo nuevo, y va marcado como posterior.
-- 5.4: la prueba `P5.2` da la misma comparación en otro instante del vídeo, y se cuenta en la 5.5.
-- 5.4: el límite de velocidad es 2,5 m/s, y no 3,0 ni 3,5, porque la prueba con la orden tardía no sostiene los dos últimos.
-- 5.4: E15 (tres ocultaciones) queda fuera, porque su propio control falló.
-- 5.5: la Parte se abre con el arranque en caliente, y no con la anticipación, porque el sistema conoce el objetivo antes de la orden.
-- 5.5: la selección entra como propuesta, con todas sus pruebas en una tabla. La alternativa era citar solo el 20 de 26.
-- 5.5: el *p* = 0,031 de person13 se cuenta como retirado, porque su caja anotada está sobre el suelo vacío.
-- 5.5: el 5 de 5 de `P5.14` no se da como un resultado, porque con 5 escenas nada llega a la significación.
-- 5.5: el desglose de 21 secuencias grabadas y 4 de simulador es posterior, y el texto lo dice.
-- 5.5: el fallo de la figura de la entrega es del banco sin rescate, y el texto lo dice.
-- 5.6: el texto contradice al README de `2026-07-23-p62-delivery`, a `claims.json` y a `docs/decisions/part6-flight.md`. Dicen que en frío el objetivo no sale de la imagen (`cold_target_exits_frame=0`). El programa solo comprobaba que la caja verdadera existiera, y no que cayera dentro del cuadro. Con las cajas de `rows.json`, el objetivo está fuera en 22 de las 25 entregas. El veredicto (23 frente a 2) no cambia, y su explicación sí.
-- 5.7: la discusión compara tres diseños en una tabla, y dice que las dos primeras filas comparten las 25 secuencias. La alternativa era sumar los casos, que daría una *n* falsa.
-- 5.7: se defiende la dirección de la diferencia entre caliente y frío, y no su tamaño, porque la condición en frío es la más sencilla posible.
-- 5.8: las amenazas van por tipos (estadística, interna, de las medidas y externa), con una tabla que dice a quién favorece cada una.
-- 5.6: «0 pérdidas de pista» y `slave_err=0` no se citan, porque sus comprobaciones no podían fallar.
-- 5.6: las medidas de consumo, resolución y memoria entran como medidas de ingeniería, porque están fuera de `claims.json`.
-- 5.6: la búsqueda de candidatos con el recorte (`EXP-4`, `EXP-5` y `EXP-7`) queda fuera, porque no da un resultado: una no pasó su criterio, otra se detuvo y la última no se ejecutó.
-- 1.3 y 5.7: la tesis central es «un modelo lento a bordo puede iniciar un seguimiento si su respuesta se prepara antes de la orden y otro modelo más rápido la mantiene». La alternativa era defender un sistema completo, que no se ha probado.
-- 1.3: hay cuatro resultados y un método. La selección entre dos objetos se nombra aparte, como una propuesta medida.
-- 2: la búsqueda de antecedentes se presenta como no sistemática, porque no hay un registro de los trabajos descartados.
-- 2.3 y 5.6: `2026-07-28-tracker-capacity-sweep` entra como una caracterización de la placa, sin criterio general previo ni entrada en `claims.json`. El texto usa las notas 1 a 28. Los valores de la tabla de *trackers* son un cálculo sobre los JSON de `raw/`, con las 25 secuencias comunes.
-- 3.2: una tabla une cada objetivo con su medida y su criterio, para que la 6.1 pueda responder a cada uno.
-- 4.8 y anexos: `2026-07-14-autoresearch-run` queda fuera. Es organización del trabajo, y no da un resultado.
-- 6.1: OE1 se responde con «caben, y los medidos en la placa no localizan», y solo para los modelos de la primera Parte. Qwen2-VL-2B sin ajuste llegó al 30,3 % en la RTX 3090.
-- 5.6: los pares de vuelos no vieron el mismo tráfico, y el texto lo dice y añade la prueba de Fisher sin emparejar. Es un cálculo posterior sobre los `rows.json`. La alternativa era sustituir la prueba de McNemar, que era la fijada en el cuaderno.
-- 5.7: la subsección con lo que el resultado no dice se fue, y sus puntos pasaron a la 5.8, porque el texto los repetía tres veces.
-- 4.1: el supuesto de que la frase llega antes que la orden va escrito junto a la definición del arranque en caliente.
-- 3.2: el criterio de OE1 es el 30 % que el cuaderno de la primera Parte fijó para decidir si el ajuste era imprescindible. El 20 % es el mínimo de los ajustes posteriores.
-- 6.3: el objetivo a 200 km/h entra como una estimación geométrica, marcada como tal.
-- Anexo B: las 77 afirmaciones llevan una descripción corta en español, porque los identificadores no significan nada para un lector.
-- Anexo B: las tablas usan una letra menor que el resto y se parten entre páginas. La alternativa era ocupar unas 30 páginas.
-
 ## Datos que faltan
 
 - 5.3: `P3-T2-permanence-reid` y `P3-T3-closedloop-coverage` no tienen datos.
 
 ## Puntos flojos
 
+- 5.6: el texto contradice al README de `2026-07-23-p62-delivery` y a `claims.json`. Dicen que en frío el objetivo no sale de la imagen (`cold_target_exits_frame=0`). El programa solo comprobaba que la caja verdadera existiera, y no que cayera dentro del cuadro. Con las cajas de `rows.json`, el objetivo está fuera en 22 de las 25 entregas. El veredicto (23 frente a 2) no cambia, y su explicación sí.
 - 5.3: la permanencia, que da título a la Parte, no tiene un resultado defendible. La señal de la apariencia tampoco se midió.
 - 5.3: el reanclaje no se midió con cajas reales de un *tracker*, y la deriva es una sola extracción aleatoria.
 - 5.3: el lado mínimo de 384 píxeles no se volvió a probar en la placa. La demo usaba margen 4 sin ampliar, y el acierto se midió con margen 2 ampliado a 512 píxeles y sin mínimo.
