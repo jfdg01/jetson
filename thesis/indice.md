@@ -18,7 +18,7 @@ Cada sección lleva su fuente en el repo y uno de estos estados. Una fuente que 
 
 - **vacía**: la sección no tiene texto.
 - **semilla**: un texto del repo sirve de base a la sección, y todavía no está escrito para la tesis.
-- **borrador del agente**: el agente escribió el texto y pasó sus dos revisiones, y el autor no lo ha leído. Lo pone `ENCARGO.md`.
+- **borrador del agente**: el agente escribió el texto y pasó sus dos revisiones, y el autor no lo ha leído.
 - **preliminar**: el texto de la sección está escrito y editado por el autor, y espera la confirmación del tutor.
 - **aprobada**: el tutor confirmó el texto. Es el estado final.
 

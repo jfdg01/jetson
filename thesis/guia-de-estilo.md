@@ -44,6 +44,15 @@ Esta guía fija la forma de la prosa de la tesis: cada nota de `thesis/notas/` y
 - El documento tiene un índice de figuras, un índice de tablas y un índice de bloques de código.
 - El texto cita cada figura, tabla y bloque de código por su identificador, con mayúscula, antes de que aparezca: «la Tabla 2.1 muestra».
 
+## El Markdown de los capítulos
+
+Los capítulos son Markdown para `md-to-pdf`, y `make tesis` los une en `capitulos/tesis.pdf`.
+
+- El número de un capítulo o de una sección lo pone la herramienta. Un título sin número, como el resumen, es un `######`.
+- Cada figura, tabla y bloque de código lleva `<!-- caption: … -->` encima, y el texto lo cita con `[[fig-5-1]]`, `[[tab-5-1]]` o `[[code-5-1]]`. El primer número es el del capítulo.
+- Una referencia es `[@clave]`, con la clave de `refs.bib`.
+- La ruta de una imagen parte de `capitulos/`.
+
 ## Las referencias
 
 Las referencias siguen el estilo IEEE: un número entre corchetes en el texto, [1], y la lista al final en el orden de la primera cita. Las fuentes viven en `thesis/refs.bib`.

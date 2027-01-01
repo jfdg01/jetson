@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Repo de una tesis de máster sobre LLM locales en una Jetson Orin Nano 8 GB. La tesis es el único entregable, y su trabajo vive en el mapa `Mapa: escribir y entregar la tesis` (#10). Corre `make test` al empezar: una suite en verde es la condición para trabajar.
+Repo de una tesis de máster sobre LLM locales en una Jetson Orin Nano 8 GB. La tesis es el único entregable, y su trabajo vive en el mapa `Mapa: escribir y entregar la tesis` (#10).
 
 ## Qué entra en la tesis
 
@@ -14,36 +14,25 @@ Repo de una tesis de máster sobre LLM locales en una Jetson Orin Nano 8 GB. La 
 - Saca cada número del README de su campaña, `experiments/<campaign>/README.md`. Un resumen de otro doc puede estar viejo.
 - Cada número lleva su máquina, su modo de potencia, sus flags y su contexto.
 - Marca una estimación como estimación. Un resultado negativo entra con las mismas condiciones que uno positivo.
-- La tesis defiende *maintain-and-deliver*, y no *select* (R-28, decisión del autor). Elegir entre candidatos entra como una propuesta medida, y no como un resultado.
 - Los ID de los experimentos se citan tal cual, sin renumerar.
 - Un negativo de un diseño que nunca podía llegar a alpha no es un hallazgo. `thesis/stats-report.md` marca si cada afirmación era alcanzable, y un negativo inalcanzable lleva ese caveat.
 - Comprueba el párrafo, y no solo el número. Dos cifras ciertas juntas pueden decir algo falso, como 0,14 ms/frame de ByteTrack al lado de unos 160 ms/frame del carry de SAM2.
 - Imprime el esquema de un JSON antes de leer un campo. Un nombre de campo adivinado da un número preciso y falso.
 - Cita un texto por una frase entre comillas, y no por su número de línea.
 
-## Mira la imagen
-
-Una afirmación sobre lo que muestra un frame, una figura o un overlay lleva una imagen que abriste con Read. Aquí un render roto sale con exit 0: frames negros, cajas viejas, 300 frames idénticos. Sin imagen, di "no puedo verificarlo".
-
-## Las fechas
-
-Una fecha de un doc va en `YYYY-MM-DDThh:mmZ`, con la hora local de Madrid sin convertir a UTC, y con 15 minutos de margen como máximo. El nombre de una carpeta lleva solo la fecha.
-
 ## El entorno
 
-- El venv es `.venv-ft`. Edita `requirements-ft.txt`, y corre `make lock` para fijar `requirements-ft.lock.txt`. Un paquete nuevo va en el venv, nunca global.
-- Un script va en Python. El shell va solo dentro de un `Makefile` o de un bloque de comando de un README.
-- La placa es `ssh jetson`, con el usuario `jfdg`. `sudo nvpmodel` y `sudo jetson_clocks` van sin contraseña. `apt install` y el flasheo piden la contraseña al autor.
-- Escribe sin emojis.
+- El venv es `.venv-ft`, con `requirements-ft.txt` y `make lock`.
+- La placa es `ssh jetson`. `sudo nvpmodel` y `sudo jetson_clocks` van sin contraseña, y el resto de `sudo` lo corre el autor.
 
 ## El trabajo
 
-- «Continúa con la tesis» es la orden de seguir `thesis/ENCARGO.md`. Léelo entero antes de nada.
 - Un hallazgo entra en el repo antes del fin de la sesión.
 - Una fuente nueva entra en `thesis/refs.bib`.
-- La prosa de la tesis sigue `thesis/guia-de-estilo.md`, que dice también cuándo la revisa el agente.
+- La prosa de la tesis sigue `thesis/guia-de-estilo.md`.
 
-## Las skills de agente
+## Las issues
 
-- **El tracker de issues:** las issues de GitHub de `jfdg01/jetson`, con el CLI `gh`. Ver `docs/agents/issue-tracker.md`.
-- **Las labels de triage:** cada rol usa una label con su mismo nombre: `needs-info`, `ready-for-agent`, `ready-for-human` y `wontfix`. El rol `needs-triage` usa la label `needs-info`. Ver `docs/agents/triage-labels.md`.
+- El trabajo sale de las issues de GitHub, con las skills `issues` y `next-issue`. Una issue con `needs-info` pasa por su grilling, y una con `ready-for-agent` espera el `/implement` del autor.
+- Una skill que pide la etiqueta `needs-triage` usa `needs-info`.
+- El mapa #10 y sus tickets siguen `docs/agents/issue-tracker.md`.
