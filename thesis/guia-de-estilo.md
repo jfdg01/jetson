@@ -10,7 +10,7 @@ Esta guía fija la forma de la prosa de la tesis: cada nota de `thesis/notas/` y
 
 ## Los tiempos verbales
 
-- El pasado narra lo que se hizo: «se midió», «se descartó».
+- El pasado dice cómo se obtuvo un resultado: «se midió», «se descartó».
 - El presente dice lo que sigue siendo verdad («el *decode* depende del ancho de banda») y lo que muestra una figura («la Figura 1.3 muestra»).
 
 ## Las palabras
@@ -54,4 +54,3 @@ Cada URL de la lista de referencias es un enlace que se abre con un clic desde e
 
 - El agente escribe la prosa en párrafos cortos, una sección acotada cada vez, y el autor lee y edita cada párrafo.
 - El agente comprueba cada nota contra esta guía antes de su commit. En un texto del agente, el agente corrige cada fallo. En un texto del autor, el agente señala cada fallo con su línea y su regla, y no reescribe la prosa: el autor corrige.
-- Al cierre de la lectura de cada Parte, el autor relee esta guía. Una regla que no sirve se cambia o se quita, y una regla nueva entra.

@@ -14,5 +14,3 @@
 | IV | [`docs/decisions/part4-end-to-end.md`](docs/decisions/part4-end-to-end.md) | end-to-end workflow refinement (E18–E23 acquire arc, closed) |
 | V | [`docs/decisions/part5-anticipatory.md`](docs/decisions/part5-anticipatory.md) | anticipatory grounding / warm-start acquire (paused at P5.20, reopened once for P5.21) |
 | VI | [`docs/decisions/part6-flight.md`](docs/decisions/part6-flight.md) | **in progress** — closed-loop flight (P6.2-DELIVERY is the powered flagship); newest decisions here |
-
-New work is on Part VI → append to the bottom of `docs/decisions/part6-flight.md`.

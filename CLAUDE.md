@@ -1,13 +1,19 @@
 # CLAUDE.md
 
-Repo de una tesis de máster sobre LLM locales en una Jetson Orin Nano 8 GB. Los experimentos de las seis Partes están congelados. La tesis es el único entregable, y su trabajo vive en el mapa `Mapa: escribir y entregar la tesis` (#10). Corre `make test` al empezar: una suite en verde es la condición para trabajar.
+Repo de una tesis de máster sobre LLM locales en una Jetson Orin Nano 8 GB. La tesis es el único entregable, y su trabajo vive en el mapa `Mapa: escribir y entregar la tesis` (#10). Corre `make test` al empezar: una suite en verde es la condición para trabajar.
+
+## Qué entra en la tesis
+
+- Un resultado entra cuando representa al dron en vuelo: medido en la Jetson, con el vídeo a ritmo real, y con el VLM y el *tracker* cargados a la vez. Una medida sin esas condiciones entra solo como comparativa, y el texto lo dice. Lo demás se queda en `experiments/`.
+- Los resultados van en el orden que le sirve al lector, y no en el orden en que se hicieron.
+- Una corrección del autor sobre lo que quiere en la tesis entra en esta sección en el mismo turno.
 
 ## Los números de la tesis
 
 - Comprueba un veredicto en `thesis/claims.json` y `thesis/stats-report.md` antes de citarlo, con sus caveats. Varios veredictos de la Parte V son etiquetas del run, sin inferencia a su n.
 - Saca cada número del README de su campaña, `experiments/<campaign>/README.md`. Un resumen de otro doc puede estar viejo.
 - Cada número lleva su máquina, su modo de potencia, sus flags y su contexto.
-- Marca una estimación como estimación. Un resultado negativo es contenido de la tesis.
+- Marca una estimación como estimación. Un resultado negativo entra con las mismas condiciones que uno positivo.
 - La tesis defiende *maintain-and-deliver*, y no *select* (R-28, decisión del autor). Elegir entre candidatos entra como una propuesta medida, y no como un resultado.
 - Los ID de los experimentos se citan tal cual, sin renumerar.
 - Un negativo de un diseño que nunca podía llegar a alpha no es un hallazgo. `thesis/stats-report.md` marca si cada afirmación era alcanzable, y un negativo inalcanzable lleva ese caveat.

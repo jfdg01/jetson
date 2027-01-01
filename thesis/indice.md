@@ -62,7 +62,7 @@ Cada sección lleva su fuente en el repo y uno de estos estados. Una fuente que 
 
 ## 5. Resultados y discusión
 
-Una sección por Parte, en orden cronológico. Cada sección abre con su pregunta, su método propio y su veredicto, y cada número sale de `claims.json` y de `stats-report.md`. Las tres carpetas `docs/questions/`, `docs/results/` y `docs/decisions/` tienen un archivo por Parte. Las afirmaciones de una Parte salen de `jq '.claims[] | select(.part=="IV")' thesis/claims.json`.
+El orden de las secciones lo decide `recentrar-la-tesis-en-los-15-w` (#31). Cada sección abre con su pregunta, su método propio y su veredicto, y cada número sale de `claims.json` y de `stats-report.md`. Las tres carpetas `docs/questions/`, `docs/results/` y `docs/decisions/` tienen un archivo por Parte. Las afirmaciones de una Parte salen de `jq '.claims[] | select(.part=="IV")' thesis/claims.json`.
 
 La Parte III, la IV, la V y la VI se escriben por bloques, y cada bloque es una subsección con su propio estado.
 

@@ -2,11 +2,11 @@
 
 El agente escribe la tesis de máster entera, de la introducción a los anexos, tan bien como para defenderla. El autor la lee después, la cambia y la hace suya. Una sesión empieza cuando el autor dice «continúa con la tesis», y sigue sección tras sección sin preguntar.
 
-En esta rama, `feat/tesis-borrador`, este encargo gana a tres reglas del repo: la de una sección acotada cada vez de `guia-de-estilo.md`, la del approved para cada texto, y la que manda el trabajo a las issues.
+Este encargo gana a la regla de una sección acotada cada vez de `guia-de-estilo.md`. Lo que entra en la tesis lo dice la sección «Qué entra en la tesis» de `CLAUDE.md`.
 
 ## Antes de escribir
 
-1. Comprueba que la rama es `feat/tesis-borrador`, y corre `make test`.
+1. Corre `make test`.
 2. Mira `git status` y `git log -5`: una sesión cortada deja su sección a medias sin commit. Acábala.
 3. Lee `decisiones-y-puntos-flojos.md`, `guia-de-estilo.md` y `indice.md`.
 4. Toma la primera sección pendiente en este orden: capítulo 5, 4, 2, 3, 1, 6, anexos, y al final el resumen y el *summary*.
@@ -26,14 +26,12 @@ Con todas las secciones escritas, las mismas dos revisiones leen la tesis entera
 
 ## Las reglas
 
-- **Todo se queda en este ordenador.** `jfdg01/jetson` es público: esta rama no lleva push, y su texto no va a una issue, a un comentario ni a un servicio externo.
 - **Las decisiones de contenido las toma el agente.** Cada una entra en `decisiones-y-puntos-flojos.md` con su razón.
-- **Los experimentos están congelados.** El trabajo usa los datos que hay, sin correr nada en la placa. Un dato que falta se dice en el texto, y va a los puntos flojos.
-- **Los datos son enlaces a `~/jetson`.** Escribir en un archivo enlazado cambia el original. Lo nuevo va en `capitulos/`, en `figuras/` o en `/tmp`.
+- **Un dato que falta lleva una issue** con la medida que lo da.
 - **La calidad va antes que la extensión.** La tesis no tiene un mínimo de páginas.
 - **Una referencia nueva se comprueba en su fuente original**, abierta en la web, antes de entrar en `refs.bib`.
 - **Una figura nueva sale de datos del repo**, con su script y su PNG en `figuras/`, y con el texto en español.
-- **`main`, `sudo`, los datos y el dinero quedan fuera:** sin commits en `main`, sin borrar datos y sin gastos.
+- **`sudo`, los datos y el dinero quedan fuera:** sin borrar datos y sin gastos.
 
 ## El formato
 
