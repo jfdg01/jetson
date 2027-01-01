@@ -762,6 +762,31 @@ Con 640 como base se probaron cuatro cambios más:
 - **Un recorte de 512 píxeles alrededor de la última caja.** El recorte se amplía a 640 píxeles. Queda cerca de la imagen de 1.024 (35 secuencias frente a 36, con las 12 que sirvieron para elegirlo) a 2,7 veces su ritmo. Frente a la imagen completa a 640, la mejora no es significativa en las 26 secuencias reservadas para la prueba (*p* = 0,09). Queda como opción para objetivos pequeños.
 - **Un SAM2 algo mayor.** La versión *small* mantiene 34 de 38 secuencias, dos más (*p* = 0,50; con dos discordantes no podía ser significativo), y es más lenta. No se adoptó.
 
+#### Otros *trackers* en la placa
+
+Las pruebas anteriores usan solo SAM2 *tiny* o *small*. Un barrido posterior a los experimentos de las seis Partes comparó en la Jetson (15 W, relojes fijados, PyTorch) SAM2 *tiny* con SAMURAI, DAM4SAM y AsymTrack-B. Usó 30 secuencias enteras de UAV123, de hasta 3.085 imágenes, con la caja verdadera al inicio y sin el VLM en marcha. Es una caracterización de la placa: no tuvo un criterio general fijado antes, y queda fuera del catálogo de afirmaciones. Sus *p* llevan la corrección de Holm solo dentro de cada grupo de comparaciones.
+
+Cada *tracker* se midió de dos formas. Sin ritmo, procesa todas las imágenes, tarde lo que tarde. A ritmo real, el vídeo avanza a 30 imágenes por segundo, el *tracker* salta las que no alcanza y la caja anterior se mantiene hasta que llega la siguiente. La extrapolación mueve esa caja con la velocidad de las dos últimas respuestas. La [[tab-5-27]] usa las 25 secuencias comunes a todas las filas.
+
+<!-- caption: Trackers en la Jetson (15 W, relojes fijados, PyTorch) en 25 secuencias enteras de UAV123, con la caja verdadera al inicio. El IoU es la mediana entre secuencias del IoU medio de cada una. El tamaño de AsymTrack-B es el de su zona de búsqueda. -->
+
+| *Tracker* | Entrada (píxeles) | Tiempo por imagen (ms) | IoU sin ritmo | IoU a ritmo real | IoU a ritmo real, con extrapolación |
+|---|---|---|---|---|---|
+| SAM2 | imagen completa, 640 | 180,7 | 0,701 | 0,308 | 0,525 |
+| SAMURAI | imagen completa, 640 | 189,1 | 0,747 | 0,295 | 0,523 |
+| DAM4SAM | imagen completa, 640 | 212,8 | 0,733 | 0,270 | 0,506 |
+| SAM2 | recorte de 640 | 159,3 | 0,785 | 0,344 | 0,604 |
+| SAM2 | recorte de 512 | 100,7 | 0,761 | 0,439 | 0,634 |
+| AsymTrack-B | recorte variable, 384 | 29,4 | 0,775 | 0,713 | 0,733 |
+
+**SAMURAI y DAM4SAM rinden de forma parecida.** Usan los mismos pesos de SAM2.1 *tiny* y cambian la memoria. En la comparación emparejada sin ritmo no se aprecia una diferencia a 640 píxeles (29 secuencias; diferencia mediana de DAM4SAM menos SAMURAI de −0,005; *p* = 0,61) ni a 768 (30 secuencias; −0,001; *p* = 0,61). A 960 píxeles gana DAM4SAM por 0,008 (21 de 30; *p* = 0,035), con 407 ms por imagen frente a 381. Ninguno de los dos corrige el límite de SAM2 en esta placa, que es el tiempo.
+
+**AsymTrack-B sostiene el ritmo del vídeo.** Sin ritmo no se aprecia una diferencia con SAM2 sobre el recorte de 512 (30 secuencias; diferencia mediana de −0,009; gana en 14). A 30 imágenes por segundo lo supera en 20 de 25, con una diferencia mediana de 0,168 (*p* = 0,0039), que baja a 0,082 con la extrapolación (*p* = 0,039). El criterio escrito para esta comparación pedía ganar en tres de las cuatro velocidades probadas, de 15 a 120 imágenes por segundo, con la extrapolación y sin ella. Se cumplió en las cuatro sin extrapolación y solo en dos con ella, así que la comparación no supera su criterio. Las 25 secuencias favorecen además a AsymTrack-B: faltan las cinco de 720 × 480 píxeles, donde el recorte de 512 no cabe y el IoU de AsymTrack-B sin ritmo va de 0,058 a 0,437.
+
+**La pérdida sigue sin una señal fiable.** En las 33 secuencias de UAV123 con ausencias del objetivo, la confianza de AsymTrack-B separa las imágenes con objetivo y sin él con un área bajo la curva ROC de 0,711, donde 0,5 equivale al azar. Con DAM4SAM a 640 píxeles se probó a retirar la caja cuando la confianza baja respecto a las imágenes recientes. Al fijar los umbrales con 32 secuencias y evaluar la restante, mejora en 18 de 33, y la mejora no es significativa (*p* = 0,058).
+
+El resto de la tesis mantiene el objetivo con SAM2 porque sus pruebas son anteriores a este barrido. AsymTrack-B es la alternativa que más acerca el seguimiento al ritmo de la cámara en esta placa. Faltan su consumo, su coste con el VLM trabajando a la vez y la comparación con la configuración final de SAM2, que usa TensorRT.
+
 #### Señalar además de describir
 
 La última prueba, también en la Jetson, cambia la forma de pedir el objetivo: el operador lo señala con un punto en la imagen, además de describirlo. El VLM recibe la misma frase y un recorte alrededor de ese punto. El punto es el centro de la caja verdadera, así que equivale a un operador que no se equivoca. En las 26 escenas de la Parte anterior, señalar acierta el objetivo en 24 y el segundo objeto en 26, y la frase sola, en 22 y 24. Las diferencias no son significativas (*p* = 0,63 y *p* = 0,50), y con tan pocas discordantes no podían serlo. Estos recuentos no se comparan con los de la [[tab-5-22]]: aquí el objeto se localiza en la imagen de la orden, y no se mide el flujo completo con las cajas guardadas.
@@ -772,6 +797,7 @@ La última prueba, también en la Jetson, cambia la forma de pedir el objetivo: 
 - **Durante la espera se pierden a la vez la caja y la vista.** En 22 de 25 vuelos en frío, el objetivo ya había salido de la imagen al llegar la caja, con un tráfico unas 2,3 veces más rápido de lo configurado.
 - **La localización del VLM dentro de este lazo queda sin demostrar.** Desde arriba y a 45 m, el modelo no distinguió el objetivo entre otros vehículos.
 - **Mantener cuesta 5,65 W y no se degrada en 300 s.** Se midió a 640 píxeles con PyTorch.
+- **SAM2 no alcanza el ritmo de la cámara en la placa, y AsymTrack-B sí.** A 30 imágenes por segundo, el *tracker* ligero conserva mejor la caja en 20 de 25 secuencias. No se ha medido junto al VLM.
 - **La configuración final no ha volado.** Es SAM2 *tiny* a 640 píxeles, con el codificador en TensorRT y 16 imágenes de memoria. Los vuelos se hicieron a 1.024 con PyTorch, y el consumo de la configuración final no se midió.
 
 ### La discusión de conjunto
@@ -788,7 +814,7 @@ El acierto sigue siendo un límite en otros casos. El modelo falla en los objeto
 
 #### Una caja previa a la orden supera a una posterior
 
-Tener la caja antes de la orden, en lugar de calcularla después, se midió en dos diseños, resumidos en la [[tab-5-27]]. En los dos, la condición que tiene la caja en el momento de la orden supera a la que la calcula después. En ambos, los pares discordantes van todos en la misma dirección. Los de los vídeos se cuentan tras corregir los que comparten origen.
+Tener la caja antes de la orden, en lugar de calcularla después, se midió en dos diseños, resumidos en la [[tab-5-28]]. En los dos, la condición que tiene la caja en el momento de la orden supera a la que la calcula después. En ambos, los pares discordantes van todos en la misma dirección. Los de los vídeos se cuentan tras corregir los que comparten origen.
 
 <!-- caption: Comparaciones entre tener la caja antes de la orden, que llega a los 8 s, y calcularla después. SAM2 en la RTX 3090, con el ritmo limitado. La p de Holm se da dentro de su Parte y en toda la tesis. -->
 
@@ -805,7 +831,7 @@ La diferencia es grande por dos razones, y solo una es el retraso. La otra es el
 
 Tener la caja antes de la orden exige conservarla. Las medidas de esa capacidad, de su consumo y de su ritmo proceden de configuraciones distintas, y ninguna reúne las tres:
 
-- **La duración.** SAM2 tiene la caja sobre el objetivo a los 24 s en 24 de 25 secuencias, con la caja verdadera al inicio. Trabajó a 1.024 píxeles en la RTX 3090, limitado a 6,15 imágenes por segundo.
+- **La duración.** SAM2 tiene la caja sobre el objetivo a los 24 s en 24 de 25 secuencias, con la caja verdadera al inicio. Trabajó a 1.024 píxeles en la RTX 3090, limitado a 6,15 imágenes por segundo. En la Jetson se siguieron secuencias enteras, con otros tamaños y otra medida (sección 5.6).
 - **El consumo.** En la Jetson, a 640 píxeles y con PyTorch, mantener cuesta 5,65 W más que el reposo. El servidor del VLM estaba parado.
 - **El ritmo.** En la Jetson, a 640 píxeles y con TensorRT, SAM2 procesa 6,88 imágenes por segundo. Con el VLM trabajando a la vez, el ritmo baja: a 1.024 píxeles quedó en menos de la mitad.
 
@@ -829,7 +855,7 @@ Esta sección reúne los límites que afectan a más de un resultado. Los de cad
 
 El catálogo de afirmaciones de la tesis contiene 77, y 45 tienen una prueba con un valor de *p*. De las otras 32, 12 son descriptivas, 12 no tenían un criterio fijado antes y solo llevan un intervalo, 3 no tuvieron pares discordantes, 3 no tienen datos utilizables y 2 conservan solo agregados. De las 45, 12 son significativas con la corrección de Holm entre las pruebas de su Parte, y 11, con la corrección en toda la tesis. La que solo lo es dentro de su Parte es la prueba de que la exportación de la segunda Parte conserva el acierto.
 
-La corrección por Parte se justifica porque cada una responde a una pregunta distinta, con sus criterios escritos por separado. Se eligió, sin embargo, después de ver los dos recuentos. Por eso la [[tab-5-27]] da las dos *p*.
+La corrección por Parte se justifica porque cada una responde a una pregunta distinta, con sus criterios escritos por separado. Se eligió, sin embargo, después de ver los dos recuentos. Por eso la [[tab-5-28]] da las dos *p*.
 
 - **Las muestras son pequeñas.** Los resultados principales de las Partes IV a VI usan 25 casos. Basta para ver diferencias grandes, y no para descartar las pequeñas.
 - **Diez pruebas no podían ser significativas.** Con su tamaño, ningún resultado posible llegaba a 0,05. Sus fallos no se presentan como hallazgos.
@@ -842,7 +868,7 @@ La corrección por Parte se justifica porque cada una responde a una pregunta di
 #### La validez interna
 
 - **Las máquinas se mezclan.** De las 77 afirmaciones, 7 se midieron enteras en la Jetson, 17 en la RTX 3090 y 51 combinan las dos; 2 no tienen máquina asignada. Lo habitual en las Partes IV y V es el VLM en la placa y SAM2 en la RTX 3090.
-- **SAM2 fue más rápido que en la placa.** A 1.024 píxeles y sin TensorRT, la placa procesa 2,69 imágenes por segundo en la mejor de sus medidas. Las simulaciones de la cuarta Parte lo ejecutaron sin límite, a unas 20, y los vídeos de las Partes IV y V, a 6,15. La velocidad máxima de 2,5 m/s y los resultados de vídeo no se repitieron al ritmo de la placa, salvo el reanclaje en secuencias difíciles. Los vuelos de la sexta Parte sí lo usan, y son otro experimento.
+- **SAM2 fue más rápido que en la placa.** A 1.024 píxeles y sin TensorRT, la placa procesa 2,69 imágenes por segundo en la mejor de sus medidas. Las simulaciones de la cuarta Parte lo ejecutaron sin límite, a unas 20, y los vídeos de las Partes IV y V, a 6,15. La velocidad máxima de 2,5 m/s y los resultados de vídeo no se repitieron al ritmo de la placa, salvo el reanclaje en secuencias difíciles. Los vuelos de la sexta Parte sí lo usan, y son otro experimento. El barrido de *trackers* de la sección 5.6 también corre en la placa a ritmo real, y no incluye la espera del VLM.
 - **El arranque en caliente tuvo más tiempo del real.** El programa recorre las imágenes anteriores a la orden sin contar el reloj. La placa necesitaría unos 12 s antes de la orden, y no los 8 s de la prueba (estimación).
 - **La condición en frío parte con desventaja.** SAM2 empieza con una caja vieja en los vídeos, y el dron espera inmóvil en los vuelos. Las dos elecciones agrandan la diferencia.
 - **La caja verdadera sustituye al VLM en varias pruebas.** Ocurre en los vuelos, en la duración del seguimiento y en el recorte. Esas pruebas miden la pieza siguiente con una localización perfecta, y el sistema real tendría además los errores del modelo.
@@ -867,7 +893,7 @@ La corrección por Parte se justifica porque cada una responde a una pregunta di
 - **La placa y el modelo son uno.** Los tiempos valen para una Jetson Orin Nano de 8 GB a 15 W con los relojes fijados. Un modelo más rápido u otra placa cambian el tamaño de la espera, y con él la ventaja de tener la caja a tiempo.
 - **El lenguaje se ha usado poco.** Las frases de los vídeos son genéricas, como «the car», y las expresiones complejas solo se midieron en imágenes sueltas de RefDrone. Todas están en inglés. No se midió el español ni ningún otro idioma.
 
-La [[tab-5-28]] resume hacia dónde empuja cada amenaza en los resultados principales.
+La [[tab-5-29]] resume hacia dónde empuja cada amenaza en los resultados principales.
 
 <!-- caption: Sentido del sesgo de las amenazas principales. -->
 

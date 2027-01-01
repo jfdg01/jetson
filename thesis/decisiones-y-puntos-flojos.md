@@ -53,7 +53,7 @@ Cada una lleva su razón y la alternativa.
 - 1.3 y 5.7: la tesis central es «un modelo lento a bordo puede iniciar un seguimiento si su respuesta se prepara antes de la orden y otro modelo más rápido la mantiene». La alternativa era defender un sistema completo, que no se ha probado.
 - 1.3: hay cuatro resultados y un método. La selección entre dos objetos se nombra aparte, como una propuesta medida.
 - 2: la búsqueda de antecedentes se presenta como no sistemática, porque no hay un registro de los trabajos descartados.
-- 2.3 y 5.4: `2026-07-28-tracker-capacity-sweep` queda fuera de los resultados. No tiene criterio previo ni entrada en `claims.json`.
+- 2.3 y 5.6: `2026-07-28-tracker-capacity-sweep` entra como una caracterización de la placa, sin criterio general previo ni entrada en `claims.json`. El texto usa las notas 1 a 28. Los valores de la tabla de *trackers* son un cálculo sobre los JSON de `raw/`, con las 25 secuencias comunes.
 - 3.2: una tabla une cada objetivo con su medida y su criterio, para que la 6.1 pueda responder a cada uno.
 - 4.8 y anexos: `2026-07-14-autoresearch-run` queda fuera. Es organización del trabajo, y no da un resultado.
 - 6.1: OE1 se responde con «caben, y los medidos en la placa no localizan», y solo para los modelos de la primera Parte. Qwen2-VL-2B sin ajuste llegó al 30,3 % en la RTX 3090.
