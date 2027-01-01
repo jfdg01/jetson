@@ -5,7 +5,8 @@ Repo de una tesis de máster sobre LLM locales en una Jetson Orin Nano 8 GB. El 
 ## Qué entra en la tesis
 
 - La aplicación es el centro de la tesis. Un experimento entra para justificar una decisión de la aplicación, también con un resultado negativo.
-- Una medida que depende de la RTX 3090 se queda en `experiments/`.
+- Una medida que depende de la RTX 3090 se queda en `experiments/`. Una decisión de la aplicación que se apoya en ella se mide otra vez en la placa, sin dar por bueno el resultado de la 3090.
+- La tesis es un proyecto de ingeniería, con sus requisitos y sus historias de usuario.
 - Un resultado entra cuando representa al dron en vuelo: medido en la Jetson, con el vídeo a ritmo real, y con el VLM y el *tracker* cargados a la vez. Una medida sin esas condiciones entra solo como comparativa, y el texto lo dice. Lo demás se queda en `experiments/`.
 - Los resultados van en el orden que le sirve al lector, y no en el orden en que se hicieron.
 - Una corrección del autor sobre lo que quiere en la tesis entra en esta sección en el mismo turno.
