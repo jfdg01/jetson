@@ -344,13 +344,12 @@ El detector tarda 264 ms por imagen, y el modelo, 4.216 ms de cómputo, 16 vec
 
 #### Lo que esta Parte deja decidido
 
-La latencia del modelo organiza el resto de la tesis. Esta Parte deja una decisión de diseño, tres resultados y una pregunta abierta:
+La latencia del modelo organiza el resto de la tesis. Esta Parte deja una decisión de diseño y tres resultados:
 
 - **El sistema se diseña con dos niveles.** El modelo localiza en segundos, el *tracker* conserva la caja, y una pérdida lanza la readquisición. La detección de esa pérdida no se midió aquí, y en el primer fallo del recorte no funcionó.
 - **La adquisición usa la imagen completa a 1.024 píxeles.** Cuesta 4,4 s por respuesta con un acierto del 63 %.
 - **El reanclaje usa un recorte.** Cuesta 1,9 s en la placa. Su 85 % parte de una caja verdadera, y es una estimación favorable. Con derivas de media caja y de una caja entera, el modelo sin exportar, en la RTX 3090, acierta más que conservar la última caja.
 - **Un reanclaje no sube el acierto de una caja bien puesta.** Con una deriva artificial de hasta un cuarto de caja, conservarla acierta más que volver a preguntar al modelo.
-- **La permanencia de la identidad queda sin medir en vídeo real.** Con cajas perfectas, un seguimiento sin memoria de apariencia ya se confunde en un cruce.
 
 La Parte siguiente une las piezas, sustituye el *tracker* por uno que mira la imagen y mide lo que tarda el sistema en ponerse detrás del objetivo.
 
@@ -760,11 +759,11 @@ Con 640 como base se probaron cuatro cambios más:
 - **El codificador en TensorRT.** El ritmo sube de 5,76 a 6,88 imágenes por segundo, un 19,5 %, con el mismo número de secuencias mantenidas, 32 de 38. Se adoptó. La comprobación previa pedía un IoU de 0,99 entre las máscaras con TensorRT y sin él tras 24 pasos, y dio 0,84. En el primer paso son iguales, y la diferencia crece en una de las tres secuencias. La prueba siguió con esa excepción anotada, porque el acierto se mide después contra la caja verdadera.
 - **Menos imágenes en memoria.** SAM2 solo usa las últimas imágenes guardadas. Con 16, la salida es idéntica a la de guardar 100, y se liberan unos 670 MB. Los vuelos guardaban 32, así que en ese caso el ahorro es menor.
 - **Un recorte de 512 píxeles alrededor de la última caja.** El recorte se amplía a 640 píxeles. Queda cerca de la imagen de 1.024 (35 secuencias frente a 36, con las 12 que sirvieron para elegirlo) a 2,7 veces su ritmo. Frente a la imagen completa a 640, la mejora no es significativa en las 26 secuencias reservadas para la prueba (*p* = 0,09). Queda como opción para objetivos pequeños.
-- **Un SAM2 algo mayor.** La versión *small* mantiene 34 de 38 secuencias, dos más (*p* = 0,50; con dos discordantes no podía ser significativo), y es más lenta. No se adoptó.
+- **Un SAM2 algo mayor.** La versión *small* mantiene 34 de 38 secuencias, dos más (*p* = 0,50; con dos discordantes no podía ser significativo), y es más lenta. No se adoptó. La versión *base_plus* cabe en la memoria junto al VLM, pero tarda 241,8 ms por imagen, unas 4 imágenes por segundo, y se descartó por lenta.
 
 #### Otros *trackers* en la placa
 
-Las pruebas anteriores usan solo SAM2 *tiny* o *small*. Un barrido posterior a los experimentos de las seis Partes comparó en la Jetson (15 W, relojes fijados, PyTorch) SAM2 *tiny* con SAMURAI, DAM4SAM y AsymTrack-B. Usó 30 secuencias enteras de UAV123, de hasta 3.085 imágenes, con la caja verdadera al inicio y sin el VLM en marcha. Es una caracterización de la placa: no tuvo un criterio general fijado antes, y queda fuera del catálogo de afirmaciones. Sus *p* llevan la corrección de Holm solo dentro de cada grupo de comparaciones.
+Las pruebas de acierto anteriores usan solo SAM2 *tiny* o *small*. Un barrido posterior a los experimentos de las seis Partes comparó en la Jetson (15 W, relojes fijados, PyTorch) SAM2 *tiny* con SAMURAI, DAM4SAM y AsymTrack-B. Usó 30 secuencias enteras de UAV123, de hasta 3.085 imágenes, con la caja verdadera al inicio y sin el VLM en marcha. Es una caracterización de la placa: no tuvo un criterio general fijado antes, y queda fuera del catálogo de afirmaciones. Sus *p* llevan la corrección de Holm solo dentro de cada grupo de comparaciones.
 
 Cada *tracker* se midió de dos formas. Sin ritmo, procesa todas las imágenes, tarde lo que tarde. A ritmo real, el vídeo avanza a 30 imágenes por segundo, el *tracker* salta las que no alcanza y la caja anterior se mantiene hasta que llega la siguiente. La extrapolación mueve esa caja con la velocidad de las dos últimas respuestas. La [[tab-5-27]] usa las 25 secuencias comunes a todas las filas.
 
