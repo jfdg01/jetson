@@ -1,13 +1,3 @@
-% Bibliografia del TFM. Generada 2026-07-21 a partir de SOURCES.md.
-%
-% CONVENCION: toda entrada marcada con "% VERIFICAR" tiene algun campo que NO
-% se ha comprobado contra la fuente primaria (normalmente el numero de arXiv, el
-% ano o la lista de autores). Antes de entregar, abrir el enlace y corregir.
-% Se marcan explicitamente en lugar de omitirlas para que la falta sea visible
-% en el .bib y no se cuele una cita inventada en el documento final.
-
-% ---------------------------------------------------------------- modelos base
-
 @article{wang2024qwen2vl,
   title   = {Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution},
   author  = {Wang, Peng and Bai, Shuai and Tan, Sinan and Wang, Shijie and Fan, Zhihao and Bai, Jinze and Chen, Keqin and Liu, Xuejing and Wang, Jialin and Ge, Wenbin and Fan, Yang and Dang, Kai and Du, Mengfei and Ren, Xuancheng and Men, Rui and Liu, Dayiheng and Zhou, Chang and Zhou, Jingren and Lin, Junyang},
@@ -18,7 +8,7 @@
 
 @article{ravi2024sam2,
   title   = {SAM 2: Segment Anything in Images and Videos},
-  author  = {Ravi, Nikhila and Gabeur, Valentin and Hu, Yuan-Ting and Hu, Ronghang and Ryali, Chaitanya and Ma, Tengyu and Khedr, Haitham and R{\"a}dle, Roman and Rolland, Chloe and Gustafson, Laura and Mintun, Eric and Pan, Junting and Alwala, Kalyan Vasudev and Carion, Nicolas and Wu, Chao-Yuan and Girshick, Ross and Doll{\'a}r, Piotr and Feichtenhofer, Christoph},
+  author  = {Ravi, Nikhila and Gabeur, Valentin and Hu, Yuan-Ting and Hu, Ronghang and Ryali, Chaitanya and Ma, Tengyu and Khedr, Haitham and Rädle, Roman and Rolland, Chloe and Gustafson, Laura and Mintun, Eric and Pan, Junting and Alwala, Kalyan Vasudev and Carion, Nicolas and Wu, Chao-Yuan and Girshick, Ross and Dollár, Piotr and Feichtenhofer, Christoph},
   journal = {arXiv preprint arXiv:2408.00714},
   year    = {2024},
   url     = {https://arxiv.org/abs/2408.00714}
@@ -48,58 +38,117 @@
   url       = {https://arxiv.org/abs/2106.09685}
 }
 
-% ------------------------------------------------- arms del bake-off de VLM (P2)
-
-@misc{opengvlab2025internvl3,
-  title        = {InternVL3-2B},
-  author       = {{OpenGVLab}},
-  howpublished = {\url{https://huggingface.co/OpenGVLab/InternVL3-2B-hf}},
-  year         = {2025},
-  note         = {Arm A del bake-off de backbone, experiments/2026-06-30-vlm-backbone-bakeoff}
+@article{marafioti2025smolvlm,
+  title   = {SmolVLM: Redefining small and efficient multimodal models},
+  author  = {Marafioti, Andrés and Zohar, Orr and Farré, Miquel and Noyan, Merve and Bakouch, Elie and Cuenca, Pedro and Zakka, Cyril and Ben Allal, Loubna and Lozhkov, Anton and others},
+  journal = {arXiv preprint arXiv:2504.05299},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2504.05299}
 }
 
-@misc{qwen2025qwen25vl,
-  title        = {Qwen2.5-VL-3B-Instruct},
-  author       = {{Qwen Team}},
-  howpublished = {\url{https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct}},
-  year         = {2025},
-  note         = {Arm B del bake-off; su ROI colapso al 33\%}
+@article{grattafiori2024llama3,
+  title   = {The Llama 3 Herd of Models},
+  author  = {Grattafiori, Aaron and Dubey, Abhimanyu and Jauhri, Abhinav and others},
+  journal = {arXiv preprint arXiv:2407.21783},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2407.21783}
 }
 
-@misc{google2024paligemma2,
-  title        = {PaliGemma 2 (3B, pt-448)},
-  author       = {{Google}},
-  howpublished = {\url{https://huggingface.co/google/paligemma2-3b-pt-448}},
-  year         = {2024},
-  note         = {Arm C del bake-off}
+@article{qwen2024qwen25,
+  title   = {Qwen2.5 Technical Report},
+  author  = {{Qwen Team}},
+  journal = {arXiv preprint arXiv:2412.15115},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2412.15115}
 }
 
-@misc{microsoft2024florence2,
-  title        = {Florence-2-large},
-  author       = {{Microsoft}},
-  howpublished = {\url{https://huggingface.co/microsoft/Florence-2-large}},
-  year         = {2024},
-  note         = {Arm D del bake-off; cancelado sin ejecutar}
+@article{gemma2024gemma2,
+  title   = {Gemma 2: Improving Open Language Models at a Practical Size},
+  author  = {{Gemma Team}},
+  journal = {arXiv preprint arXiv:2408.00118},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2408.00118}
+}
+
+@article{gemma2025gemma3,
+  title   = {Gemma 3 Technical Report},
+  author  = {{Gemma Team}},
+  journal = {arXiv preprint arXiv:2503.19786},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2503.19786}
+}
+
+@article{abdin2024phi3,
+  title   = {Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone},
+  author  = {Abdin, Marah and Aneja, Jyoti and Awadalla, Hany and others},
+  journal = {arXiv preprint arXiv:2404.14219},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2404.14219}
+}
+
+@article{jiang2023mistral,
+  title   = {Mistral 7B},
+  author  = {Jiang, Albert Q. and Sablayrolles, Alexandre and Mensch, Arthur and others},
+  journal = {arXiv preprint arXiv:2310.06825},
+  year    = {2023},
+  url     = {https://arxiv.org/abs/2310.06825}
+}
+
+@article{opengvlab2025internvl3,
+  title   = {InternVL3: Exploring Advanced Training and Test-Time Recipes for Open-Source Multimodal Models},
+  author  = {Zhu, Jinguo and Wang, Weiyun and Chen, Zhe and Liu, Zhaoyang and Ye, Shenglong and Gu, Lixin and Tian, Hao and Duan, Yuchen and others},
+  journal = {arXiv preprint arXiv:2504.10479},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2504.10479}
+}
+
+@article{qwen2025qwen25vl,
+  title   = {Qwen2.5-VL Technical Report},
+  author  = {Bai, Shuai and Chen, Keqin and Liu, Xuejing and Wang, Jialin and Ge, Wenbin and Song, Sibo and Dang, Kai and Wang, Peng and others},
+  journal = {arXiv preprint arXiv:2502.13923},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2502.13923}
+}
+
+@article{google2024paligemma2,
+  title   = {PaliGemma 2: A Family of Versatile VLMs for Transfer},
+  author  = {Steiner, Andreas and Susano Pinto, André and Tschannen, Michael and Keysers, Daniel and Wang, Xiao and Bitton, Yonatan and Gritsenko, Alexey and Minderer, Matthias and others},
+  journal = {arXiv preprint arXiv:2412.03555},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2412.03555}
+}
+
+@inproceedings{microsoft2024florence2,
+  title   = {Florence-2: Advancing a Unified Representation for a Variety of Vision Tasks},
+  author  = {Xiao, Bin and Wu, Haiping and Xu, Weijian and Dai, Xiyang and Hu, Houdong and Lu, Yumao and Zeng, Michael and Liu, Ce and Yuan, Lu},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages   = {4818--4829},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2311.06242}
 }
 
 @misc{hf2025smolvlm2,
-  title        = {SmolVLM2-500M-Video-Instruct},
+  title        = {SmolVLM2-500M-Video-Instruct: ficha del modelo},
   author       = {{Hugging Face TB}},
   howpublished = {\url{https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct}},
-  year         = {2025},
-  note         = {Arm E del bake-off}
+  year         = {2025}
 }
 
-% ------------------------------------------------------------------- datasets
+@inproceedings{refdrone,
+  title   = {RefDrone: A Challenging Benchmark for Referring Expression Comprehension in Drone Scenes},
+  author  = {Sun, Zhichao and Liu, Yepeng and Su, Zhiling and Zhu, Huachao and Gu, Yuliang and Zou, Yuda and Liu, Zelong and Xia, Gui-Song and Du, Bo and Xu, Yongchao},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition, Findings Track (CVPRF)},
+  pages   = {1752--1762},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2502.00392}
+}
 
-% VERIFICAR: autores, ano y venue de RefDrone. Solo se ha confirmado el
-% identificador del dataset en Hugging Face, no la publicacion asociada.
-@misc{refdrone,
-  title        = {RefDrone: A Referring Expression Comprehension Dataset for Drone Scenes},
-  author       = {{Sun et al.}},
-  howpublished = {\url{https://huggingface.co/datasets/sunzc-sunny/RefDrone}},
-  year         = {2025},
-  note         = {VERIFICAR cita primaria. Benchmark de grounding de Partes II y III}
+@inproceedings{yu2016refcoco,
+  title     = {Modeling Context in Referring Expressions},
+  author    = {Yu, Licheng and Poirson, Patrick and Yang, Shan and Berg, Alexander C. and Berg, Tamara L.},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2016},
+  url       = {https://arxiv.org/abs/1608.00272}
 }
 
 @inproceedings{mueller2016uav123,
@@ -108,40 +157,33 @@
   booktitle = {European Conference on Computer Vision (ECCV)},
   year      = {2016},
   url       = {https://cemse.kaust.edu.sa/ivul/uav123},
-  note      = {Video real con GT por frame a 30 fps; base de la evaluacion de Partes IV y V}
 }
 
 @article{zhu2021visdrone,
   title   = {Detection and Tracking Meet Drones Challenge},
   author  = {Zhu, Pengfei and Wen, Longyin and Du, Dawei and Bian, Xiao and Fan, Heng and Hu, Qinghua and Ling, Haibin},
   journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
-  year    = {2021},
+  volume  = {44},
+  number  = {11},
+  pages   = {7380--7399},
+  year    = {2022},
   url     = {https://github.com/VisDrone/VisDrone-Dataset},
-  note    = {Aporta la imagen sobre la que RefDrone anota (CC BY-NC-SA 3.0, uso academico).
-             Clips nadir usados tambien en la pestana del demo}
 }
 
-% VERIFICAR: hay una inconsistencia real. La fuente interna lo atribuye a AAAI 2025,
-% pero el identificador arXiv 2511.21053 corresponde a noviembre de 2025, posterior
-% a esa edicion. Comprobar cual de los dos campos esta mal antes de citarlo.
-@misc{aerialmind,
-  title        = {AerialMind},
-  author       = {Liang and others},
-  howpublished = {\url{https://arxiv.org/abs/2511.21053}},
-  year         = {2025},
-  note         = {VERIFICAR venue y ano. 186 pistas usadas para la evaluacion zero-shot
-                  del arrastre (0,849 IoU@0,25 en la RTX 3090 a image\_size 1024)}
+@inproceedings{aerialmind,
+  title   = {{AerialMind}: Towards Referring Multi-Object Tracking in {UAV} Scenarios},
+  author  = {Chen, Chenglizhao and Liang, Shaofeng and Guan, Runwei and Sun, Xiaolou and Zhao, Haocheng and Jiang, Haiyun and Huang, Tao and Ding, Henghui and Han, Qing-Long},
+  booktitle = {AAAI Conference on Artificial Intelligence},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2511.21053}
 }
-
-% ---------------------------------------------------------- simulacion y vuelo
 
 @inproceedings{dosovitskiy2017carla,
   title     = {{CARLA}: An Open Urban Driving Simulator},
-  author    = {Dosovitskiy, Alexey and Ros, German and Codevilla, Felipe and L{\'o}pez, Antonio and Koltun, Vladlen},
+  author    = {Dosovitskiy, Alexey and Ros, German and Codevilla, Felipe and López, Antonio and Koltun, Vladlen},
   booktitle = {Conference on Robot Learning (CoRL)},
   year      = {2017},
   url       = {https://arxiv.org/abs/1711.03938},
-  note      = {Version 0.9.16 usada como renderer esclavo de pose en la Parte VI}
 }
 
 @misc{gazebo2024harmonic,
@@ -149,15 +191,13 @@
   author       = {{Open Robotics}},
   howpublished = {\url{https://gazebosim.org/docs/harmonic}},
   year         = {2024},
-  note         = {Renderer previo, sustituido por CARLA en P6.1}
 }
 
 @misc{ardupilot,
-  title        = {ArduPilot: ArduCopter SITL},
+  title        = {ArduPilot},
   author       = {{ArduPilot Development Team}},
   howpublished = {\url{https://ardupilot.org}},
   year         = {2025},
-  note         = {Fisica del vehiculo en el banco de vuelo de la Parte VI}
 }
 
 @article{jiang2025dronepipeline,
@@ -166,17 +206,13 @@
   journal = {arXiv preprint arXiv:2506.11400},
   year    = {2025},
   url     = {https://arxiv.org/abs/2506.11400},
-  note    = {Referencia metodologica: nombra la etapa SIL que ocupa la Parte VI. Sin cifras tomadas}
 }
-
-% ------------------------------------------------------- runtime y despliegue
 
 @misc{llamacpp,
   title        = {llama.cpp},
   author       = {Gerganov, Georgi and {contributors}},
   howpublished = {\url{https://github.com/ggml-org/llama.cpp}},
   year         = {2025},
-  note         = {Runtime de inferencia en la Jetson; cuantizacion GGUF Q8\_0}
 }
 
 @misc{tensorrt,
@@ -184,10 +220,7 @@
   author       = {{NVIDIA}},
   howpublished = {\url{https://developer.nvidia.com/tensorrt}},
   year         = {2025},
-  note         = {Export fp16 del encoder de SAM2 (E1): 4.89 -> 6.15 FPS co-residente}
 }
-
-% --------------------------------------------- palancas evaluadas y falsadas
 
 @inproceedings{conde2022swin2sr,
   title     = {Swin2SR: SwinV2 Transformer for Compressed Image Super-Resolution and Restoration},
@@ -195,7 +228,6 @@
   booktitle = {European Conference on Computer Vision (ECCV) Workshops},
   year      = {2022},
   url       = {https://arxiv.org/abs/2209.11345},
-  note      = {Rechazado: pierde frente a LANCZOS gratuito (+1331 ms, peor IoU)}
 }
 
 @inproceedings{subramanian2022reclip,
@@ -204,7 +236,6 @@
   booktitle = {Annual Meeting of the Association for Computational Linguistics (ACL)},
   year      = {2022},
   url       = {https://arxiv.org/abs/2204.05991},
-  note      = {Metodo IPS de scoring de propuestas; falsado en diseno sobre crops aereos de 16-100 px}
 }
 
 @inproceedings{shtedritski2023redcircle,
@@ -213,31 +244,34 @@
   booktitle = {International Conference on Computer Vision (ICCV)},
   year      = {2023},
   url       = {https://arxiv.org/abs/2304.06712},
-  note      = {Prompt visual de circulo rojo tras la variante circlectx (P5.4, brazo secundario)}
 }
 
-% ------------------------------------------------------------------ surveys
-
-@misc{survey2025rssr,
-  title        = {Advancing Image Super-resolution Techniques in Remote Sensing: A Comprehensive Survey},
-  howpublished = {\url{https://arxiv.org/abs/2505.23248}},
-  year         = {2025}
+@article{survey2025rssr,
+  title   = {Advancing Image Super-resolution Techniques in Remote Sensing: A Comprehensive Survey},
+  author  = {Qi, Yunliang and Lou, Meng and Liu, Yimin and Li, Lu and Yang, Zhen and Nie, Wen},
+  journal = {arXiv preprint arXiv:2505.23248},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2505.23248}
 }
 
-@misc{survey2025smallobject,
-  title        = {Small Object Detection: A Comprehensive Survey on Challenges, Techniques and Real-World Applications},
-  howpublished = {\url{https://arxiv.org/abs/2503.20516}},
-  year         = {2025}
+@article{survey2025smallobject,
+  title   = {Small Object Detection: A Comprehensive Survey on Challenges, Techniques and Real-World Applications},
+  author  = {Nikouei, Mahya and Baroutian, Bita and Nabavi, Shahabedin and Taraghi, Fateme and Aghaei, Atefe and Sajedi, Ayoob and Ebrahimi Moghaddam, Mohsen},
+  journal = {Intelligent Systems with Applications},
+  volume  = {27},
+  pages   = {200561},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2503.20516}
 }
 
 @article{xiao2023ediffsr,
   title   = {EDiffSR: An Efficient Diffusion Probabilistic Model for Remote Sensing Image Super-Resolution},
+  author  = {Xiao, Yi and Yuan, Qiangqiang and Jiang, Kui and He, Jiang and Jin, Xianyu and Zhang, Liangpei},
   journal = {arXiv preprint arXiv:2310.19288},
   year    = {2023},
   url     = {https://arxiv.org/abs/2310.19288}
 }
 
-% VERIFICAR
 @inproceedings{minderer2023owlv2,
   title     = {Scaling Open-Vocabulary Object Detection},
   author    = {Minderer, Matthias and Gritsenko, Alexey and Houlsby, Neil},
@@ -245,8 +279,6 @@
   year      = {2023},
   url       = {https://arxiv.org/abs/2306.09683}
 }
-
-% ------------------------------------------- puesta en marcha (Parte I, nota 01)
 
 @misc{nvidia2026quickstart,
   title        = {Quick Start},
@@ -290,4 +322,284 @@
   howpublished = {NVIDIA Jetson Linux Developer Guide, r36.5},
   url          = {https://docs.nvidia.com/jetson/archives/r36.5/DeveloperGuide/AT/JetsonLinuxDevelopmentTools/TegrastatsUtility.html},
   urldate      = {7 nov. 2026}
+}
+
+@misc{meta2024llama32,
+  title        = {Llama 3.2 (1B y 3B): ficha del modelo},
+  author       = {{Meta}},
+  howpublished = {\url{https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct}},
+  year         = {2024}
+}
+
+@misc{google2026gemma4,
+  title        = {Gemma 4 (E2B y E4B): ficha del modelo},
+  author       = {{Google}},
+  howpublished = {\url{https://huggingface.co/google/gemma-4-E2B-it}},
+  year         = {2026}
+}
+
+@inproceedings{kazemzadeh2014referit,
+  title     = {ReferItGame: Referring to Objects in Photographs of Natural Scenes},
+  author    = {Kazemzadeh, Sahar and Ordonez, Vicente and Matten, Mark and Berg, Tamara},
+  booktitle = {Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {787--798},
+  year      = {2014},
+  url       = {https://aclanthology.org/D14-1086/}
+}
+
+@misc{carla2026synchrony,
+  author = {{CARLA Team}},
+  title = {Synchrony and time-step},
+  howpublished = {Documentación de CARLA 0.9.16},
+  url = {https://carla.readthedocs.io/en/0.9.16/adv_synchrony_timestep/},
+  urldate = {27 dic. 2026}
+}
+
+@inproceedings{vaswani2017attention,
+  title   = {Attention Is All You Need},
+  author  = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Łukasz and Polosukhin, Illia},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year    = {2017},
+  url     = {https://arxiv.org/abs/1706.03762}
+}
+
+@inproceedings{jiang2025ptq4ris,
+  title   = {PTQ4RIS: Post-Training Quantization for Referring Image Segmentation},
+  author  = {Jiang, Xiaoyan and Yang, Hang and Zhu, Kaiying and Qiu, Xihe and Zhao, Shibo and Zhou, Sifan},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2409.17020}
+}
+
+@inproceedings{li2020streaming,
+  title   = {Towards Streaming Perception},
+  author  = {Li, Mengtian and Wang, Yu-Xiong and Ramanan, Deva},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year    = {2020},
+  url     = {https://arxiv.org/abs/2005.10420}
+}
+
+@article{maalouf2023fan,
+  title   = {Follow Anything: Open-set detection, tracking, and following in real-time},
+  author  = {Maalouf, Alaa and Jadhav, Ninad and Jatavallabhula, Krishna Murthy and Chahine, Makram and Vogt, Daniel M. and Wood, Robert J. and Torralba, Antonio and Rus, Daniela},
+  journal = {IEEE Robotics and Automation Letters},
+  volume  = {9},
+  number  = {4},
+  pages   = {3283--3290},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2308.05737}
+}
+
+@inproceedings{liu2023groundingdino,
+  title   = {Grounding DINO: Marrying DINO with Grounded Pre-Training for Open-Set Object Detection},
+  author  = {Liu, Shilong and Zeng, Zhaoyang and Ren, Tianhe and Li, Feng and Zhang, Hao and Yang, Jie and Jiang, Qing and Li, Chunyuan and others},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  pages   = {38--55},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2303.05499}
+}
+
+@article{zhan2022rsvg,
+  title   = {RSVG: Exploring Data and Models for Visual Grounding on Remote Sensing Data},
+  author  = {Zhan, Yang and Xiong, Zhitong and Yuan, Yuan},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  volume  = {61},
+  pages   = {1--13},
+  year    = {2023},
+  url     = {https://arxiv.org/abs/2210.12634}
+}
+
+@inproceedings{videnovic2024dam4sam,
+  title   = {A Distractor-Aware Memory for Visual Object Tracking with SAM2},
+  author  = {Videnovic, Jovana and Lukezic, Alan and Kristan, Matej},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages   = {24255--24264},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2411.17576}
+}
+
+@article{yang2024samurai,
+  title   = {SAMURAI: Adapting Segment Anything Model for Zero-Shot Visual Tracking with Motion-Aware Memory},
+  author  = {Yang, Cheng-Yen and Huang, Hsiang-Wei and Chai, Wenhao and Jiang, Zhongyu and Hwang, Jenq-Neng},
+  journal = {arXiv preprint arXiv:2411.11922},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2411.11922}
+}
+
+@inproceedings{blei2025cloudtrack,
+  title   = {CloudTrack: Scalable UAV Tracking with Cloud Semantics},
+  author  = {Blei, Yannik and Krawez, Michael and Nilavadi, Nisarga and Kaiser, Tanja Katharina and Burgard, Wolfram},
+  booktitle = {IEEE International Conference on Robotics and Automation (ICRA)},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2409.16111}
+}
+
+@article{chen2026airhunt,
+  title   = {AirHunt: Bridging VLM Semantics and Continuous Planning for Efficient Aerial Object Navigation},
+  author  = {Chen, Xuecheng and Liu, Zongzhuo and Ma, Jianfa and Du, Bang and Zhang, Tiantian and Wang, Xueqian and Zhou, Boyu},
+  journal = {arXiv preprint arXiv:2601.12742},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2601.12742}
+}
+
+@article{tayar2026vlnfly,
+  title   = {VLN on the Fly: An Onboard Vision-Language Navigation Stack for Aerial Robots},
+  author  = {Tayar, Marco S. and Tommaselli, Felipe and Capezzuto, Gianluca and Saraiva, Pedro Antonio Rabelo and de Freitas, Pedro H. V. and Kido, Lucas and Sonego, Guilherme and Godoy, Ricardo V. and Becker, Marcelo},
+  journal = {arXiv preprint arXiv:2609.20191},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2609.20191}
+}
+
+@article{zhang2026uavvla,
+  title   = {UAV-VLA Track: Benchmarking Vision-Language-Action Models for Embodied Aerial Tracking},
+  author  = {Zhang, Qiyao and Zheng, Shuhua and Sun, Jianli and Li, Chengxiang and Wu, Xianke and Ji, Deyi and Zhu, Qi and Song, Zihan and others},
+  journal = {arXiv preprint arXiv:2604.02241},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2604.02241}
+}
+
+@inproceedings{li2017language,
+  title     = {Tracking by Natural Language Specification},
+  author    = {Li, Zhenyang and Tao, Ran and Gavves, Efstratios and Snoek, Cees G. M. and Smeulders, Arnold W. M.},
+  booktitle = {IEEE Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {7350--7358},
+  year      = {2017},
+  doi       = {10.1109/CVPR.2017.777}
+}
+
+@article{mcnemar1947,
+  title   = {Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages},
+  author  = {McNemar, Quinn},
+  journal = {Psychometrika},
+  volume  = {12}, number = {2}, pages = {153--157},
+  year    = {1947},
+  doi     = {10.1007/BF02295996}
+}
+
+@article{wilson1927,
+  title   = {Probable Inference, the Law of Succession, and Statistical Inference},
+  author  = {Wilson, Edwin B.},
+  journal = {Journal of the American Statistical Association},
+  volume  = {22}, number = {158}, pages = {209--212},
+  year    = {1927},
+  doi     = {10.1080/01621459.1927.10502953}
+}
+
+@article{wilcoxon1945,
+  title   = {Individual Comparisons by Ranking Methods},
+  author  = {Wilcoxon, Frank},
+  journal = {Biometrics Bulletin},
+  volume  = {1}, number = {6}, pages = {80--83},
+  year    = {1945},
+  doi     = {10.2307/3001968}
+}
+
+@article{holm1979,
+  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
+  author  = {Holm, Sture},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6}, number = {2}, pages = {65--70},
+  year    = {1979}
+}
+
+@misc{mavlink2026guide,
+  title        = {MAVLink Developer Guide},
+  author       = {{Dronecode Project}},
+  howpublished = {\url{https://mavlink.io/en/}},
+  urldate      = {27 dic. 2026}
+}
+
+@misc{ardupilot2026sitl,
+  title        = {SITL Simulator (Software in the Loop)},
+  author       = {{ArduPilot Development Team}},
+  howpublished = {\url{https://ardupilot.org/dev/docs/sitl-simulator-software-in-the-loop.html}},
+  urldate      = {27 dic. 2026}
+}
+
+@article{liao2026seeing,
+  title   = {Seeing at the Edge: Energy Characterization of Vision-Language Model Inference on Edge Platforms},
+  author  = {Liao, Junlin and Kondle, Harshit and Liu, Di and Gu, Zonghua},
+  journal = {arXiv preprint arXiv:2610.20136},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2610.20136}
+}
+
+@article{bai2025qwen3vl,
+  title   = {Qwen3-VL Technical Report},
+  author  = {Bai, Shuai and Cai, Yuxuan and Chen, Ruizhe and Chen, Keqin and Chen, Xionghui and Cheng, Zesen and Deng, Lianghao and Ding, Wei and others},
+  journal = {arXiv preprint arXiv:2511.21631},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2511.21631}
+}
+
+@article{jiang2025rexomni,
+  title   = {Detect Anything via Next Point Prediction},
+  author  = {Jiang, Qing and Huo, Junan and Chen, Xingyu and Xiong, Yuda and Zeng, Zhaoyang and Chen, Yihao and Ren, Tianhe and Yu, Junzhi and Zhang, Lei},
+  journal = {arXiv preprint arXiv:2510.12798},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2510.12798}
+}
+
+@inproceedings{zhou2025edgetam,
+  title   = {EdgeTAM: On-Device Track Anything Model},
+  author  = {Zhou, Chong and Zhu, Chenchen and Xiong, Yunyang and Suri, Saksham and Xiao, Fanyi and Wu, Lemeng and Krishnamoorthi, Raghuraman and Dai, Bo and Loy, Chen Change and Chandra, Vikas and Soran, Bilge},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages   = {13832--13842},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2501.07256}
+}
+
+@inproceedings{xiong2025efficienttam,
+  title   = {Efficient Track Anything},
+  author  = {Xiong, Yunyang and Zhou, Chong and Xiang, Xiaoyu and Wu, Lemeng and Zhu, Chenchen and Liu, Zechun and Suri, Saksham and Varadarajan, Balakrishnan and Akula, Ramya and Iandola, Forrest and Krishnamoorthi, Raghuraman and Soran, Bilge and Chandra, Vikas},
+  booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages   = {11513--11524},
+  year    = {2025},
+  url     = {https://arxiv.org/abs/2411.18933}
+}
+
+@inproceedings{cheng2024yoloworld,
+  title   = {YOLO-World: Real-Time Open-Vocabulary Object Detection},
+  author  = {Cheng, Tianheng and Song, Lin and Ge, Yixiao and Liu, Wenyu and Wang, Xinggang and Shan, Ying},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages   = {16901--16911},
+  year    = {2024},
+  url     = {https://arxiv.org/abs/2401.17270}
+}
+
+@inproceedings{wang2021tnl2k,
+  title   = {Towards More Flexible and Accurate Object Tracking with Natural Language: Algorithms and Benchmark},
+  author  = {Wang, Xiao and Shu, Xiujun and Zhang, Zhipeng and Jiang, Bo and Wang, Yaowei and Tian, Yonghong and Wu, Feng},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages   = {13758--13768},
+  year    = {2021},
+  url     = {https://arxiv.org/abs/2103.16746}
+}
+
+@inproceedings{zhou2023jointnlt,
+  title   = {Joint Visual Grounding and Tracking with Natural Language Specification},
+  author  = {Zhou, Li and Zhou, Zikun and Mao, Kaige and He, Zhenyu},
+  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages   = {23151--23160},
+  year    = {2023},
+  url     = {https://arxiv.org/abs/2303.12027}
+}
+
+@misc{gguf2026spec,
+  title        = {{GGUF}},
+  author       = {{ggml-org}},
+  howpublished = {\url{https://github.com/ggml-org/ggml/blob/master/docs/gguf.md}},
+  urldate      = {27 dic. 2026}
+}
+
+@inproceedings{zhu2025asymtrack,
+  title     = {Two-stream Beats One-stream: Asymmetric Siamese Network for Efficient Visual Tracking},
+  author    = {Zhu, Jiawen and Tang, Huayi and Chen, Xin and Wang, Xinying and Wang, Dong and Lu, Huchuan},
+  booktitle = {AAAI Conference on Artificial Intelligence},
+  volume    = {39},
+  number    = {10},
+  pages     = {10959--10967},
+  year      = {2025},
+  doi       = {10.1609/aaai.v39i10.33191},
+  url       = {https://arxiv.org/abs/2503.00516}
 }

@@ -32,6 +32,7 @@ Una fecha de un doc va en `YYYY-MM-DDThh:mmZ`, con la hora local de Madrid sin c
 
 ## El trabajo
 
+- «Continúa con la tesis» es la orden de seguir `thesis/ENCARGO.md`. Léelo entero antes de nada.
 - Un hallazgo entra en el repo antes del fin de la sesión.
 - Una fuente nueva entra en `thesis/refs.bib`.
 - La prosa de la tesis sigue `thesis/guia-de-estilo.md`, que dice también cuándo la revisa el agente.
