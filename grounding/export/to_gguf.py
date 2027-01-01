@@ -9,7 +9,7 @@ aerial model*:
   runtime/preprocessing gap = HF(reference) − GGUF-F16     (same weights, F16)
   quant gap                 = GGUF-F16     − GGUF-Q8_0     (preprocessing held fixed)
 
-**Where the gate runs (decision, DECISIONS.md 2026-06-18):** the authoritative
+**Where the gate runs:** the authoritative
 F16-vs-Q8 disambiguation AND the deployment gate run **on the Jetson** over the full
 RefDrone val (n=439) vs the committed HF reference (IoU@0.25 = 59.5%) — the Jetson is
 the real deployment target, has CUDA (seconds/sample vs the many CPU-hours a local
@@ -18,7 +18,7 @@ as the local build, so backend version is not a confound. Hence `export()` is
 conversion-only by default; `run_fidelity_gate=True` runs an OPTIONAL small-n
 local-CPU smoke (cheap sanity that the GGUF loads and parses), not the headline gate.
 
-**mmproj reuse (decision, DECISIONS.md 2026-06-18):** the vision encoder was FROZEN
+**mmproj reuse:** the vision encoder was FROZEN
 during the Phase-3 LoRA (`freeze_vision=True`; LoRA on the LLM attn+MLP only), so the
 projector exported from the merged checkpoint is bit-equivalent to the base Qwen2-VL
 mmproj. We regenerate it from the checkpoint anyway for self-contained provenance and

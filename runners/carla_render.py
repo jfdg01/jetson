@@ -42,7 +42,7 @@ SEED = 20260720              # same traffic layout + TM decisions every run
 # only advances on world.tick(), so a 4.5 s VLM acquire costs ZERO sim seconds and
 # the delivery lag that Parts IV/V exist to measure stops existing. Reproducibility
 # comes from SEED + logged tracks + n>=25, not from tick determinism (bit-exact
-# replay needs full lockstep, rejected in docs/decisions/part6-flight.md).
+# replay needs full lockstep).
 
 _latest = {"bgr": None, "n": 0}
 _lock = threading.Lock()

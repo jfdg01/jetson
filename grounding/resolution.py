@@ -17,8 +17,7 @@ This module measures Qwen2-VL-2B **base, without training** across a resolution
 ladder on the Phase-1 RefDrone well-posed val set, via the Phase-0 harness, and
 writes one manifest per arm. The strategy is then chosen by the numbers.
 
-Tiling / coarse-to-fine crops are *deliberately deferred* (see DECISIONS.md Part II,
-Phase 2): grounding at inference has no known target location, so tiling needs a
+Tiling / coarse-to-fine crops are *deliberately deferred*: grounding at inference has no known target location, so tiling needs a
 multi-pass run + an ambiguous cross-tile merge; the native-dynamic-resolution lever
 is the cheap, single-pass intervention to exhaust first. Revisit if the ladder
 plateaus below the Phase-3 gate.

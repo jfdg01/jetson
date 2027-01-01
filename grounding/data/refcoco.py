@@ -16,8 +16,7 @@ self-check reproduce ~82.5% IoU@0.25 on `smolvlm_ft3`.
 NOTE on phase ordering: this adapter is implemented during Phase 0 (it is needed
 to give the fidelity harness a real eval set) but is strictly read-only — it does
 not compute the Phase-1 audit statistics (box-per-caption / object-size
-distributions). `data/audit.py` adds those on top at Phase 1 startup. See
-DECISIONS.md (Part II).
+distributions). `data/audit.py` adds those on top at Phase 1 startup.
 """
 
 from __future__ import annotations

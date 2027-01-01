@@ -6,7 +6,7 @@ over the full RefDrone val with the *same* contract path every other backend use
 and gates the deployed IoU against the committed HF reference within the
 Phase-0-characterised fidelity budget.
 
-**Why the gate lives here, on the device (DECISIONS.md 2026-06-18):** the Jetson is
+**Why the gate lives here, on the device:** the Jetson is
 the real deployment target, has CUDA (seconds/sample vs the CPU-hours an n=439 GGUF
 eval at 1024px costs locally), and runs the *same pinned llama.cpp commit* as the
 local build, so backend version is not a confound — only the hardware differs. The

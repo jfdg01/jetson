@@ -167,7 +167,7 @@ def check_preconditions(dry_run: bool) -> None:
     r = ssh(f"test -x {LLAMA_BENCH} && echo ok || echo missing", check=False)
     if "ok" not in r.stdout:
         _die(f"llama-bench not found at {LLAMA_BENCH}. "
-             "Build llama.cpp on the device first (see DECISIONS.md).")
+             "Build llama.cpp on the device first.")
     print(f"  ✓ {LLAMA_BENCH} present")
 
     # 3. llama.cpp commit

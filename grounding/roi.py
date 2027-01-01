@@ -176,8 +176,7 @@ def crop_resize(img, win: Window, out_res: Optional[int], *, upscale: bool = Tru
     frame, so it is cheaper AND +22.6 pp). `upscale=False` caps the long edge at
     `out_res` but never grows it — only needed if out_res is pushed toward the
     full-frame budget, where a square upscale would exceed full-frame pixel count
-    and invert the prefill saving (the 2026-07 deploy-drift trap; see
-    docs/decisions/part4-end-to-end.md).
+    and invert the prefill saving (the 2026-07 deploy-drift trap).
     """
     from PIL import Image
 

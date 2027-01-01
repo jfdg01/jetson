@@ -4,7 +4,7 @@ We track experiments with **plain files**, not a tracking server: every run writ
 `manifest.json` (machine-readable) plus a `run-card.md` (human-readable) into its own
 `runners/runs/<run_id>/` directory. This matches the repo's lab-notebook ethos (greppable,
 diffable, committable, survives into the thesis) and adds no daemon or cloud
-dependency. See DECISIONS.md (Part II) for why this over MLflow/W&B.
+dependency.
 
 The binding constraint v2 is organised around is *cross-backend comparability*: the
 −23pp HF↔GGUF gap is sensitive to the exact llama.cpp build and the exact Python
@@ -35,7 +35,7 @@ from typing import Any, Dict, Optional
 # --- Pinned external runtime versions -------------------------------------------
 # The Jetson llama.cpp checkout v2 is built/measured against. The fidelity gap is
 # runtime-version-sensitive, so this commit is a binding artifact: re-pin (and
-# re-baseline parity) only deliberately, and log it in DECISIONS.md when you do.
+# re-baseline parity) only deliberately.
 LLAMACPP_COMMIT = "57fe1f07c3b6a1de3f4fff19098e2056a85275b7"
 
 # Path to the dependency lock, relative to repo root (hashed into every manifest).

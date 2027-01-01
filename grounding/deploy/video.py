@@ -66,8 +66,7 @@ ACQUIRE_PERIOD_S = (
 # tight crop around the last box, upscaled to OUT_RES — 2.7× cheaper prefill AND +22.6 pp
 # (super-resolution on the target). Cold acquire / re-acquire after a loss stays full-frame.
 # GATED CONFIG — M=2.0 @512 upscaled = 85.2% IoU@0.25; do not tweak without re-measuring
-# (an undocumented M=4.0 @1024 no-upscale drift matched no measured number; see
-# docs/decisions/part4-end-to-end.md 2026-07-02). Upscaling to 512 keeps fed pixels
+# (an undocumented M=4.0 @1024 no-upscale drift matched no measured number). Upscaling to 512 keeps fed pixels
 # (≤512²) BELOW the 1024 letterboxed full frame, so it is cheaper AND more accurate;
 # only upscaling to 1024² inverts the cost — that is the trap the drift fell into.
 ROI_MARGIN = 2.0

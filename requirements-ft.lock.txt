@@ -11,7 +11,7 @@
 #
 # torch/torchvision are +cu124 local-version wheels — they live on PyTorch's CUDA
 # index, not PyPI, hence the extra-index-url below. (cu124 to match the Jetson/host
-# CUDA toolchain; see DECISIONS.md.)
+# CUDA toolchain.)
 #
 # Edit policy: change requirements-ft.txt (the human-level direct deps), apply, then
 # regenerate this file with `uv pip freeze`. Do not hand-edit pins here.

@@ -16,7 +16,7 @@ from typing import Protocol, runtime_checkable
 
 from grounding.contract import IMAGE_SIZE
 
-# Local CPU-only llama.cpp build at the pinned commit (see DECISIONS.md, Phase 0b).
+# Local CPU-only llama.cpp build at the pinned commit.
 # Override with LLAMACPP_BIN_DIR if the build lives elsewhere.
 _DEFAULT_LLAMACPP_BIN = "/tmp/llama.cpp-57fe1f0/build/bin"
 
@@ -283,7 +283,7 @@ class GGUFBackend:
         if not os.path.exists(server_bin):
             raise FileNotFoundError(
                 f"llama-server not found at {server_bin}; build llama.cpp at the "
-                f"pinned commit or set LLAMACPP_BIN_DIR (see DECISIONS.md Phase 0b)."
+                f"pinned commit or set LLAMACPP_BIN_DIR."
             )
         for p, what in ((model_path, "model"), (mmproj_path, "mmproj")):
             if not os.path.exists(p):
@@ -388,8 +388,7 @@ class JetsonBackend:
         remote_log = f"/tmp/grounding_llama_server_{remote_port}.log"
         # Backgrounded remote server; print its PID so we can kill it on close().
         #
-        # Memory discipline for the 8 GB unified-memory Orin Nano (DECISIONS.md
-        # 2026-06-18): the batch eval sends independent images, so the server's
+        # Memory discipline for the 8 GB unified-memory Orin Nano: the batch eval sends independent images, so the server's
         # prompt cache is pure waste — and its default (`--cache-ram 8192`, an 8 GB
         # cache) plus auto multi-slot (`--parallel -1`) OOM-killed the server mid-run
         # (slots 0–3 each saving ~870-tok idle prompts). Force a single slot, disable

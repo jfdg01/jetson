@@ -87,7 +87,7 @@ GROUNDING_PROMPT = (
 
 # Standing primary gate for aerial grounding (Phase 3). Kept here so the trainer and
 # the eval harness agree on the threshold.
-IOU_GATE_THRESHOLD = 0.25   # IoU@0.25 ≥ 20% of samples = PASS (see DECISIONS Part II)
+IOU_GATE_THRESHOLD = 0.25   # IoU@0.25 ≥ 20% of samples = PASS
 
 
 # ── coordinate helpers ───────────────────────────────────────────────────────────
