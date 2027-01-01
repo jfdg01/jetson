@@ -10,10 +10,10 @@ from typing import Any
 import pytest
 
 # equivalent to /home/gara/jetson when run here, allows worktrees
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO))
 
-# avoids a linter error
-from sim.prefs import Prefs  # noqa: E402
+from sim.prefs import Prefs  # noqa: E402 # avoids a linter error
 
 
 class IntVar:

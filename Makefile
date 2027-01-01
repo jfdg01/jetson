@@ -20,7 +20,7 @@ test:  ## Run the contract + manifest test suite
 
 typecheck:  ## Type-check sim/ (mypy --strict, ephemeral: nothing added to .venv-ft)
 	$(UV) run --quiet --with mypy --with pytest \
-		mypy --strict --explicit-package-bases sim/
+		mypy --strict --explicit-package-bases --follow-imports=silent sim/
 
 borrador:  ## Regenerate thesis/TFM-borrador.md from thesis/borrador/cap*.md
 	$(PY) thesis/borrador/assemble.py

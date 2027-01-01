@@ -12,7 +12,7 @@ RefCOCO checkpoint). Do not retype `GROUNDING_PROMPT` — keep it byte-identical
 fine-tuned model sees exactly the prompt it was trained on.
 
 This module is **stdlib-only on purpose** (`re`, `statistics`): the contract must be
-importable by every backend (HF / GGUF / Jetson) without pulling in torch.
+importable by every backend (HF / GGUF / Jetson) without pulling in torch
 """
 
 from __future__ import annotations

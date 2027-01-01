@@ -728,8 +728,14 @@ def ensure_carla(host, port, sh, wait=300):
     print(f"starting headless CARLA: {sh}", flush=True)
     # own session: CarlaUE4.sh forks the actual UE4 binary, so the thing to signal
     # on exit is the whole process group, not the launcher shell that outlives it
+    # -ResX/-ResY shrink the UE4 PRIMARY viewport, which nobody looks at: -RenderOffScreen
+    # still renders it every frame, and it draws the spectator's view -- the same view our
+    # sensor already captures at 1920. The sensor is unaffected, its size comes from the
+    # blueprint's image_size_x/y into its own render target (verified: 1920x1920 out, 29.9 Hz,
+    # frame visually identical to the same scene at a 1280x720 viewport).
     proc = subprocess.Popen([sh, "-RenderOffScreen", "-quality-level=Epic",
-                             f"-carla-rpc-port={port}", "-ExecCmds=t.MaxFPS 30"],
+                             f"-carla-rpc-port={port}", "-ExecCmds=t.MaxFPS 60",
+                             "-ResX=64", "-ResY=64"],
                             cwd=str(Path(sh).parent), start_new_session=True,
                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     deadline = time.time() + wait
