@@ -10,6 +10,8 @@ page_size: a4
 margins: 2.5cm
 ---
 
+<style>main p, main li { text-align: justify; hyphens: auto; } main .ref-entry { text-align: left; hyphens: manual; } main h6#summary + p { hyphens: manual; }</style>
+
 ###### Resumen
 
 Un modelo de visión y lenguaje permite indicar a un dron qué objetivo seguir con una frase. En una placa pequeña, su respuesta tarda, y el objetivo se mueve. Esta tesis mide ese efecto con una Jetson Orin Nano de 8 GB y propone reducirlo. Qwen2-VL-2B, ajustado con imágenes de dron, acierta el 62,6 % de 439 expresiones de un solo objeto en la placa, y tarda entre 4 y 5 s. En 25 secuencias, su caja solo es válida al llegar en 4. La propuesta localiza antes de la orden el objetivo, conocido de antemano, y un modelo de seguimiento, SAM2, mantiene su caja. Supera 21 de 25 secuencias, frente a 5 al localizarlo después. En simulación, con la caja inicial verdadera, supera 23 de 25 vuelos, frente a 2. Las piezas se midieron por separado, algunas en una RTX 3090. El sistema completo no se probó en la placa.
