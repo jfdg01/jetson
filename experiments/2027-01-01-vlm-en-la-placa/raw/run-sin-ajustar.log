@@ -1,0 +1,18 @@
+[sin-ajustar 1024] 50/439 259s
+[sin-ajustar 1024] 100/439 517s
+[sin-ajustar 1024] 150/439 779s
+[sin-ajustar 1024] 200/439 1036s
+[sin-ajustar 1024] 250/439 1296s
+[sin-ajustar 1024] 300/439 1548s
+[sin-ajustar 1024] 350/439 1808s
+[sin-ajustar 1024] 400/439 2068s
+DONE {"arm": "sin-ajustar-1024", "n": 439, "parse_pct": 99.3, "iou25_pct": 32.8, "iou50_pct": 21.4, "mean_iou": 0.207, "prompt_tokens": 845, "prompt_ms": 3694, "answer_tokens": 31, "answer_ms": 1450, "wall_ms": 5246}
+[sin-ajustar 768] 50/439 162s
+[sin-ajustar 768] 100/439 325s
+[sin-ajustar 768] 150/439 487s
+[sin-ajustar 768] 200/439 650s
+[sin-ajustar 768] 250/439 813s
+[sin-ajustar 768] 300/439 976s
+[sin-ajustar 768] 350/439 1139s
+[sin-ajustar 768] 400/439 1301s
+DONE {"arm": "sin-ajustar-768", "n": 439, "parse_pct": 100.0, "iou25_pct": 23.0, "iou50_pct": 10.3, "mean_iou": 0.13, "prompt_tokens": 474, "prompt_ms": 1712, "answer_tokens": 31, "answer_ms": 1441, "wall_ms": 3215}
