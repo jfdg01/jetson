@@ -30,6 +30,7 @@ Repo de una tesis de máster sobre LLM locales en una Jetson Orin Nano 8 GB. El 
 
 ## El trabajo
 
+- Las herramientas con las que se hace y se juzga la aplicación importan tanto como la aplicación. El cuello de botella es el autor: cada comparación le llega en una forma que juzga de un vistazo, como dos vídeos sincronizados de la misma secuencia, y se rehace con un solo comando.
 - Un hallazgo entra en el repo antes del fin de la sesión.
 - Una fuente nueva entra en `thesis/refs.bib`.
 - La prosa de la tesis sigue `thesis/guia-de-estilo.md`.
