@@ -56,7 +56,7 @@ _TRAIN_MAX_SIDE = 1024
 # the steady-state cadence is the ROI re-anchor (~2.0 s); the one-time cold acquire / post-loss
 # re-acquire is full-frame and ~2.4× slower (~4.8 s). The schedule spaces the first anchor by
 # the slow acquire gap, the rest by the fast re-anchor gap. The old T0/T4 2.26 s was JSON @512
-# server-side — it under-reported the GUI's real 1024 full-frame acquire by ~2×.
+# server-side — it under-reported the real 1024 full-frame acquire by ~2×.
 ANCHOR_PERIOD_S = 2.0  # ROI re-anchor wall — the repeating steady-state cadence
 ACQUIRE_PERIOD_S = (
     4.8  # full-frame acquire wall — first anchor (and post-loss re-acquire)

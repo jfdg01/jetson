@@ -7,7 +7,7 @@ Part I these were copy-pasted across five scripts (`run_stage2/3/4_finetune.py`,
 construction.
 
 Definitions below are lifted **verbatim** from the validated Part-I trainer
-`runners/legacy/run_stage3_finetune.py` (the run that produced the G2-PASS
+`runners/_legacy/run_stage3_finetune.py` (the run that produced the G2-PASS
 RefCOCO checkpoint). Do not retype `GROUNDING_PROMPT` — keep it byte-identical so the
 fine-tuned model sees exactly the prompt it was trained on.
 
