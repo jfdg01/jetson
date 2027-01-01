@@ -128,8 +128,8 @@ El detalle completo de cada tanda vive en `notes/`. Aquí queda el resumen y el 
 de cada tabla, las verificaciones visuales y los tropiezos están en el fichero enlazado. Cada fichero
 abre con su fecha, su rango horario y su coste de dispositivo.
 
-**Coste total del barrido: ~63.7 h de dispositivo** sobre la Jetson a 15 W, 2322 corridas (la nota
-18 no añade ninguna: es reanálisis). Es una
+**Coste total del barrido: ~69.6 h de dispositivo** sobre la Jetson a 15 W, 2905 corridas (las
+notas 18, 32 a 50 y 52 a 58 no añaden ninguna: son reanálisis; la 51 añade 33 corridas y 0.31 h). Es una
 estimación, `sum(init_ms + frames * ms_p50)` sobre los JSON de `raw/`; no incluye el tiempo muerto
 entre etapas ni los renders de overlay, así que el reloj de pared es mayor.
 
@@ -196,6 +196,10 @@ o rellenar el borde es **indiferente** (`c640` contra `c640_pad`), luego lo que 
 tamaño de ventana. Q3: `asym_lt` es **negativo en todo** — precisión de abstención 26.7%, de
 reenganche 24.7%, por debajo de lo que los brazos SAM2 recuperaban pasivamente. El verificador coseno
 llega al mismo techo: falta una cabeza de score entrenada, no otra heurística.
+
+> **Corregida por la nota 30.** Donde esta nota lee "dos verificadores independientes, el mismo techo
+> mediocre", hay que leer que solo el coseno tiene ese techo: el pico del corner-softmax se mueve
+> −0.229 con solo cambiar la geometría de ventana y cae a 0.456, por debajo del azar.
 
 ### 10. Ventana escalada al objeto: colapso y suelo — [`notes/10-ventana-escalada-al-objeto-colapso-y-suelo.md`](notes/10-ventana-escalada-al-objeto-colapso-y-suelo.md) · 2.85 h
 
@@ -446,3 +450,480 @@ de `samurai_t640` cae de **0.761 (n=20) a 0.699 (n=30)** — aquel número era e
 perdidos en `bike2`, o sea que un brazo con re-detección rompe el supuesto de coste constante sobre
 el que se apoya toda la ley. **Sin verificación visual de esta tanda** — el pre-registro la exigía
 solo si D1 o D2 salían falsadas, y no salieron; sí corrió la aserción de caja congelada, limpia.
+
+### 29. La banda barata no es una familia, pero tampoco es AsymTrack — [`notes/29-la-banda-barata-no-es-una-familia.md`](notes/29-la-banda-barata-no-es-una-familia.md) · 1.82 h
+
+La recomendación de `asym_b` descansaba sobre n=1 arquitecturas por debajo de 100 ms. Cuatro brazos
+nuevos en la banda (`asym_s`, `asym_t`, `cv_nano`, `cv_vit`) contra `asym_b`, pareados sobre 30 clips,
+familia Holm de 8. **La predicción arriesgada sale a medias:** acierta que los dos AsymTrack quedan
+dentro de 0.05 (o sea que ventana y profundidad valen cada una menos de 0.05 en esta banda) y **falla
+en `cv_nano`**, que se predijo fuera de 0.10 y queda en −0.035 bajo pausa a 30 fps — un ONNX de 1.8 MB
+de 2021 en CPU a 11 ms, a 0.035 de un modelo de 2025 en GPU, en el punto de operación recomendado.
+`cv_vit` sí queda FALSADA (−0.225 / −0.202) y la verificación visual dice por qué: **explosión de
+escala**, la caja crece hasta 57x la inicial en el decil malo, dirección espejo del colapso que la
+nota 10 midió en SAM2. **H2:** pausar sigue siendo no-op en la banda, los cuatro dentro de 0.05 a
+tasas 0.97-1.00 — nulo acotado, no equivalencia. **H3:** la curva de la nota 28 predice a tasas
+0.24-0.80 (un orden de magnitud fuera de muestra, y dos brazos en CPU) con errores de −0.001 a +0.021
+en cuatro de cinco; lo que se marcó como noticia —que saturara— no pasó. **H4:** la esperanza de
+encontrar un brazo barato con canal de pérdida de fábrica se cumple en **uno de cuatro**, y es el
+falsado: `cv_vit` cubre el 70% de los huecos de GT pero **el 68% de sus avisos son falsos**;
+`cv_nano` tiene `ok=False` en la API y nunca lo usa (0.000 exacta, igual que `asym_b`). **Corrección
+al pre-registro §5:** el anclaje de H2 llamaba −0.014 a una diferencia de medianas mientras definía
+Wilcoxon pareado, que vale −0.044; el umbral no era ambiguo y `asym_b` cae dentro con los dos.
+**Con verificación visual** (`truck3` 120 fps FOH y `person20` sin pausar, los cuatro brazos). Una
+tanda invalidada y repetida por contaminación con el panel de CARLA vivo (~20% de coste de más).
+
+### 30. El pico es de la ventana; el coseno sí es del sustituto — [`notes/30-el-pico-es-de-la-ventana-el-coseno-es-del-sustituto.md`](notes/30-el-pico-es-de-la-ventana-el-coseno-es-del-sustituto.md) · 0.80 h
+
+La nota 09 midió dos verificadores de presencia independientes en el mismo techo (0.711 y 0.714) y
+lo leyó como propiedad del sustituto. Los dos leían la misma red. La banda barata da la
+factorización: `asym_s` es `asym_b` con solo la ventana cambiada, `asym_t` con solo la profundidad.
+Sobre las 33 secuencias de UAV123 con hueco de GT, familia Holm de 4, **el techo se parte en dos**.
+El pico del corner-softmax **no** es del sustituto: cae **−0.229** (Holm 1.5e-05) cambiando solo la
+geometría de ventana, hasta 0.456, **por debajo del azar**. El coseno a la plantilla **sí** lo es:
+0.714 / 0.727 / 0.715 a través de ventana y profundidad (+0.001 y −0.014, ninguno significativo).
+Predicción arriesgada **acertada** — ventana movería más que profundidad, 0.229 contra 0.064 — y
+espejo de la nota 29, que midió esas mismas aristas empatadas en mIoU: presencia y calidad de caja
+no dependen de lo mismo. **G3:** `cv_vit` empata con la puerta desplegada (−0.048 y −0.016, 14/33,
+p 0.13/0.45) — nulo acotado; `cv_nano` no tiene canal (0.000 exacta). De paso: el `LOSS_GATE`
+desplegado opera en `maxgm` 0.283 sobre una señal cuyo mejor punto vale 0.482. **Con verificación
+visual**, y falsa mi propia hipótesis del pre-registro: `uav6` no es fallo de etiqueta sino oclusión
+real por el arco; en `bird1_3` el control explota la caja al encuadre entero y `asym_s` se engancha
+a los glifos del OSD con `conf` plana. **Fallo de proceso anotado:** la prosa del pre-registro dijo
+`+0.10` y el código `abs(d) > 0.10`; no se resuelve a posteriori, se registra.
+
+> **§8 corregida antes de usarse.** El +0.101 de `min(z,z)` es diferencia de medianas; pareado da
+> +0.055 contra `conf` y **−0.005 contra el coseno**, o sea que el AND no rompe el techo.
+> Ver `notes/PREREG-presence-out-of-domain.md` §1bis.
+
+> **G2 no generaliza.** Donde esta nota dice que la ventana manda sobre el pico (0.229 de brecha),
+> hay que leer que eso es de UAV123: sobre TLP la misma arista da −0.029 y no separa de cero.
+> Ver `notes/31-el-coseno-cruza-el-dominio-el-pico-no.md` §5.
+
+### 31. El coseno cruza el dominio, el pico no — [`notes/31-el-coseno-cruza-el-dominio-el-pico-no.md`](notes/31-el-coseno-cruza-el-dominio-el-pico-no.md) · 2.96 h
+
+Primera salida del barrido fuera de UAV123: 27 secuencias de TLP recortadas a 6000 fotogramas,
+`asym_b` contra `asym_s`, con el pre-registro sellado antes de tocar el dispositivo. **El hallazgo
+de la ventana de la nota 30 no replica**: −0.255 de brecha en `presence_auc` sobre UAV123 contra
+−0.029 aquí (12/27, p Holm 0.65). La estabilidad del coseno sí cruza (+0.011). La conjunción
+`min(z,z)` gana en magnitud (+0.104 de mediana pareada, p Holm 3.4e-03) pero **falla el veredicto
+pre-registrado por una secuencia** (18/27 contra el umbral de 19) — se anota como fallo de proceso,
+no se rebaja el umbral. Descriptivo y sin p: el coseno sube fuera de dominio (0.781 / 0.844 contra
+0.714 / 0.727) y **la puerta desplegada deja el 70% de los fotogramas de TLP en UNSURE**, o sea que
+no se hereda, se recalibra. **Con verificación visual** (`ISS` y `Elephants`, los dos brazos): sobre
+los mismos píxeles y con cajas casi idénticas, `conf` vale 0.318 en un brazo y 0.771 en el otro
+mientras `cos` coincide. Dos desviaciones del pre-registro, ambas anteriores a correr: `Violinist`
+fuera por GT desalineado (n = 27, sin parchear `data.py`) y umbrales absolutos sin reescalar.
+
+> **§7 corregido.** La puerta tampoco decide dentro de su propio dominio de calibración (78% de
+> UNSURE sobre UAV123 contra 70% sobre TLP), así que la banda no es del traspaso.
+> Ver `notes/32-la-banda-de-indecision-es-de-la-receta.md` §5.
+
+### 32. La banda de indecisión es de la receta, no del canal ni del dominio — [`notes/32-la-banda-de-indecision-es-de-la-receta.md`](notes/32-la-banda-de-indecision-es-de-la-receta.md) · 0 h
+
+Reanálisis sin dispositivo: umbrales calibrados sobre las 33 secuencias de UAV123 con hueco,
+congelados y puntuados sobre las 27 de TLP, para tres canales (`conf`, `cos`, `min(z,z)`).
+**La predicción arriesgada del pre-registro falla**: el coseno no decide más que el pico (−0.006 de
+mediana pareada, 12/27, p 0.77) y la conjunción decide menos que el coseno solo (−0.047). La ventaja
+del coseno en exactitud balanceada (+0.075, n = 25) no separa de cero — nulo acotado, no equivalencia.
+**El control es el resultado y corrige a la nota 31 §7**: la puerta decide el 22.4% de los fotogramas
+sobre el conjunto con el que se calibró y el 31.2% sobre el que nunca vio, o sea que la banda de
+indecisión no viene del traspaso entre conjuntos sino de la receta de percentiles 10/95, y recalibrar
+mueve los umbrales tres diezmilésimas. Sin verificación visual de esta tanda. Cuarto y quinto fallo
+de prosa contra código del barrido, anotados.
+
+> **§10 matizado por la nota 33.** "La palanca es la regla de decisión y no la señal" sigue en pie,
+> pero moverla hacia un umbral único cuesta la clase ausente: la anchura de la banda viene de la
+> receta y su **colocación** compra +0.522 de exactitud sobre los ausentes.
+> Ver `notes/33-la-banda-compra-en-la-clase-ausente.md` §6.
+
+### 33. La banda de abstención sí compra, y compra en la clase ausente — [`notes/33-la-banda-compra-en-la-clase-ausente.md`](notes/33-la-banda-compra-en-la-clase-ausente.md) · 0 h
+
+Segundo reanálisis sin dispositivo, sobre los mismos JSON: ¿aporta algo la banda una vez se descuenta
+la tautología de "los extremos son fáciles"? Se compara la banda desplegada contra un umbral único en
+el punto de Youden **forzado a decidir el mismo número de fotogramas por secuencia**. La predicción
+arriesgada del pre-registro falla otra vez, ahora en la dirección contraria: **la colocación
+asimétrica compra +0.522 de exactitud sobre los ausentes decididos (23/24)** y +0.090 de exactitud
+balanceada (17/24) — las dos celdas descriptivas por caer a n = 24, bajo el mínimo del barrido, con
+`Jet3`, `CarChase3` y `DriftCar1` sin `acc_bal`. El mecanismo está medido: el umbral único gasta el
+99.6% de sus llamadas por encima del umbral y sólo alcanza al 18.2% de los fotogramas ausentes,
+contra el 36.8% de la banda. Control post-hoc sin p: el mismo umbral sin abstención decide todo pero
+baja la exactitud sobre ausentes de 0.856 a 0.424. Sin verificación visual de esta tanda.
+
+### 34. El umbral alto está al borde de un acantilado: la regla elige el statu quo — [`notes/34-el-umbral-alto-esta-al-borde-de-un-acantilado.md`](notes/34-el-umbral-alto-esta-al-borde-de-un-acantilado.md) · 0 h
+
+Cierra el arco de la puerta de presencia con la palanca que nombraba la nota 33 §10: dejar `tau_lo`
+quieto y bajar sólo `tau_hi`. **No se puede mover.** La regla pre-registrada —el percentil más bajo
+de la población ausente que mantenga `acc_abs >= 0.85` dentro de muestra— selecciona el percentil 95,
+que es el desplegado, así que la regla nueva sale idéntica a la vieja y los dos contrastes son
+degenerados (+0.000, 0/27). Lo que informa es la rejilla: `acc_abs` cae en escalón, 0.895 -> 0.810
+entre los percentiles 95 y 90 dentro de muestra, y 0.856 -> 0.667 fuera. Descriptivo post-hoc y sin
+p, con la trampa nombrada: entre el 90 y el 95 la exactitud balanceada no se mueve (0.668 las dos)
+mientras la cobertura cae del 46% al 31%. **El arco de tres notas acaba absolviendo a la receta
+10/95**, que no está mal calibrada sino al borde del acantilado y del lado bueno. Sin verificación
+visual de esta tanda.
+
+> **§8 sin apoyo tras la nota 35.** El mecanismo que esa sección atribuye a la señal —el pico casa el
+> fondo donde se perdió el objetivo— se intentó medir y el instrumento no sirve.
+> Ver `notes/35-mirar-la-imagen-tumba-la-metrica.md` §9.
+
+### 35. Mirar la imagen tumba la métrica: el desplazamiento es ciego al tamaño de la caja — [`notes/35-mirar-la-imagen-tumba-la-metrica.md`](notes/35-mirar-la-imagen-tumba-la-metrica.md) · 0 h
+
+Intento de medir el mecanismo que la nota 34 §8 dejaba como hipótesis: cuando `conf` es alta y el
+objetivo no está, ¿la caja está anclada donde se perdió o ha derivado a un distractor? El instrumento
+pre-registrado —desplazamiento del centro en diagonales de la última caja presente— **no distingue**
+(−0.21 diagonales en TLP contra un umbral de media diagonal, −0.01 en UAV123), y las dos celdas son
+descriptivas por caer a n = 15 y n = 10: 12 secuencias de TLP no llegan a 3 fotogramas en algún grupo,
+contra las 2-6 estimadas. Los niveles por grupo (0.326 contra 1.309) sugerían un titular de anclaje
+que **el pareado deshace**, la trampa de siempre. Y la verificación visual obligatoria lo remata: en
+`Billiards2`, elegida por el propio criterio pre-registrado, la caja no está anclada sino **reventada
+a 286 veces el área inicial**, cubriendo la mesa entera con `conf` 0.83 también en fotogramas
+presentes. El desplazamiento del centro es ciego al tamaño, y el criterio de selección estaba sesgado
+hacia ese fallo. Post-hoc y sin p: 6 de 24 secuencias de TLP tienen cajas del grupo ALTA por encima
+de 4x el área inicial.
+
+### 36. El falso "presente" es deriva a otro objeto, no anclaje al fondo — [`notes/36-el-falso-presente-es-deriva-no-anclaje.md`](notes/36-el-falso-presente-es-deriva-no-anclaje.md) · 0 h
+
+La nota 35 dejó el mecanismo sin separar y nombró el instrumento que lo haría: IoU contra la última
+caja presente, que penaliza a la vez desplazamiento y reventón. Con tres clases excluyentes en orden
+fijo —REVENTÓN `ratio > 4`, ANCLAJE `iou >= 0.5`, DERIVA el resto— sobre los fotogramas ausentes que
+superan `tau_hi`, la clase mayoritaria es **DERIVA**: 61.3% de los 416 falsos-presentes de TLP y 79.6%
+de los 137 de UAV123, con `iou` mediano 0.228 y **0.000**. El reventón de `Billiards2` existe pero es
+el 9.6% y el 5.1%. Los dos contrastes pre-registrados salen "anclaje no domina" (4/14 y 1/8) y son
+**descriptivos** por caer a n = 14 y n = 8. Las **dos** verificaciones visuales obligatorias confirman
+la clase de la tabla, al revés que en la nota 35: `PolarBear2` f683 tiene la caja aparcada sobre la
+roca donde estuvo el oso y encogida a una décima parte del área inicial; `CarChase1` f2442 la tiene
+sobre un todoterreno negro distinto del sedán objetivo, con `conf_cos` subiendo a +0.390. Lectura: el
+arco 32-35 buscaba dónde cortar y el corte no era el problema — nada comprueba la **identidad** del
+objeto seguido. Esta nota corrige además los sellos de hora de las notas 34 y 35, que iban por delante
+del reloj real (§2).
+
+### 37. El veto de continuidad no compra, y la métrica de presencia no puede saber si eso es verdad — [`notes/37-el-veto-de-continuidad-no-compra-y-la-metrica-no-lo-sabe.md`](notes/37-el-veto-de-continuidad-no-compra-y-la-metrica-no-lo-sabe.md) · 0 h
+
+Primera regla del arco que **cambia decisiones**: R4 = la banda de la nota 33 más un veto que
+convierte PRESENTE en AUSENTE cuando el salto del centro sobre 5 fotogramas supera `J` = 0.6510
+diagonales, ajustado en UAV123 antes de mirar TLP. **No compra**: mediana pareada +0.000 en `acc_abs`
+(10/26, umbral +0.02), y la p de 1.0e-02 es degenerada por construcción —un veto nunca puede bajar
+`acc_abs`— así que no se lee. `acc_bal` +0.000, nulo acotado. El veto dispara 171 veces en TLP y
+acierta 25: el **6.0%** de los falsos-presentes que contó la nota 36, contra el 20-50% estimado. La
+verificación visual del caso "vetado con acierto" (`DriftCar2` f5096) enseña la caja saltando al
+recuadro de imagen incrustada, tal como se diseñó. La del "vetado por error" (`KinBall1` f2803)
+enseña algo mejor: el fotograma está etiquetado PRESENTE, pero la caja está sobre **otro jugador** y
+el balón está en otro sitio — el veto detecta una deriva real y la métrica lo castiga. Consecuencia:
+la métrica de presencia con la que se han puntuado las notas 31 a 37 es ciega a "sigo al objeto
+equivocado con el objetivo a la vista". Siguiente tanda propuesta: cambiar el marcador a IoU contra
+la verdad fundamental. Octavo fallo de proceso del barrido anotado en el §2 (la prosa llamaba a R0
+"banda desplegada" y "referencia de la nota 33", que no son la misma banda). **La nota 38 corrige la
+frase "ciega a la mitad del fallo" del §7: el sesgo medido es del 25% en TLP y del 10% en UAV123.**
+
+### 38. El marcador aguanta mejor de lo que dije, y `conf` sigue siendo ciega a la identidad — [`notes/38-el-marcador-aguanta-mejor-de-lo-que-dije-y-conf-sigue-siendo-ciega.md`](notes/38-el-marcador-aguanta-mejor-de-lo-que-dije-y-conf-sigue-siendo-ciega.md) · 0 h
+
+Primera tanda del arco que **audita el marcador** en vez de proponer otra regla: IoU de la caja contra
+la verdad fundamental sobre los fotogramas que hoy cuentan como acierto. El §7 de la nota 37 exageró —
+fuera de objetivo (`iou_gt` < 0.5) están el **25.0%** de los 27594 aciertos de TLP y el **10.5%** de
+los 3627 de UAV123, no la mitad; `iou_gt` mediano 0.781 y 0.799. **Z1 sale "intermedio"** (18/27
+secuencias por encima de la mitad, contra un requisito de 19; p Holm 0.24), así que el marcador tiene
+un sesgo acotado a su favor, no un agujero. El resultado firme es **Z2: `conf` es ciega a la
+identidad**, `auc_id` mediano 0.549 sobre n = 27, indistinguible del azar — ningún umbral sobre esa
+señal podía haber atacado la deriva, lo que cierra el arco 31-37 de la puerta. Las dos celdas con
+n = 27, las primeras desde la nota 33 por encima del mínimo de 25. La verificación visual matiza el
+25%: en `Sam` f2178 la caja está sobre la persona correcta y falla de **extensión** (cuerpo entero
+contra anotación de torso), no de identidad, y las dos clases no se han separado. Noveno fallo de
+proceso anotado en el §1. Única vía viva: apariencia contra la última caja presente, que sí cuesta
+píxeles. **La nota 39 mide el otro lado del marcador: el 69.7% de lo que la puerta descarta en TLP
+llevaba la caja en objetivo.**
+
+### 39. El corte de identidad falla su propio ancla, y la puerta tira cajas buenas — [`notes/39-el-corte-de-identidad-falla-y-la-puerta-tira-cajas-buenas.md`](notes/39-el-corte-de-identidad-falla-y-la-puerta-tira-cajas-buenas.md) · 0 h
+
+Ataca los dos agujeros que dejó la nota 38 §7. **W1 se reporta fallida**: el corte pre-registrado
+(centro de la caja a más de 0.5 diagonales de la verdad fundamental = deriva de identidad) clasifica
+`Sam` f2178 como deriva cuando la imagen enseña al seguidor sobre la persona correcta con una caja del
+doble de tamaño (escala mediana 2.24 en esa clase), el autocomprobante aborta y la regla del §8
+prohíbe retocar el corte, así que sus números —16/23, mediana 0.872— **no se leen**. Un criterio que
+sirva tiene que mirar contención, no distancia entre centros, y probarlo aquí sería elegirlo después
+de ver el resultado. **W2 sí**: de los 28145 fotogramas presentes que la puerta descarta en TLP, el
+**69.7%** llevaba la caja sobre el objetivo (UAV123: 45.7%); el veredicto sale "intermedio" porque
+sólo 15 de 27 secuencias pasan de la mitad —distribución bimodal— pese a una mediana de 0.804. La
+verificación visual: `PolarBear2` f4632, caja y verdad fundamental superpuestas con `iou_gt` 0.992 y
+`conf` 0.379, descartado por la puerta. Junto con la nota 38 el marcador del arco se equivoca en las
+dos direcciones. Décimo fallo de proceso anotado en el §2. **La nota 40 corrige la explicación del §7
+("el canal mide dificultad de apariencia"): `conf` no correlaciona con el tamaño del objetivo.**
+
+### 40. `conf` no mide tamaño, y controlar la caja no lo arregla — [`notes/40-conf-no-mide-tamano-y-controlar-la-caja-no-lo-arregla.md`](notes/40-conf-no-mide-tamano-y-controlar-la-caja-no-lo-arregla.md) · 0 h
+
+Parte en dos celdas falsables la hipótesis que la nota 39 §7 sacó de una imagen. **Las dos salen
+nulas**, con n = 27 cada una: quitar de la clase "presente" los fotogramas mal seguidos no mejora el
+canal (`auc_pres_bueno` − `auc_pres` mediano **+0.002**, sube en 17/27) y `conf` no correlaciona con
+el área de la verdad fundamental (`rho_area` mediano **−0.001**, positivo en 13/27). Nulos acotados,
+nunca equivalencias, y los veredictos van por tamaño de efecto: p Holm 1.0 en las dos. La verificación
+visual se hizo donde la hipótesis tenía más a favor —`BreakfastClub`, `rho_area` +0.587, el más alto
+de TLP— y sus dos extremos pre-registrados la contradicen: la misma actriz, área 12750 contra 13755
+px, `conf` 0.915 contra 0.288, separadas por pose, oclusión y luz. Nivel del canal en datos no vistos:
+`auc_pres` mediano **0.663**. Junto con la nota 38 (`auc_id` 0.549), el cuadro es que `conf` lleva poca
+información y no se sabe de qué, lo que explica que nueve notas de reglas sobre él no compraran nada.
+Cabo suelto nuevo: `conf_cos` va al revés que `conf` en los dos fotogramas mirados. **Su §7 queda
+matizado por la nota 41: el techo era del canal, no del problema.**
+
+### 41. Dos canales gratis sí ven la identidad, y `conf` no — [`notes/41-dos-canales-gratis-si-ven-la-identidad-y-conf-no.md`](notes/41-dos-canales-gratis-si-ven-la-identidad-y-conf-no.md) · 0 h
+
+Primer positivo del arco desde la nota 31, y sale de dejar de escribir reglas sobre `conf`. Las dos
+señales que el seguidor **ya escribe en cada fila del JSON** ven la identidad bastante mejor que el
+pico: sobre las 27 de TLP no vistas, `auc_id` mediano 0.549 para `conf`, **0.693** para `conf_cos` y
+**0.727** para la deformación de la caja contra la mediana de sus 30 áreas anteriores. Los dos
+contrastes pareados pasan sus umbrales pre-registrados con margen (U1 +0.114, gana en 22/27, p Holm
+1.2e-03; U2 +0.125, 21/27, 1.2e-03), n = 27 en las dos celdas y familia Holm de 2. Los contras, tres:
+ninguno alcanza el **0.75** que el pre-registro fijó como mínimo para construir una regla encima; el
+orden de los dos canales **se invierte en UAV123** (0.709 el coseno contra 0.669 la deformación),
+donde los objetivos son pequeños y una caja de 20 px se deforma por ruido; y esto es un AUC de canal,
+no una puerta —la nota 32 ya midió que un canal mejor no garantiza una regla mejor. La verificación
+visual, en `PolarBear2` f1034 contra f1582, enseña el mecanismo limpio: caja **6.4 veces mayor**
+tumbada sobre vegetación con el oso lejos y fuera de ella. Fallo de proceso 11 anotado en el §2. **La nota 42 cierra sus dos cabos sueltos: los canales solapan
+poco, y combinarlos no sube.**
+
+### 42. Los dos canales solapan poco, y aun así juntarlos no sube — [`notes/42-los-dos-canales-solapan-poco-y-aun-asi-juntarlos-no-sube.md`](notes/42-los-dos-canales-solapan-poco-y-aun-asi-juntarlos-no-sube.md) · 0 h
+
+Cierra los dos cabos sueltos que la nota 41 declaró. `conf_cos` y la deformación de la caja **solapan
+poco pero casi siempre** (Spearman mediano +0.135, positivo en 24/27, p Holm 2.9e-04), así que la nota
+41 tiene dos hallazgos y no uno. Y aun así **combinarlos no compra nada**: la media de rangos de los
+dos no supera al mejor canal **de cada secuencia** (mediana −0.017, gana en 12/27, p Holm 9.5e-02,
+"intermedio" con tendencia negativa), y su nivel absoluto se queda en `auc_id` **0.712** sobre TLP no
+visto, por debajo del **0.75** que la nota 41 pre-registró —antes de ver nada— como mínimo para
+construir una regla encima. Sin ajustar pesos: media de rangos o nada, por la regla 4 del
+pre-registro. La verificación visual en `KinBall1` f67 contra f3226 enseña los dos canales delatando
+el mismo fallo por vías distintas —coseno −0.249 y caja **5.1 veces** mayor sobre dos jugadores en vez
+del balón— mientras `conf` puntúa **más alto el fotograma malo** (0.408) que el bueno (0.272). La vía
+de los canales gratis queda explorada hasta el final: techo de identidad en torno a 0.72, muy por
+encima del 0.549 de `conf` y todavía insuficiente para una puerta.
+
+### 43. La geometría sí le añade algo al coseno, y rompe el techo de la nota 31 — [`notes/43-la-geometria-si-le-anade-algo-al-coseno-y-rompe-el-techo-de-la-nota-31.md`](notes/43-la-geometria-si-le-anade-algo-al-coseno-y-rompe-el-techo-de-la-nota-31.md) · 0 h
+
+Primer resultado del barrido que **rompe** el techo de la nota 31 en vez de confirmarlo. Las notas 41
+y 42 puntuaron los canales contra identidad; ésta los puntúa contra **presencia**, que es lo que la
+banda decide. La deformación de la caja sola **empata** con el coseno (Y1, mediana pareada +0.001,
+gana en 14/27), pero combinada con él por media de rangos le añade: **+0.043** pareado, gana en 20 de
+27, p Holm 2.8e-03, y el nivel sube de **0.781 a `auc_pres` 0.862** sobre las 27 de TLP no vistas,
+con UAV123 replicando la dirección (0.709 a 0.758). Ninguna secuencia fuera de los mínimos en ninguno
+de los dos conjuntos. El autocomprobante reproduce los dos números de la nota 31 §6 (0.781 y 0.663)
+sobre una población construida de cero. La verificación visual en `MotorcycleChase` f106 contra f1887
+enseña el mecanismo: con el objetivo fuera de plano la caja **ocupa el fotograma entero**, 13 veces su
+área, mientras `conf` sigue en 0.460, por encima de `tau_lo`. Los tres contras, en la nota: es un AUC
+de canal y **no** una puerta (aviso vivo de la nota 32), la geometría sola no gana, y el canal **no
+existe en los primeros 30 fotogramas**, que es donde vive el problema de la Parte V.
+Su lectura como AUC de canal se sostiene, pero **como puerta la geometría no añade nada sobre el
+coseno**: lo mide la nota 46 (+0.002, p Holm 7.8e-01).
+
+### 44. La puerta nueva decide mejor, pero no lo bastante para el listón — [`notes/44-la-puerta-nueva-decide-mejor-pero-no-lo-bastante-para-el-liston.md`](notes/44-la-puerta-nueva-decide-mejor-pero-no-lo-bastante-para-el-liston.md) · 0.00 h
+
+Traducción del AUC de la nota 43 a decisión: `s_nuevo` = `z(conf_cos) + z(deform)` con media y
+desviación de UAV123, misma receta de percentiles 10/95 que la banda desplegada, congelado sobre las
+27 de TLP. El efecto sobrevive —`acc_bal` mediano +0.092 a favor de la puerta nueva, ganando en 19 de
+26, decidiendo un 5% **más** de fotogramas, y por columnas 0.668 a 0.720 con `acc_abs` de 0.856 a
+1.000— pero **p Holm 9.3e-02 no pasa el 0.05** de la familia de 2, así que el veredicto mecánico es
+**intermedio**, no positivo. Es la primera vez en el barrido que un canal mejor produce una regla
+mejor; lo que falta es potencia, no efecto. Contras: fallo de proceso 12 (el §2 y el §5 del
+pre-registro eran incompatibles y la resolución se eligió después de ver fallar el autocomprobante),
+`acc_abs` 1.000 es un artefacto de mediana con pocos ausentes por secuencia, y el canal no existe en
+los primeros 30 fotogramas. Verificación visual en `KinBall3`: con la pelota fuera de plano la caja
+se encoge 40 veces contra el borde mientras `conf` marca 0.638, muy por encima de `tau_lo`.
+El mecanismo que su §7 propone (la ganancia crece con la proporción de ausentes) queda **desmentido** por el §4 de la nota 45.
+
+### 45. Las constantes transfieren al otro brazo, y el mecanismo que propuse no era — [`notes/45-las-constantes-transfieren-al-otro-brazo-y-el-mecanismo-que-propuse-no-era.md`](notes/45-las-constantes-transfieren-al-otro-brazo-y-el-mecanismo-que-propuse-no-era.md) · 0.00 h
+
+Los cuatro z y las dos bandas de la nota 44, calibrados en `asym_b`/UAV123 y aplicados **congelados**
+al brazo `asym_s` sobre las 27 de TLP: `acc_bal` 0.598 a 0.766 por columna, contraste pareado +0.120
+ganando en 19 de 27, p Holm 2.2e-02, cobertura +0.031. Las cuatro condiciones del listón — **primer
+veredicto positivo del arco**, y en la versión dura de la pregunta (transferencia entre brazos sin
+recalibrar), porque `asym_s` no existe en el conjunto de calibración y el pre-registro se enmendó por
+escrito antes de correr. Contras: **no es evidencia independiente** (mismas 27 secuencias, mismos
+pesos) y parte del +0.120 es que la banda de `conf` decide **peor** en este brazo (R0 0.668 a 0.598).
+Dos hechos que la nota deja fijados: la n **no puede crecer** —sólo 27 de las 48 secuencias de TLP
+tienen fotogramas ausentes y en UAV123 las 33 son todas, así que el techo de potencia es del conjunto,
+no del presupuesto— y el mecanismo propuesto en el §7 de la nota 44 (la ganancia crece con la
+proporción de ausentes) **se midió y no es**: rho −0.056, p 7.8e-01.
+El positivo sigue en pie tal como está enunciado, pero la nota 46 cambia **a qué se atribuye**: el
+aporte de la geometría por encima del coseno es +0.002.
+
+### 46. La geometría no hace falta: basta el coseno — [`notes/46-la-geometria-no-hace-falta-basta-el-coseno.md`](notes/46-la-geometria-no-hace-falta-basta-el-coseno.md) · 0.00 h
+
+Ablación pre-registrada de la puerta: las notas 44 y 45 midieron `s_nuevo` contra `conf`, nunca
+contra el coseno solo. Con las mismas constantes congeladas y los mismos fotogramas, cuatro reglas —
+R0 (`conf`), RC (`z(conf_cos)`), RD (`z(deform)`), RN (la suma). **V1 = `acc_bal(RN)` − `acc_bal(RC)`
+sale +0.002, ganando 13 de 26, p Holm 7.8e-01: el canal geométrico no aporta nada por encima del
+coseno.** V2 (`RC` − `R0`) +0.066 pero q 3.8e-01, intermedio. La verificación visual da el mecanismo:
+en `Billiards2` la deformación hunde igual un fotograma ausente (f609, RD −7.8) y uno presente
+(f812, RD −9.2), o sea es un detector de anomalía sin señal de presencia y sus errores se cancelan.
+Contras: es un nulo acotado con n 26 que no puede crecer, y RC se queda sin `acc_bal` en más
+secuencias que RN. Corrige la atribución de las notas 43 a 45 — la ganancia sobre `conf` es
+compatible con venir entera del coseno. Lo desplegable pasa a ser una puerta sobre `z(conf_cos)`,
+que además existe desde el primer fotograma.
+Su §7 propone un canal geométrico **con signo** como lo que falta; la nota 47 lo mide y **empeora**
+la regla (−0.250 y −0.281, q < 1e-4).
+
+### 47. El signo sí separa los dos fotogramas, y aun así la regla se hunde — [`notes/47-el-signo-si-separa-los-dos-fotogramas-y-aun-asi-la-regla-se-hunde.md`](notes/47-el-signo-si-separa-los-dos-fotogramas-y-aun-asi-la-regla-se-hunde.md) · 0.00 h
+
+La nota 46 dejó escrito que al canal geométrico le faltaba el signo. Se mide: `g_sig` =
+`log(area/mediana)` sin valor absoluto, misma receta, mismas constantes. **U1 (`RS` contra `RC`)
+−0.250 con q 5.2e-05 y U3 (`RG` contra `RD`) −0.281 perdiendo en 26 de 26**: el signo no rescata la
+geometría, la empeora, con el efecto más grande y la p más pequeña del arco. El mecanismo está en el
+umbral, no en el canal: `tau_hi` de RG sale **+4.615** porque el percentil 95 sobre los ausentes se
+lo lleva la cola de hinchazón, y la regla acaba decidiendo el 10% de los fotogramas (RS el 5.5%), con
+`acc_bal` mediana clavada en 0.500. La verificación visual va **a favor** de la hipótesis a nivel de
+fotograma y en contra a nivel de regla: en `Billiards2`, `g_sig` +5.042 en el ausente contra −5.880
+en el presente, donde el canal sin signo daba −7.8 y −9.2. Corrige el §7 de la nota 46. Deja un
+residuo barato y concreto: medir `auc_pres(g_sig)` para separar "el canal no informa" de "la receta
+no le vale". Descriptivo aparte (U2): RC se queda sin `acc_bal` en 9 de 87 secuencias contra 1 de RN
+— el pero de recomendar el coseno solo, ahora contado.
+
+### 48. El canal informa, la receta no le vale, y la orientación cambia de secuencia — [`notes/48-el-canal-informa-la-receta-no-le-vale-y-la-orientacion-cambia-de-secuencia.md`](notes/48-el-canal-informa-la-receta-no-le-vale-y-la-orientacion-cambia-de-secuencia.md) · 0.00 h
+
+Las notas 46 y 47 medían el canal geométrico **envuelto** en la banda 10/95. Aquí se mide el canal
+desnudo, con AUC de presencia y sin umbrales, y las dos preguntas que el arco venía mezclando se
+separan. **X2: el canal con signo informa (+0.096 de `abs(auc−0.5)`, q 3.0e-08). X1: informa el
+triple menos que el mismo canal sin signo (−0.149, q 3.0e-05).** El descriptivo da el mecanismo: en
+**17 de 27 secuencias `auc(g_sig)` cae por debajo de 0.5**, o sea la orientación del canal firmado se
+invierte de una secuencia a otra —en unas el fallo típico es hincharse, en otras colapsar— y ninguna
+constante global puede aprovecharla; el valor absoluto es justo lo que lo arregla. Reconcilia las
+notas 43, 46 y 47 sin tocar ninguna medida: la geometría lleva señal de **anomalía**, no de
+**dirección**. Niveles en TLP `asym_b`: `conf_cos` 0.325 de `abs(auc−0.5)`, `deform` 0.306, `conf`
+0.181, `g_sig` 0.096. Lo desplegable no cambia (puerta sobre `z(conf_cos)`); el residuo sí: ya no es
+"más canales" sino **otra forma de puerta**, y el candidato que señalan estos números es un umbral
+relativo a la propia secuencia, que ya no sería reanálisis. Sin verificación visual de esta tanda.
+
+### 49. El nivel del canal era señal, no estorbo — [`notes/49-el-nivel-del-canal-era-senal-no-estorbo.md`](notes/49-el-nivel-del-canal-era-senal-no-estorbo.md) · 0.00 h
+
+El residuo que dejaba la nota 48 —una puerta que no sea una constante global— en su versión causal y
+desplegable: centrar cada canal por su mediana sobre los **primeros 100 fotogramas contestados** del
+clip (la ventana previa al prompt, que es la premisa de la Parte V) y excluir esos 100 de la
+evaluación. **No arregla la puerta: la rompe.** Y2 (geometría centrada contra sin centrar) da
+**−0.241 con q 2.6e-06, perdiendo en 25 de 27**; Y1 (coseno) queda **descriptiva por regla 5**, con n
+caída de 27 a 21 justo porque la regla centrada deja de decidir una clase entera en 5 secuencias
+contra 1 de la sin centrar. `decidido` baja de 0.335 a 0.201 y de 0.253 a 0.103, y `acc_bal` se hunde
+a 0.500. El mecanismo lo da un descriptivo: **0 de 27** secuencias tienen la calibración contaminada,
+o sea el desplazamiento que se resta es el nivel del canal **con el objetivo presente**, y ese nivel
+era señal — la banda global cobraba también la diferencia **entre** secuencias, no sólo la de dentro
+de cada una. Matiza el §8 de la nota 48 sin contradecir su tabla. Tres de cuatro estimaciones
+falladas. Lo desplegable sigue igual tras cuatro tandas: puerta sobre `z(conf_cos)` con banda global.
+Sin verificación visual de esta tanda.
+
+### 50. En vuelo no hay etiquetas, y la ventana previa casi no tiene ausencias — [`notes/50-en-vuelo-no-hay-etiquetas-y-la-ventana-previa-casi-no-tiene-ausencias.md`](notes/50-en-vuelo-no-hay-etiquetas-y-la-ventana-previa-casi-no-tiene-ausencias.md) · 0.00 h
+
+La otra mitad del "umbral relativo" que la nota 49 dejó abierta: no recentrar el canal, sino **fijar
+la banda entera por secuencia**. Con la restricción que manda sobre el diseño y que el arco no había
+escrito nunca — **en vuelo no hay etiquetas**, así que la banda sólo puede salir de percentiles de la
+ventana previa sin clases (10 y 90 sobre los 100 primeros fotogramas contestados). **Pierden las
+dos: W1 −0.079 (q 6.6e-04) y W2 −0.088 (q 1.3e-02).** El mecanismo es el contrario al de las notas 47
+y 49: aquí la regla **decide de más** (0.780 contra 0.335) y acierta como una moneda, porque el
+`tau_lo` mediano por secuencia sale +0.325 contra −1.114 del global — la ventana previa es casi toda
+presente, luego su percentil 10 es el borde bajo de los presentes y no el corte entre clases. De ahí
+el número más transferible del barrido: **sólo 2 de 27 secuencias (`Jet5`, `Sam`) tienen 5 o más
+ausentes entre los 100 primeros**, o sea que en las otras 25 una banda por secuencia **supervisada**
+no sería construible ni con etiquetas. La banda global no gana por ser global, gana por ser lo único
+calibrado sobre ausencias. La familia "otra forma de puerta" cierra con tres negativos y lo
+desplegable sigue igual desde la nota 46. Sin verificación visual de esta tanda.
+
+### 51. El clamp de la caja no mueve la mediana, y hunde la cola — [`notes/51-el-clamp-de-la-caja-no-mueve-la-mediana-y-hunde-la-cola.md`](notes/51-el-clamp-de-la-caja-no-mueve-la-mediana-y-hunde-la-cola.md) · 0.31 h
+
+Primera tanda de dispositivo desde la nota 17. Se corre por fin `AsymClampArm` —el brazo que el autor
+escribió tras ver en el panel de CARLA una caja pasar de 45x55 a 265x225 px sobre asfalto vacío, y
+que nunca se había medido—, acotando el lado de la caja a **[0.5x, 2x]** del lado del fotograma 0
+sobre las mismas 33 secuencias de UAV123 donde `asym_b` ya estaba medido. **Los dos contrastes salen
+nulos: C1 −0.001 de AUC y C2 −0.000 de `mean_iou`** (q 2.1e-01, 13 de 33 a favor), con `ms` p50 a
++0.1%. Pero la media es −0.040 y −0.045: el clamp no mueve casi ninguna secuencia y hunde tres
+(`person19_3` −0.432, `group3_2` −0.302, `uav2` −0.284). **Muerde entre el 14 y el 17% de los
+fotogramas**, contra el "menos del 5%" estimado — la escala del mundo casi no cambia en UAV123, la de
+la caja del seguidor sí. Lo que sí hace, por construcción y medido: **corta la cola de `g_sig` en
+ausentes**, máximo global de +7.522 a +2.796. Con verificación visual: en el fotograma 1047 de
+`person19_3`, GT y `asym_b` están sobre la persona y `asym_clamp` está en la esquina del fotograma.
+Lectura: defensa contra la cola, no mejora de la media; la pregunta que lo motivó (CARLA, lazo
+cerrado) sigue sin contestar.
+
+### 52. Cortar la cola no cuesta canal — [`notes/52-cortar-la-cola-no-cuesta-canal-la-separacion-no-vivia-alli.md`](notes/52-cortar-la-cola-no-cuesta-canal-la-separacion-no-vivia-alli.md) · 0.00 h
+
+Reanálisis de los JSON de la nota 51 para cobrar la sospecha que dejaba abierta: si el clamp corta la
+cola de `g_sig` en ausentes, y la nota 47 identificó esa cola como lo que fija `tau_hi` de RG,
+¿cuesta canal de presencia? **No: G1 +0.001 y G2 −0.001 de `auc_pres`, los dos nulos** (q 3.2e-01 y
+2.8e-01, n 33), medido sin bandas y sin ajuste porque `asym_clamp` sólo existe en UAV123 y cualquier
+banda ajustada allí favorecería a un brazo. El mecanismo es que la ROC es un estadístico de **orden**
+y la cola era el **valor extremo**: da igual que un ausente esté 7.5 o 2.8 por encima mientras siga
+por encima. La media discrepa otra vez de la mediana (+0.044 y −0.048): el clamp redistribuye el
+canal entre secuencias — `uav2` gana 0.35 de `auc_pres` mientras pierde 0.284 de AUC de caja. Falló
+la predicción arriesgada (esperaba G1 negativo) por tratar un estadístico de orden como si fuera de
+valor. Sin verificación visual de esta tanda.
+
+### 53. El modelo no nota el clamp, salvo donde lo pierde todo — [`notes/53-el-modelo-no-nota-el-clamp-salvo-donde-lo-pierde-todo.md`](notes/53-el-modelo-no-nota-el-clamp-salvo-donde-lo-pierde-todo.md) · 0.00 h
+
+Tercera y última mirada al clamp, ahora por lo que **el modelo ve**: `conf` y `conf_cos`, los dos
+canales que el dispositivo ya escribe, sobre las mismas 33 secuencias pareadas. **H1 −0.001 y H2
++0.000 de `auc_pres`, nulos** (q 6.2e-01), y el nivel mediano en fotogramas presentes cambia
+**+0.0000** en los dos canales pese a que el clamp muerde el 14-17% de los fotogramas: recortar el
+lado no reencuadra la ventana. El efecto vive entero en la cola — en `person19_3` el nivel de
+`conf_cos` en presentes se desploma de 0.520 a 0.058, la firma de una pérdida y no de un recorte,
+coherente con la imagen del §5 de la nota 51. Patrón de las tres notas: el clamp o no hace nada, o
+descarrila la secuencia entera. Recomendación para la Parte VI: si entra, entra con salvaguarda de
+descarrilamiento, y los canales para detectarlo siguen funcionando con el clamp puesto. Sin
+verificación visual de esta tanda.
+
+### 54. El canal sí ve el descarrilamiento que causa el clamp — [`notes/54-el-canal-si-ve-el-descarrilamiento-que-causa-el-clamp.md`](notes/54-el-canal-si-ve-el-descarrilamiento-que-causa-el-clamp.md) · 0.00 h
+
+La nota 53 recomendaba vigilar el clamp con los canales sin haberlo medido; esto lo mide por
+fotograma. Etiqueta específica del clamp — el brazo acotado ha perdido el objetivo (IoU < 0.1) en un
+fotograma que el libre resuelve (IoU >= 0.5) — sobre 19 745 sanos y 2 123 descarrilados (y 498 al
+revés, donde el clamp gana). **`conf_cos` separa con 0.963 de AUC mediano y `conf` con 0.821**, con
+el nivel del coseno cayendo de 0.645 a **0.104**: lo que el clamp rompe es justo lo que el canal más
+barato detecta, porque un descarrilamiento es la ventana centrada en otra cosa y el coseno compara
+contra la plantilla del fotograma 0. **Toda la tabla es descriptiva: n = 12 secuencias**, y la
+etiqueta usa GT, así que mide que la señal existe, no que una puerta sin GT la explote. Sin
+verificación visual de esta tanda.
+
+### 55. El umbral transfiere; el rendimiento, no — [`notes/55-el-umbral-transfiere-el-rendimiento-no.md`](notes/55-el-umbral-transfiere-el-rendimiento-no.md) · 0.00 h
+
+La nota 54 midió que la señal existe; ésta le pone número. Umbral de `conf_cos` elegido **dejando
+fuera la secuencia** (ninguna ve su propio corte), etiqueta congelada de la nota 54. El corte es
+notablemente estable —**0.300 a 0.318** en doce ajustes, aunque se quite `person19_3` con sus 921
+descarrilados— y el rendimiento no: medianas de 0.981 de recuperación y 0.050 de falsa alarma contra
+medias de 0.710 y 0.206, con `bird1_3` en 0.898 de falsa alarma y `uav1_1` en 0.034 de recuperación.
+Seis de doce secuencias quedan mal servidas. Los dos veredictos salen "a medias" por falta de
+significación, no por la mediana. **Descriptiva entera: n = 12.** Corrige el tono del §8 de la nota
+54: el clamp es vigilable por secuencia, no todavía con un número. Sin verificación visual.
+
+### 56. Normalizar el coseno aplana los extremos y cuesta la mitad de la recuperación — [`notes/56-normalizar-el-coseno-aplana-los-extremos-y-cuesta-la-mitad-de-la-recuperacion.md`](notes/56-normalizar-el-coseno-aplana-los-extremos-y-cuesta-la-mitad-de-la-recuperacion.md) · 0.00 h
+
+La nota 55 propuso normalizar `conf_cos` por su nivel reciente; esto lo mide y sale **en contra**.
+`rel` = coseno partido por la mediana de los 30 anteriores, misma etiqueta y mismo umbral dejado
+fuera de la secuencia: **N1 −0.350 de recuperación** (intermedio) y **N2 +0.021 de falsa alarma** (no
+cambia), con 7 de 10 secuencias mal servidas contra 6 de 10 del crudo. Lo que sí hace es aplanar los
+extremos —falsa alarma media 0.241 a 0.156, `bird1_3` de 0.898 a 0.309, y las dos secuencias sin
+recuperación suben de 0.03-0.05 a 0.21-0.29— a cambio de hundir la recuperación donde funcionaba.
+Mecanismo: la mediana de 30 **persigue** al canal, así que `rel` detecta el instante de romperse y no
+el estado de roto, y la etiqueta marca todos los fotogramas rotos. **Descriptiva entera: n = 10.**
+Cuatro predicciones, cuatro falladas. Sin verificación visual.
+
+### 57. La puerta doble no suma: sólo dispara más — [`notes/57-la-puerta-doble-no-suma-solo-dispara-mas.md`](notes/57-la-puerta-doble-no-suma-solo-dispara-mas.md) · 0.00 h
+
+Último atajo del arco del clamp: disparar si el coseno crudo **o** el normalizado bajan de su umbral,
+los dos elegidos fuera de la secuencia. **O1 +0.000 de recuperación y O2 +0.019 de falsa alarma**
+(q 0.031, pero por debajo del 0.05 que la regla congelada exige para no llamarlo "no cambia"), y las
+mal servidas se quedan en 7 de 10 en los tres canales. La complementariedad que la nota 56 sugería
+**existe y está mal repartida**: `person7_1` sube de 0.082 a 0.303 de recuperación y `uav1_1` de
+0.069 a 0.241, o sea justo donde el crudo ya era inútil, y en las otras ocho `rel` sólo añade falsas
+alarmas. Una disyunción no elige, sólo añade; lo que la tabla pide es un selector por secuencia, que
+un sistema en línea no tiene. **Descriptiva entera: n = 10.** Cierra el arco: cuatro notas, ninguna
+puerta. Sin verificación visual.
+
+### 58. La palanca más ortogonal disponible es la plantilla — [`notes/58-la-palanca-mas-ortogonal-disponible-es-la-plantilla.md`](notes/58-la-palanca-mas-ortogonal-disponible-es-la-plantilla.md) · 0.00 h
+
+Inventario de ejes sobre las 57 notas, sin números nuevos, en el formato de la nota 18. El barrido
+ha movido ocho ejes (modelo, ventana, resolución, ritmo, dtype, canal de presencia, clamp de caja,
+re-detección) y **25 de las 57 notas empujan uno solo**, E6, porque era el barato: reanálisis a 0 h.
+Quedan tres sin tocar: **E9 plantilla/memoria**, E10 multi-hipótesis, E11 fuente no visual. Criterio
+escrito antes de aplicarlo: ortogonal = no mueve ninguna perilla ya medida **y** su modo de fallo no
+lo explica ya otro eje; disponible = medible con UAV123 y los brazos que hay. **Gana E9.** E10
+hereda el bloqueo de E6 (resolver entre top-k pide la señal de identidad que 25 notas no lograron
+umbralizar); E11 es la más ortogonal de todas —cambia la fuente de información, no la perilla— pero
+UAV123 no trae telemetría. E9 está congelada **por decisión declarada** (`device/trackers.py:889`,
+plantilla del fotograma 0, y `AsymTrack.py:43` no la reasigna nunca), gobierna el fallo que la nota
+36 midió (deriva a otro objeto), y cuesta lo que costó el clamp: una subclase de `AsymArm`, 33
+secuencias, ~0.31 h estimadas. Confundido obligatorio de diseñar: `conf_cos` se mide contra la
+plantilla del fotograma 0, así que la tanda debe separar canal congelado de plantilla actualizable o
+invalida las notas 30 a 57. Elegida no es prometedora: el comentario del autor predice que salga
+negativo, y esa predicción es justamente lo que no está medido. Sin verificación visual.

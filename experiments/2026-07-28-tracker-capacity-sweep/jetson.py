@@ -80,6 +80,11 @@ def cmd_stage(args) -> None:
         # dir. Both come out of frame_paths() as absolute paths; rsync only needs the common parent
         # plus the basenames, and the device only ever reads the order in spec.json.
         paths = data.frame_paths(name)
+        # TLP clips run 4k-28k frames; the presence question does not need all of them and staging
+        # them would cost ~30 GB. Truncating is safe because the device only ever reads the order in
+        # spec.json and the analysis pairs rows to GT by frame index, so a short run is a prefix.
+        if args.max_frames:
+            paths = paths[:args.max_frames]
         src = paths[0].parent
         assert all(p.parent == src for p in paths), f"{name}: frames span several directories"
         files = [p.name for p in paths]
@@ -143,7 +148,9 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("setup").set_defaults(fn=cmd_setup)
     sub.add_parser("sync").set_defaults(fn=cmd_sync)
-    p = sub.add_parser("stage"); p.add_argument("seqs", nargs="+"); p.set_defaults(fn=cmd_stage)
+    p = sub.add_parser("stage"); p.add_argument("seqs", nargs="+")
+    p.add_argument("--max-frames", type=int, default=0, help="stage only the first N frames (0 = all)")
+    p.set_defaults(fn=cmd_stage)
     p = sub.add_parser("run")
     p.add_argument("--arms", nargs="+", required=True)
     p.add_argument("--seqs", nargs="+", required=True)

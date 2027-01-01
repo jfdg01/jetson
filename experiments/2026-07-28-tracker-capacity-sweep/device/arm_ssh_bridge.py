@@ -58,6 +58,9 @@ FAMILIES = {
     # are baked into the cfg, so this arm costs its 29.8 ms whatever the panel's carry
     # dropdown says. Interpreter is `../.venv-asym`, same naming rule as the other two.
     "asym": lambda n: trackers.AsymArm("base"),
+    # Same net, same cost, box side bounded to [0.5x, 2x] of the designation. Separate entry and
+    # not a flag on `asym`, because `asym` is the control of a sealed pre-registration.
+    "asym_clamp": lambda n: trackers.AsymClampArm("base", lo=0.5, hi=2.0),
 }
 
 
