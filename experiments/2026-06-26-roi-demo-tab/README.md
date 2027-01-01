@@ -103,10 +103,3 @@ full-frame is ~0.5 s higher because the acquire ships the whole uncropped frame,
 - `measure_cadence.py` — on-Orin anchor-wall timing that set `ANCHOR_PERIOD_S` (above).
 - Reuses `grounding/roi.py` (the validated crop/map helpers) and `grounding/contract.py`
   (scale-agnostic — works at the terse `COORD_SCALE`).
-
-## Run
-
-```bash
-source .venv-ft/bin/activate
-python -m grounding.deploy.gui          # http://127.0.0.1:8000 → "Re-anchor speedup" tab
-```

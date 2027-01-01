@@ -4,10 +4,6 @@
 (see `DECISIONS.md`): the original static 4-tab page was retired in favour of a **live
 2-tab `grounding/deploy/gui.py`**.
 
-```bash
-source .venv-ft/bin/activate && python -m grounding.deploy.gui            # boots the Orin server, serves http://127.0.0.1:8000
-```
-
 ## The three tabs
 1. **Manual grounding** — the VLM in isolation. Pick a RefDrone preset (varied target
    sizes) or upload an image, type a phrase → one box, **live on the deployed Qwen2-VL-2B
