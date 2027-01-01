@@ -1,9 +1,11 @@
 # CLAUDE.md
 
-Repo de una tesis de máster sobre LLM locales en una Jetson Orin Nano 8 GB. La tesis es el único entregable, y su trabajo vive en el mapa `Mapa: escribir y entregar la tesis` (#10).
+Repo de una tesis de máster sobre LLM locales en una Jetson Orin Nano 8 GB. El entregable es una aplicación que corre entera en la placa, de extremo a extremo: una prueba de concepto, sin dron. La tesis presenta la aplicación, y su trabajo vive en el mapa `Mapa: escribir y entregar la tesis` (#10).
 
 ## Qué entra en la tesis
 
+- La aplicación es el centro de la tesis. Un experimento entra para justificar una decisión de la aplicación, también con un resultado negativo.
+- Una medida que depende de la RTX 3090 se queda en `experiments/`.
 - Un resultado entra cuando representa al dron en vuelo: medido en la Jetson, con el vídeo a ritmo real, y con el VLM y el *tracker* cargados a la vez. Una medida sin esas condiciones entra solo como comparativa, y el texto lo dice. Lo demás se queda en `experiments/`.
 - Los resultados van en el orden que le sirve al lector, y no en el orden en que se hicieron.
 - Una corrección del autor sobre lo que quiere en la tesis entra en esta sección en el mismo turno.
